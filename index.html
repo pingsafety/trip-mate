@@ -615,9 +615,119 @@
       .tl-slot { width: fit-content; }
       .hero { padding: 18px; }
     }
+    #print-dossier { display: none; }
+
     @media print {
-      .topbar, .mobile-nav, .btn, .toolbar, .filter-chips { display: none !important; }
-      .tab-panel { display: block !important; page-break-after: always; }
+      @page { size: A4; margin: 12mm 13mm; }
+      html, body {
+        background: #ffffff !important;
+        color: #141820 !important;
+        font-size: 9.8pt !important;
+        line-height: 1.4 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .topbar, main.container, .mobile-nav, .toast { display: none !important; }
+      #print-dossier { display: block !important; }
+
+      #print-dossier a { color: #1E3A5F; text-decoration: underline; }
+      .pd-hero {
+        background: #141820 !important;
+        color: #ffffff !important;
+        padding: 14px 18px;
+        border-radius: 10px;
+        margin-bottom: 12px;
+      }
+      .pd-hero h1 { margin: 0 0 4px; font-size: 18.5pt; color: #F5C96B; }
+      .pd-hero p { margin: 0 0 7px; font-size: 9.5pt; color: #E2E8F0; }
+      .pd-hero-links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 9pt; }
+      .pd-hero-links a { color: #F5C96B !important; font-weight: 700; }
+
+      .pd-h2 {
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: 13pt;
+        margin: 14px 0 7px;
+        padding-bottom: 3px;
+        border-bottom: 2px solid #141820;
+        color: #141820;
+        break-after: avoid;
+      }
+      .pd-page-break { break-before: page; }
+      .pd-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 9px; }
+      .pd-box {
+        border: 1px solid #D6D3CD;
+        border-radius: 8px;
+        padding: 9px 11px;
+        background: #FAFAF8;
+        break-inside: avoid;
+      }
+      .pd-box h4 { margin: 0 0 4px; font-size: 10.2pt; }
+      .pd-badge {
+        display: inline-block;
+        padding: 1px 6px;
+        border-radius: 99px;
+        font-size: 7.8pt;
+        font-weight: 700;
+        text-transform: uppercase;
+        background: #EAF5F0;
+        color: #1F6F54;
+        border: 1px solid #B7DEC9;
+      }
+      .pd-badge.red { background: #FCECEB; color: #B9382C; border-color: #E7B3AE; }
+      .pd-table { width: 100%; border-collapse: collapse; font-size: 9pt; margin-top: 5px; }
+      .pd-table th, .pd-table td { border: 1px solid #DDD8CE; padding: 4px 6px; text-align: left; vertical-align: top; }
+      .pd-table th { background: #EFECE6; font-weight: 700; }
+      .pd-table tr { break-inside: avoid; }
+
+      .pd-alert {
+        border-left: 3.5px solid #B9382C;
+        background: #FFF9F8;
+        border-top: 1px solid #E8DFDD;
+        border-right: 1px solid #E8DFDD;
+        border-bottom: 1px solid #E8DFDD;
+        padding: 6px 9px;
+        border-radius: 6px;
+        font-size: 8.8pt;
+        break-inside: avoid;
+      }
+      .pd-alert.ok { border-left-color: #1F6F54; background: #F4FAF7; border-color: #CDE6D9; }
+
+      .pd-day {
+        border: 1px solid #D6D3CD;
+        border-radius: 9px;
+        padding: 9px 11px;
+        margin-bottom: 10px;
+        background: #ffffff;
+        break-inside: avoid;
+      }
+      .pd-day-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 5px; }
+      .pd-day-meta { font-size: 8.2pt; font-weight: 700; text-transform: uppercase; color: #1E3A5F; }
+      .pd-day-head h3 { margin: 1px 0 0; font-size: 11pt; }
+      .pd-pill-link {
+        background: #1F6F54 !important;
+        color: #ffffff !important;
+        text-decoration: none !important;
+        padding: 3px 8px;
+        border-radius: 5px;
+        font-size: 8.2pt;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .pd-warn { background: #FDF6E6; border: 1px solid #ECD8A8; border-radius: 5px; padding: 4px 7px; font-size: 8.5pt; margin-bottom: 6px; }
+      .pd-tl { width: 100%; border-collapse: collapse; font-size: 8.9pt; }
+      .pd-tl tr { break-inside: avoid; }
+      .pd-tl td { padding: 3.5px 5px; border-top: 1px dashed #E5E2DC; vertical-align: top; }
+      .pd-tl-time { width: 84px; font-weight: 700; color: #1E3A5F; white-space: nowrap; }
+      .pd-tl-title { font-weight: 700; }
+      .pd-tl-desc { color: #4A515E; font-size: 8.5pt; }
+      .pd-note { margin-top: 5px; padding: 4px 7px; background: #EBF2FA; border-radius: 5px; font-size: 8.5pt; }
+      .pd-nearby { margin-top: 5px; padding-top: 4px; border-top: 1px solid #EAE7E1; font-size: 8.2pt; color: #4A515E; }
+
+      .pd-cat-block { margin-bottom: 10px; }
+      .pd-cat-block h3 { font-size: 10.5pt; margin: 6px 0 4px; color: #1E3A5F; border-bottom: 1px solid #D6D3CD; padding-bottom: 2px; break-after: avoid; }
+      .pd-cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+      .pd-cat-item { border: 1px solid #EAE7E1; border-radius: 5px; padding: 4px 7px; background: #FAFAF8; break-inside: avoid; font-size: 8.3pt; }
+      .pd-check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; font-size: 8.8pt; }
     }
   </style>
 </head>
@@ -662,6 +772,7 @@
             <button class="btn btn-gold" onclick="switchTab('decisions')">⚡ Vai al Pannello Decisioni</button>
             <button class="btn btn-ghost" onclick="switchTab('itinerary')">🗓️ Apri Itinerario 7 Giorni</button>
             <button class="btn btn-ghost" onclick="switchTab('map')">🗺️ Mappa &amp; Radar Vicinanza</button>
+            <button class="btn btn-ghost" onclick="printDossier('full')">🖨️ Stampa / Salva PDF</button>
             <a class="btn btn-ghost" href="https://www.google.com/maps/d/u/0/edit?mid=1lAX1H0QF4gvNMkGjKFGlhDlXpdGDra0&usp=sharing" target="_blank" rel="noopener">↗ Google My Maps Originale</a>
           </div>
         </div>
@@ -837,7 +948,8 @@
         <div style="font-size:13.5px;color:var(--ink-muted);">Basato sul tuo <em>Itinerario filoquita IG</em>, riallineato con voli, festività natalizie, Eataly SoHo (25/12) e The Pocket Jazz (26/12).</div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn btn-sm" onclick="window.print()">🖨️ Stampa / PDF</button>
+        <button class="btn btn-primary btn-sm" onclick="printDossier('full')">🖨️ Stampa Guida Completa</button>
+        <button class="btn btn-sm" onclick="printDossier('itinerary')">🗓️ Stampa Solo Itinerario (7 gg)</button>
       </div>
     </div>
 
@@ -1067,6 +1179,9 @@
   </section>
 
 </main>
+
+<!-- Dedicated A4 Print Dossier (populated dynamically from live STATE) -->
+<div id="print-dossier" aria-hidden="true"></div>
 
 <!-- Mobile Bottom Navigation -->
 <nav class="mobile-nav" id="mobile-nav">
@@ -4783,6 +4898,237 @@ window.togglePrep = function (id) {
 };
 
 // ============================================================================
+// PRINT DOSSIER ENGINE (CLEAN A4 LIVE-STATE EXPORT)
+// ============================================================================
+function getPrintBookingMeta() {
+  const v = STATE.vault || {};
+  return {
+    pnr: v.pnr ? v.pnr : 'Non impostato (Cassaforte Locale)',
+    pocketOrder: v.pocketOrder ? v.pocketOrder : 'Non impostato',
+    guestName: v.guestName ? v.guestName : 'Non impostato (Cassaforte Locale)'
+  };
+}
+
+function buildPrintDossier(mode) {
+  const root = document.getElementById('print-dossier');
+  if (!root) return;
+  const isItineraryOnly = mode === 'itinerary';
+  const meta = getPrintBookingMeta();
+  const fx = Number(STATE.fxRate) || 0.95;
+  const { items: budgetItems, totalUsd } = computeBudget();
+  const totEur = Math.round(totalUsd * fx);
+  const hotelPlace = resolvePlace('INNSiDE by Meliá New York NOMAD');
+  const eatalyPlace = resolvePlace('Eataly SoHo');
+  const pocketPlace = resolvePlace('The Pocket Jazz Club');
+  const jfkPlace = resolvePlace('JFK Airport - Terminal 1');
+  const generatedStr = new Date().toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit', year: 'numeric' });
+
+  const daysHtml = ITINERARY_DAYS.map((d) => {
+    const custom = STATE.customStops[d.id] || [];
+    const allStops = [...d.stops, ...custom];
+    const dirPts = [HOTEL_COORDS.lat + ',' + HOTEL_COORDS.lng];
+    for (const st of allStops) {
+      const p = st.placeId ? resolvePlace(st.placeId) : null;
+      if (p) dirPts.push(p.lat + ',' + p.lng);
+    }
+    const gmapsDirUrl = 'https://www.google.com/maps/dir/' + dirPts.join('/');
+    const nearby = PLACES.filter((p) => p.neighborhood === d.neighborhood && (p.category === 'Cibo & Market' || p.category === 'Souvenir & FDNY' || p.category === 'Jazz Club')).slice(0, 7);
+    const note = (STATE.dayNotes[d.id] || '').trim();
+
+    return `
+      <div class="pd-day">
+        <div class="pd-day-head">
+          <div>
+            <div class="pd-day-meta">${escHtml(d.date)} · ${escHtml(d.neighborhood)}</div>
+            <h3>${escHtml(d.shortTitle)} — ${escHtml(d.theme)}</h3>
+          </div>
+          <a class="pd-pill-link" href="${gmapsDirUrl}" target="_blank" rel="noopener">🧭 Percorso Maps ↗</a>
+        </div>
+        ${d.warning ? `<div class="pd-warn"><strong>Nota:</strong> ${escHtml(d.warning)}</div>` : ''}
+        <table class="pd-tl">
+          ${allStops.map((s) => {
+            const p = s.placeId ? resolvePlace(s.placeId) : null;
+            const checkMark = STATE.doneStops[s.id] ? '☑' : '☐';
+            return `
+              <tr>
+                <td class="pd-tl-time">${checkMark} ${escHtml(s.slot)}</td>
+                <td>
+                  <div class="pd-tl-title">${escHtml(s.title)} ${p ? `<a href="${mapsUrl(p.lat, p.lng)}" target="_blank" rel="noopener">[Mappa ↗]</a>` : ''}</div>
+                  <div class="pd-tl-desc">${escHtml(s.desc)}</div>
+                </td>
+              </tr>
+            `;
+          }).join('')}
+        </table>
+        ${note ? `<div class="pd-note"><strong>📝 Appunti personali:</strong> ${escHtml(note)}</div>` : ''}
+        ${nearby.length ? `
+          <div class="pd-nearby">
+            <strong>In zona:</strong> ${nearby.map((n) => `<a href="${mapsUrl(n.lat, n.lng)}" target="_blank" rel="noopener">${escHtml(n.name)} (${formatDist(n.distM)})</a>`).join(' · ')}
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }).join('');
+
+  // Selected decisions summary
+  const selectedRows = [];
+  for (const g of DECISION_GROUPS) {
+    const sel = STATE.decisions[g.id];
+    const ids = Array.isArray(sel) ? sel : [sel];
+    const picked = g.options.filter((o) => ids.includes(o.id));
+    selectedRows.push({
+      group: g.title,
+      choices: picked.length ? picked.map((o) => o.label).join(' · ') : 'Nessuna selezione'
+    });
+  }
+
+  // Places to print: Confermati + Da fare + non-chain Opzionali (esclude scartati e catene duplicate opzionali)
+  const catOrder = ['Confermato / Base', 'Rooftop & Osservatori', 'Musei & Cultura', 'Esperienze', 'Jazz Club', 'Souvenir & FDNY', 'Cibo & Market'];
+  const placesToPrint = PLACES.filter((p) => {
+    const st = STATE.placeStatus[p.id] || p.defaultStatus || 'opzionale';
+    if (st === 'scartato') return false;
+    if (p.quickChain && st !== 'confermato' && st !== 'da_fare') return false;
+    return true;
+  });
+
+  const catalogHtml = catOrder.map((cat) => {
+    const list = placesToPrint.filter((p) => p.category === cat).sort((a, b) => a.distM - b.distM);
+    if (!list.length) return '';
+    return `
+      <div class="pd-cat-block">
+        <h3>${escHtml(cat)} (${list.length})</h3>
+        <div class="pd-cat-grid">
+          ${list.map((p) => {
+            const st = STATE.placeStatus[p.id] || p.defaultStatus || 'opzionale';
+            const stTag = st === 'confermato' ? 'CONFERMATO' : st === 'da_fare' ? 'DA FARE' : '';
+            return `
+              <div class="pd-cat-item">
+                <a href="${mapsUrl(p.lat, p.lng)}" target="_blank" rel="noopener"><strong>${escHtml(p.name)} ↗</strong></a>
+                ${stTag ? `<span class="pd-badge" style="margin-left:4px;">${stTag}</span>` : ''}
+                <div style="color:#5A6270;">${escHtml(p.neighborhood)} · ${formatDist(p.distM)} (~${p.walkMin} min)</div>
+                ${p.tip ? `<div style="margin-top:2px;color:#333;">${escHtml(p.tip)}</div>` : (p.kmlNote ? `<div style="margin-top:2px;color:#444;">${escHtml(p.kmlNote)}</div>` : '')}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  root.innerHTML = `
+    <div class="pd-hero">
+      <h1>NYC 2026 — ${isItineraryOnly ? 'Itinerario Tascabile 7 Giorni' : 'Guida Completa &amp; Decisioni'}</h1>
+      <p>21–27 Dicembre 2026 (Rientro 28 Dic) · Gruppo da 5 persone · Dossier generato il ${escHtml(generatedStr)} (dati carta esclusi)</p>
+      <div class="pd-hero-links">
+        <a href="https://www.google.com/maps/d/u/0/edit?mid=1lAX1H0QF4gvNMkGjKFGlhDlXpdGDra0&usp=sharing" target="_blank" rel="noopener">🗺️ Google My Maps Originale (150 pin) ↗</a>
+        ${hotelPlace ? `<a href="${mapsUrl(hotelPlace.lat, hotelPlace.lng)}" target="_blank" rel="noopener">🏨 INNSiDE NoMad su Maps ↗</a>` : ''}
+      </div>
+    </div>
+
+    <div class="pd-h2">1. Voli ITA Airways &amp; Punti Fermi Confermati</div>
+    <div class="pd-box" style="margin-bottom:8px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div><strong>ITA Airways — PNR: <code>${escHtml(meta.pnr)}</code></strong> · Economy Standard / ECOSAVER · 5 Passeggeri</div>
+        <span class="pd-badge">Confermato</span>
+      </div>
+      <table class="pd-table">
+        <thead><tr><th>Data</th><th>Volo</th><th>Partenza</th><th>Arrivo</th><th>Durata</th><th>Note Scalo</th></tr></thead>
+        <tbody>
+          <tr><td>21-12-2026</td><td><strong>AZ 1620</strong></td><td>06:20 BDS</td><td>07:35 FCO T1</td><td>01:15</td><td>Scalo FCO 2h 40m (stesso Terminal 1)</td></tr>
+          <tr><td>21-12-2026</td><td><strong>AZ 608</strong></td><td>10:15 FCO T1</td><td>14:15 JFK T1</td><td>10:00</td><td>${jfkPlace ? `<a href="${mapsUrl(jfkPlace.lat, jfkPlace.lng)}" target="_blank" rel="noopener">JFK Terminal 1 su Maps ↗</a>` : 'JFK T1'}</td></tr>
+          <tr><td>27-12-2026</td><td><strong>AZ 611</strong></td><td>21:15 JFK T1</td><td>11:45 (+1) FCO T3</td><td>08:30</td><td><span class="pd-badge red">Scalo 1h 35m: FCO T3 → T1!</span></td></tr>
+          <tr><td>28-12-2026</td><td><strong>AZ 1619</strong></td><td>13:20 FCO T1</td><td>14:35 BDS</td><td>01:15</td><td>Rientro finale a Brindisi</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pd-grid-2">
+      <div class="pd-box">
+        <h4>🏨 INNSiDE by Meliá New York NoMad</h4>
+        <div>132 W 27th St (tra 6th &amp; 7th Ave) · ${hotelPlace ? `<a href="${mapsUrl(hotelPlace.lat, hotelPlace.lng)}" target="_blank" rel="noopener">Maps ↗</a>` : ''}</div>
+        <div style="font-size:8.6pt;color:#4A515E;margin-top:3px;">6 min da Penn Station (LIRR da/per JFK), 4 min da 230 Fifth &amp; Nubeluz, 1 min da Whole Foods &amp; 7-Eleven.</div>
+      </div>
+      <div class="pd-box">
+        <h4>🎄 Natale 25 Dic — Eataly SoHo</h4>
+        <div>200 Lafayette St (angolo Broome St) · ${eatalyPlace ? `<a href="${mapsUrl(eatalyPlace.lat, eatalyPlace.lng)}" target="_blank" rel="noopener">Maps ↗</a>` : ''}</div>
+        <div style="font-size:8.6pt;color:#4A515E;margin-top:3px;">Pranzo confermato per 5 pax: <strong>$58/persona bevande escluse</strong> ($290 + tax 8.875% + mancia).</div>
+      </div>
+    </div>
+
+    <div class="pd-box" style="margin-bottom:9px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+        <h4>🎷 Sabato 26 Dic — The Pocket Jazz Club</h4>
+        <span class="pd-badge">Order ${escHtml(meta.pocketOrder)} · Pagato $232.03</span>
+      </div>
+      <div style="font-size:8.8pt;margin-top:3px;">
+        <strong>Show:</strong> Cyrus Chestnut Plays Charlie Brown Christmas (Table Seat ×5) · <strong>Porte 20:30 / Show 21:00</strong> · <strong>Check-in a nome:</strong> ${escHtml(meta.guestName)}<br/>
+        <strong>Indirizzo:</strong> 130 W 46th St · ${pocketPlace ? `<a href="${mapsUrl(pocketPlace.lat, pocketPlace.lng)}" target="_blank" rel="noopener">Maps ↗</a>` : ''} · <a href="https://thepocketnyc.com/faq/" target="_blank" rel="noopener">FAQ The Pocket ↗</a>
+      </div>
+    </div>
+
+    ${!isItineraryOnly ? `
+      <div class="pd-h2">2. Le 6 Verifiche Critiche &amp; Regole Pratiche</div>
+      <div class="pd-grid-2">
+        <div class="pd-alert"><strong>🚕 Gruppo da 5 (Taxi = MAX 4):</strong> da JFK T1 usa <strong>AirTrain + LIRR fino a Penn Station</strong> (~$15.50/p, a 6 min dall’hotel) oppure 1 <strong>Uber XL</strong> (~$115–160).</div>
+        <div class="pd-alert"><strong>🎄 Morgan Library (25 Dic CHIUSO):</strong> sale storiche gratuite senza prenotazione <strong>Mar 22 o Dom 27 ore 15:00–17:00</strong>.</div>
+        <div class="pd-alert"><strong>⚓ Intrepid Museum:</strong> niente giovedì gratis; ogni giorno <strong>Pier Pass gratuito</strong> per gli aerei sul molo esterno.</div>
+        <div class="pd-alert"><strong>⏱️ 9/11 Museum (Lun 17:00):</strong> atterraggio alle 14:15 a JFK, impossibile arrivare in tempo. Memorial esterno gratis 24/7.</div>
+        <div class="pd-alert ok"><strong>📚 Terrazza NYPL gratis:</strong> è al 7° piano della <strong>SNFL (455 5th Ave)</strong>, di fronte a Bryant Park.</div>
+        <div class="pd-alert ok"><strong>🚇 OMNY &amp; Mance NYC:</strong> 5 carte/telefoni separati (tetto gratis $34/7gg). Ai menu aggiungi 8.875% tax + 18–20% mancia.</div>
+      </div>
+
+      <div class="pd-h2">3. Decisioni Attive &amp; Budget Stimato (5 Persone)</div>
+      <div class="pd-grid-2">
+        <div class="pd-box">
+          <h4>⚡ Scelte Selezionate</h4>
+          ${selectedRows.map((r) => `<div style="font-size:8.6pt;margin-bottom:4px;"><strong>${escHtml(r.group)}:</strong> ${escHtml(r.choices)}</div>`).join('')}
+        </div>
+        <div class="pd-box">
+          <h4>💶 Riepilogo Budget (1 USD = €${fx.toFixed(2)})</h4>
+          ${budgetItems.map((b) => `<div style="display:flex;justify-content:space-between;font-size:8.6pt;padding:2px 0;border-bottom:1px dashed #E5E2DC;"><span>${escHtml(b.label)}</span><strong>$${b.usd.toFixed(b.usd % 1 ? 2 : 0)}</strong></div>`).join('')}
+          <div style="display:flex;justify-content:space-between;font-size:9.8pt;margin-top:6px;">
+            <strong>TOTALE GRUPPO (5 PAX)</strong>
+            <strong>$${Math.round(totalUsd).toLocaleString('it-IT')} (€${totEur.toLocaleString('it-IT')} · €${Math.round(totEur / 5)}/p)</strong>
+          </div>
+        </div>
+      </div>
+    ` : ''}
+
+    <div class="pd-h2 ${isItineraryOnly ? '' : 'pd-page-break'}">Itinerario Giorno per Giorno (21–27 Dicembre 2026)</div>
+    ${daysHtml}
+
+    ${!isItineraryOnly ? `
+      <div class="pd-h2 pd-page-break">Luoghi Selezionati &amp; Principali dalla Mappa (${placesToPrint.length} voci)</div>
+      <div style="font-size:8.4pt;color:#5A6270;margin-bottom:6px;">Include luoghi Confermati, Da fare e principali non-catena (gli elementi scartati e le catene duplicate opzionali sono omessi per compattezza).</div>
+      ${catalogHtml}
+
+      <div class="pd-h2">Checklist Pre-Partenza</div>
+      <div class="pd-box">
+        <div class="pd-check-grid">
+          ${PREP_ITEMS.map((item) => `<div>${STATE.prepDone[item.id] ? '☑' : '☐'} ${escHtml(item.text)}</div>`).join('')}
+        </div>
+      </div>
+    ` : ''}
+  `;
+}
+
+window.printDossier = function (mode) {
+  window._printingCustomMode = true;
+  buildPrintDossier(mode || 'full');
+  setTimeout(() => {
+    window.print();
+    setTimeout(() => { window._printingCustomMode = false; }, 500);
+  }, 60);
+};
+
+window.addEventListener('beforeprint', () => {
+  if (!window._printingCustomMode) buildPrintDossier('full');
+});
+window.addEventListener('afterprint', () => {
+  window._printingCustomMode = false;
+});
+
+// ============================================================================
 // INIT & EVENT LISTENERS
 // ============================================================================
 // ============================================================================
@@ -4924,6 +5270,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderVault();
     showToast('Cassaforte locale svuotata');
   });
+  buildPrintDossier('full');
 
   if (STATE.activeTab && STATE.activeTab !== 'overview') {
     switchTab(STATE.activeTab);
