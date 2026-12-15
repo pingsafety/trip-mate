@@ -1,0 +1,4903 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>NYC 2026 — Travel Decision &amp; Experience Hub (21–27 Dicembre)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <style>
+    :root {
+      --bg: #FAFAF8;
+      --surface: #FFFFFF;
+      --surface-alt: #F3F2EE;
+      --ink: #141820;
+      --ink-muted: #5A6270;
+      --border: #E5E2DC;
+      --gold: #C9972E;
+      --gold-soft: #FDF6E6;
+      --pine: #1F6F54;
+      --pine-soft: #EAF5F0;
+      --crimson: #B9382C;
+      --crimson-soft: #FCECEB;
+      --navy: #1E3A5F;
+      --navy-soft: #EBF2FA;
+      --purple: #6B3FA0;
+      --purple-soft: #F3ECFA;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 2px 12px rgba(20, 24, 32, 0.06);
+      --shadow-lg: 0 12px 32px rgba(20, 24, 32, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Fraunces', Georgia, serif;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    a { color: var(--navy); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(20, 24, 32, 0.96);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), #9E7217);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #141820;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: 'Fraunces', serif;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: rgba(255,255,255,0.72);
+    }
+    .live-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .clock-pill {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .clock-pill strong { color: #F5C96B; }
+
+    /* Desktop Tabs */
+    .nav-tabs {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 18px 10px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-btn {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.84);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      font-family: inherit;
+      min-height: 38px;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.14); color: #fff; }
+    .nav-btn.active {
+      background: var(--gold);
+      color: #141820;
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 18px 96px;
+    }
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #141820 0%, #1F2D3D 55%, #19382E 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 26px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .hero h1 { font-size: clamp(24px, 3vw, 34px); margin-bottom: 8px; }
+    .hero p { margin: 0 0 16px; color: rgba(255,255,255,0.82); max-width: 65ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .kpi-box {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(255,255,255,0.68); }
+    .kpi-val { font-size: 20px; font-weight: 800; color: #F5C96B; margin-top: 2px; }
+    .kpi-sub { font-size: 11.5px; color: rgba(255,255,255,0.75); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      min-height: 40px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      transition: all 0.15s ease;
+      text-decoration: none !important;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn-primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn-primary:hover { background: #262D3B; }
+    .btn-gold { background: var(--gold); color: #141820; border-color: var(--gold); }
+    .btn-gold:hover { background: #D8A438; }
+    .btn-pine { background: var(--pine); color: #fff; border-color: var(--pine); }
+    .btn-pine:hover { background: #195A44; }
+    .btn-sm { min-height: 32px; padding: 5px 10px; font-size: 12.5px; border-radius: 8px; }
+    .btn-ghost { background: transparent; border-color: rgba(255,255,255,0.28); color: #fff; }
+    .btn-ghost:hover { background: rgba(255,255,255,0.12); }
+
+    /* Cards & Grids */
+    .section-title {
+      font-size: 22px;
+      margin: 24px 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .card h3 { font-size: 17px; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .b-pine { background: var(--pine-soft); color: var(--pine); }
+    .b-gold { background: var(--gold-soft); color: #8F640D; }
+    .b-crimson { background: var(--crimson-soft); color: var(--crimson); }
+    .b-navy { background: var(--navy-soft); color: var(--navy); }
+    .b-purple { background: var(--purple-soft); color: var(--purple); }
+    .b-muted { background: var(--surface-alt); color: var(--ink-muted); }
+
+    /* Alert Cards */
+    .alert-card {
+      border-left: 4px solid var(--crimson);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .alert-card.warn { border-left-color: var(--gold); }
+    .alert-card.good { border-left-color: var(--pine); }
+    .alert-card h4 { margin: 0 0 6px; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+    .alert-card p { margin: 0; font-size: 13.5px; color: var(--ink-muted); }
+
+    /* Flight rows */
+    .flight-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: var(--bg);
+      margin-bottom: 10px;
+    }
+    .flight-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .flight-route {
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .flight-meta { font-size: 12.5px; color: var(--ink-muted); }
+
+    /* Decision Accelerator */
+    .decision-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .decision-group-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 12px;
+    }
+    .choice-card {
+      border: 2px solid var(--border);
+      border-radius: 13px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .choice-card:hover { border-color: #B8B2A6; background: #fff; }
+    .choice-card.selected {
+      border-color: var(--pine);
+      background: var(--pine-soft);
+      box-shadow: 0 0 0 1px var(--pine);
+    }
+    .choice-title { font-weight: 700; font-size: 15px; display: flex; justify-content: space-between; gap: 6px; align-items: flex-start; }
+    .choice-price { font-size: 13px; font-weight: 700; color: var(--navy); }
+    .choice-desc { font-size: 12.5px; color: var(--ink-muted); }
+
+    /* Itinerary */
+    .day-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      scrollbar-width: thin;
+    }
+    .day-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 10px 14px;
+      cursor: pointer;
+      text-align: left;
+      min-width: 135px;
+      font-family: inherit;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+    .day-pill:hover { border-color: var(--ink); }
+    .day-pill.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .day-pill .dp-date { font-size: 11px; text-transform: uppercase; opacity: 0.72; font-weight: 700; }
+    .day-pill .dp-title { font-size: 14px; font-weight: 700; margin-top: 2px; }
+    .day-pill .dp-prog { font-size: 11px; margin-top: 4px; color: var(--pine); font-weight: 700; }
+    .day-pill.active .dp-prog { color: #F5C96B; }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 14px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      margin-bottom: 10px;
+      align-items: start;
+    }
+    .timeline-item.done { background: #F6FAF8; border-color: #B7DEC9; }
+    .timeline-item.done .tl-title { text-decoration: line-through; opacity: 0.72; }
+    .tl-slot {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: var(--navy-soft);
+      padding: 5px 8px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .tl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .tl-title { font-weight: 700; font-size: 15.5px; }
+    .tl-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .check-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      user-select: none;
+    }
+    .check-toggle input { width: 18px; height: 18px; accent-color: var(--pine); cursor: pointer; }
+
+    /* Map Tab */
+    .map-layout {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    #leaflet-map {
+      width: 100%;
+      height: 580px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      z-index: 1;
+      background: #E8E6E1;
+    }
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--ink);
+      min-height: 34px;
+    }
+    .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .radar-list {
+      max-height: 460px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .radar-row {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: var(--bg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Catalog Table / Cards */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      background: var(--surface);
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .input, select, textarea {
+      font-family: inherit;
+      font-size: 14px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 40px;
+    }
+    .input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--gold);
+      border-color: var(--gold);
+    }
+    .places-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 12px;
+    }
+    .place-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .place-card.status-confermato { border-left: 4px solid var(--pine); }
+    .place-card.status-da_fare { border-left: 4px solid var(--gold); }
+    .place-card.status-scartato { opacity: 0.58; }
+
+    /* Budget & Tip Calc */
+    .calc-box {
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+    .budget-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px dashed var(--border);
+      gap: 10px;
+      font-size: 14px;
+    }
+    .budget-row:last-child { border-bottom: none; }
+
+    /* Mobile Bottom Bar */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 950;
+      background: rgba(20, 24, 32, 0.98);
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      justify-content: space-around;
+    }
+    .mobile-nav button {
+      appearance: none;
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.68);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 4px 6px;
+      cursor: pointer;
+      min-width: 54px;
+    }
+    .mobile-nav button.active { color: #F5C96B; }
+    .mobile-nav .m-ico { font-size: 17px; line-height: 1.1; }
+
+    .toast {
+      position: fixed;
+      bottom: 78px;
+      right: 20px;
+      z-index: 1200;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: all 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .hero-grid, .grid-2, .grid-3, .map-layout { grid-template-columns: 1fr; }
+      #leaflet-map { height: 420px; }
+    }
+    @media (max-width: 720px) {
+      .nav-tabs { display: none; }
+      .mobile-nav { display: flex; }
+      .timeline-item { grid-template-columns: 1fr; gap: 8px; }
+      .tl-slot { width: fit-content; }
+      .hero { padding: 18px; }
+    }
+    @media print {
+      .topbar, .mobile-nav, .btn, .toolbar, .filter-chips { display: none !important; }
+      .tab-panel { display: block !important; page-break-after: always; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">NYC</div>
+      <div>
+        <div class="brand-title">NYC 2026 — Travel Decision Hub</div>
+        <div class="brand-sub">5 Persone · 21–27 Dicembre 2026 · INNSiDE NoMad</div>
+      </div>
+    </div>
+    <div class="live-strip">
+      <div class="clock-pill" id="countdown-pill">⏳ Caricamento countdown...</div>
+      <div class="clock-pill">🇮🇹 <strong id="clock-it">--:--</strong> · 🗽 <strong id="clock-nyc">--:--</strong></div>
+      <div class="clock-pill" id="hdr-pnr" style="cursor:pointer" title="Clicca per copiare il PNR locale o aprirne la cassaforte">🔒 PNR: <strong id="hdr-pnr-val">Locale →</strong></div>
+    </div>
+  </div>
+  <nav class="nav-tabs" id="desktop-nav">
+    <button class="nav-btn active" data-tab="overview">1. Panoramica &amp; Urgenze</button>
+    <button class="nav-btn" data-tab="decisions">2. Decidi Ora</button>
+    <button class="nav-btn" data-tab="itinerary">3. Itinerario 21–27 Dic</button>
+    <button class="nav-btn" data-tab="map">4. Mappa Smart &amp; Radar</button>
+    <button class="nav-btn" data-tab="places">5. Tutti i 142 Luoghi</button>
+    <button class="nav-btn" data-tab="logistics">6. Voli, Checklist &amp; Budget</button>
+  </nav>
+</header>
+
+<main class="container">
+
+  <!-- TAB 1: OVERVIEW -->
+  <section class="tab-panel active" id="tab-overview">
+    <div class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="badge b-gold" style="margin-bottom:10px;">Natale a New York · Gruppo da 5</span>
+          <h1>Decidi in 5 minuti, goditi New York senza intoppi</h1>
+          <p>Tutti i 148 pin della tua mappa Google My Maps incrociati con i tuoi voli ITA Airways, l’hotel INNSiDE NoMad, il pranzo di Natale a Eataly SoHo e il Jazz al Pocket del 26 Dicembre.</p>
+          <div class="hero-actions">
+            <button class="btn btn-gold" onclick="switchTab('decisions')">⚡ Vai al Pannello Decisioni</button>
+            <button class="btn btn-ghost" onclick="switchTab('itinerary')">🗓️ Apri Itinerario 7 Giorni</button>
+            <button class="btn btn-ghost" onclick="switchTab('map')">🗺️ Mappa &amp; Radar Vicinanza</button>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/d/u/0/edit?mid=1lAX1H0QF4gvNMkGjKFGlhDlXpdGDra0&usp=sharing" target="_blank" rel="noopener">↗ Google My Maps Originale</a>
+          </div>
+        </div>
+        <div class="hero-kpis">
+          <div class="kpi-box">
+            <div class="kpi-label">Giorni Effettivi</div>
+            <div class="kpi-val">6,5 gg</div>
+            <div class="kpi-sub">Lun 21 (14:15) → Dom 27 (21:15)</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Già Confermato</div>
+            <div class="kpi-val" id="kpi-confirmed-count">4 Anchor</div>
+            <div class="kpi-sub">Voli · Hotel · Eataly · The Pocket</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Stima Extra Scelti</div>
+            <div class="kpi-val" id="kpi-budget-est">$0</div>
+            <div class="kpi-sub">Totale gruppo 5 pax (in base alle scelte)</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Tramonto NYC Dic</div>
+            <div class="kpi-val">~16:32</div>
+            <div class="kpi-sub">Osservatori ideali tra 15:30 e 17:15</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <h2>⚠️ 6 Verifiche Critiche dalla Tua Mappa</h2>
+      <span class="badge b-crimson">Leggere prima di prenotare</span>
+    </div>
+    <div class="grid-3">
+      <div class="alert-card">
+        <h4>🚕 1. Gruppo da 5: Taxi Gialli = MAX 4</h4>
+        <p>I Yellow Cab standard accettano al massimo 4 passeggeri (5° non ammesso per legge). Da <strong>JFK T1</strong> verso <strong>INNSiDE NoMad</strong>: <strong>AirTrain + LIRR fino a Penn Station</strong> costa ~$15.50/p (~$78 tot) e ti lascia a <strong>6 minuti a piedi dall’hotel</strong>, evitando traffico natalizio! Alternativa comoda porta-a-porta: 1 solo <strong>Uber XL / Lyft XL</strong> (~$115–160).</p>
+      </div>
+      <div class="alert-card">
+        <h4>🎄 2. Morgan Library (Ven 25 Dic CHIUSO!)</h4>
+        <p>Nella mappa è segnata al Venerdì gratis, ma <strong>Venerdì 25 Dicembre è Natale</strong> ed è chiuso. Alternativa gratuita verificata: <strong>Martedì 22 o Domenica 27 ore 15:00–17:00</strong> (accesso gratis alle sale storiche senza prenotazione, verifica eventuali riduzioni festive).</p>
+      </div>
+      <div class="alert-card warn">
+        <h4>⚓ 3. Intrepid Museum: Niente Giovedì Gratis</h4>
+        <p>La nota mappa dice “Giovedì ingresso libero”, ma l’Intrepid <strong>non ha un giovedì gratuito settimanale</strong> (fa Free Friday solo in alcuni mesi estivi). Tuttavia ogni giorno puoi ritirare il <strong>Pier Pass gratuito</strong> in biglietteria per vedere gratis gli aerei sul molo esterno.</p>
+      </div>
+      <div class="alert-card warn">
+        <h4>⏱️ 4. 9/11 Museum Lunedì 17:00 = Quasi Impossibile</h4>
+        <p>Il biglietto gratuito del lunedì (17:30–19:00, prenotabile online alle 07:00 del lunedì stesso) coincide con il vostro arrivo a JFK alle <strong>14:15 di Lunedì 21</strong>. Tra controllo passaporti, bagagli e check-in in hotel, non si arriva a FiDi prima delle 17:30. Meglio visitare il <strong>Memorial (gratis 24/7)</strong> Mercoledì 23 o pagare il museo.</p>
+      </div>
+      <div class="alert-card good">
+        <h4>📚 5. Terrazza NYPL: Piano 7° di fronte a Bryant Park</h4>
+        <p>Il pin “Biblioteca Pubblica di New York” in Rooftop punta sulla 53rd St, ma la terrazza gratuita panoramica vista Empire State Building e Main Branch è alla <strong>Stavros Niarchos Foundation Library (455 5th Ave, 7° piano)</strong>, proprio di fronte alla biblioteca storica.</p>
+      </div>
+      <div class="alert-card warn">
+        <h4>📍 6. Pastaru Pastificio è a 35 km fuori NYC!</h4>
+        <p>Le coordinate salvate nella cartella Cibo (<code>40.7426, -73.6411</code>) si trovano a <strong>Mineola (Long Island)</strong>, fuori Manhattan. Già marcato come “Scartato” di default per evitare deviazioni inutili.</p>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <h2>✅ Prenotazioni &amp; Punti Fermi Confermati</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm" onclick="copyVaultField('pnr', 'PNR')">📋 Copia PNR (<span class="vault-pnr-lbl">Locale →</span>)</button>
+        <button class="btn btn-sm" onclick="copyVaultField('pocketOrder', 'Order #')">📋 Copia Order (<span class="vault-order-lbl">Locale →</span>)</button>
+        <button class="btn btn-sm btn-pine" onclick="openVaultSection()">🔒 Cassaforte Locale</button>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3>✈️ Voli ITA Airways (5 Passeggeri)</h3>
+            <div style="font-size:12.5px;color:var(--ink-muted);">PNR: <strong id="vault-pnr-display" style="cursor:pointer;text-decoration:underline;" onclick="openVaultSection()">Salva in locale →</strong> · Economy Standard / ECOSAVER</div>
+          </div>
+          <span class="badge b-pine">Confermato</span>
+        </div>
+        <div class="flight-item">
+          <div class="flight-top">
+            <span class="flight-route">BDS 06:20 → FCO T1 07:35</span>
+            <span class="badge b-navy">21 Dic · AZ 1620 (1h15)</span>
+          </div>
+          <div class="flight-meta">Scalo a Roma Fiumicino di <strong>2h 40m</strong> (stesso Terminal 1 per partenza USA / controllo passaporti).</div>
+        </div>
+        <div class="flight-item">
+          <div class="flight-top">
+            <span class="flight-route">FCO T1 10:15 → JFK T1 14:15</span>
+            <span class="badge b-navy">21 Dic · AZ 608 (10h00)</span>
+          </div>
+          <div class="flight-meta">Arrivo a JFK Terminal 1 nel primo pomeriggio (~16:15–17:00 in hotel).</div>
+        </div>
+        <div class="flight-item" style="border-color:#E5B8B3;background:#FFF9F8;">
+          <div class="flight-top">
+            <span class="flight-route">JFK T1 21:15 → FCO T3 11:45 (+1)</span>
+            <span class="badge b-crimson">27 Dic · AZ 611 (8h30)</span>
+          </div>
+          <div class="flight-meta">⚠️ Lascia NoMad entro le <strong>17:15</strong>! A Roma atterri al <strong>Terminal 3</strong> e riparti dal <strong>Terminal 1</strong> con solo <strong>1h 35m</strong> di scalo.</div>
+        </div>
+        <div class="flight-item" style="margin-bottom:0;">
+          <div class="flight-top">
+            <span class="flight-route">FCO T1 13:20 → BDS 14:35</span>
+            <span class="badge b-navy">28 Dic · AZ 1619 (1h15)</span>
+          </div>
+          <div class="flight-meta">Rientro finale a Brindisi Papola Casale.</div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>🏨 INNSiDE by Meliá New York NoMad</h3>
+              <div style="font-size:12.5px;color:var(--ink-muted);">132 W 27th St (tra 6th e 7th Ave) · Base 21–27 Dic</div>
+            </div>
+            <span class="badge b-pine">Base Hotel</span>
+          </div>
+          <p style="margin:0 0 10px;font-size:13.5px;color:var(--ink-muted);">Posizione super strategica: <strong>6 min a piedi da Penn Station</strong> (treno LIRR per JFK + metro A/C/E e 1/2/3), <strong>4 min</strong> da 230 Fifth &amp; Nubeluz, <strong>4 min</strong> da The Jazz Gallery, <strong>1 min</strong> da Whole Foods &amp; 7-Eleven.</p>
+          <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&query=40.74597,-73.99258" target="_blank" rel="noopener">📍 Apri Hotel su Maps</a>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>🎄 Pranzo di Natale — Eataly SoHo</h3>
+              <div style="font-size:12.5px;color:var(--ink-muted);">200 Lafayette St (angolo Broome St) · Venerdì 25 Dicembre</div>
+            </div>
+            <span class="badge b-pine">$58/p + bevande</span>
+          </div>
+          <p style="margin:0 0 10px;font-size:13.5px;color:var(--ink-muted);"><strong>5 persone ($290 base + tax 8.875% + mancia)</strong>. Perfettamente al centro tra Little Italy, Chinatown, Washington Square Park e il Village.</p>
+          <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&query=40.7212,-73.9985" target="_blank" rel="noopener">📍 Apri Eataly SoHo su Maps</a>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>🎷 The Pocket Jazz Club — Sabato 26 Dic</h3>
+              <div style="font-size:12.5px;color:var(--ink-muted);">130 W 46th St · Order <span id="vault-order-display" style="font-weight:700;cursor:pointer;text-decoration:underline;" onclick="openVaultSection()">Salva in locale →</span> · Cyrus Chestnut Plays Charlie Brown Christmas</div>
+            </div>
+            <span class="badge b-pine">Pagato $232.03</span>
+          </div>
+          <p style="margin:0 0 10px;font-size:13.5px;color:var(--ink-muted);"><strong>Table Seat ×5</strong> · <strong>Porte ore 20:30, Show ore 21:00</strong>. Nessun biglietto cartaceo: check-in all’ingresso a nome <strong id="vault-guest-display" style="cursor:pointer;text-decoration:underline;" onclick="openVaultSection()">Salva in locale →</strong>. Vicino a Times Square / Rockefeller Center.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&query=40.757798,-73.9837873" target="_blank" rel="noopener">📍 Apri The Pocket su Maps</a>
+            <a class="btn btn-sm" href="https://thepocketnyc.com/faq/" target="_blank" rel="noopener">ℹ️ FAQ The Pocket</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: DECISIONS -->
+  <section class="tab-panel" id="tab-decisions">
+    <div class="card" style="margin-bottom:16px;background:linear-gradient(90deg, var(--gold-soft), #fff);">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div>
+          <h2 style="font-size:20px;">⚡ Accelera le Decisioni del Gruppo</h2>
+          <p style="margin:4px 0 0;font-size:13.5px;color:var(--ink-muted);">Seleziona cosa vuoi fare davvero. Ogni clic aggiorna automaticamente il <strong>Budget per 5 persone</strong>, le statistiche e salva nel browser.</p>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:12px;color:var(--ink-muted);">Extra selezionati (5 pax)</div>
+          <div style="font-size:24px;font-weight:800;color:var(--pine);" id="dec-total-live">$0</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="decisions-container"></div>
+  </section>
+
+  <!-- TAB 3: ITINERARY -->
+  <section class="tab-panel" id="tab-itinerary">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+      <div>
+        <h2 style="font-size:22px;">🗓️ Itinerario Ottimizzato 21–27 Dicembre</h2>
+        <div style="font-size:13.5px;color:var(--ink-muted);">Basato sul tuo <em>Itinerario filoquita IG</em>, riallineato con voli, festività natalizie, Eataly SoHo (25/12) e The Pocket Jazz (26/12).</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm" onclick="window.print()">🖨️ Stampa / PDF</button>
+      </div>
+    </div>
+
+    <div class="day-pills" id="day-pills"></div>
+    <div id="day-detail-container"></div>
+  </section>
+
+  <!-- TAB 4: SMART MAP -->
+  <section class="tab-panel" id="tab-map">
+    <div class="card" style="margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+        <div>
+          <h2 style="font-size:20px;">🗺️ Mappa Smart &amp; Radar Vicinanza</h2>
+          <div style="font-size:13px;color:var(--ink-muted);">Filtra i pin per categoria o giorno. Clicca un pin (o usa la tua posizione GPS a NYC) per trovare subito il Bagel, Pizza, Whole Foods, 7-Eleven o FDNY più vicino.</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-pine btn-sm" id="btn-gps-radar">📍 Usa mia posizione GPS</button>
+          <button class="btn btn-sm" id="btn-hotel-radar">🏨 Centra su Hotel NoMad</button>
+        </div>
+      </div>
+      <div class="filter-chips" id="map-cat-chips"></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+        <label class="check-toggle" style="font-size:13px;">
+          <input type="checkbox" id="toggle-chains" />
+          Mostra tutte le catene rapide (7-Eleven, Whole Foods, Shake Shack, ALDI)
+        </label>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span style="font-size:13px;font-weight:600;">Traccia percorso giorno:</span>
+          <select id="map-day-route" style="min-height:34px;padding:4px 10px;font-size:13px;">
+            <option value="">Nessun percorso</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-layout">
+      <div>
+        <div id="leaflet-map"></div>
+        <div id="map-offline-note" style="display:none;margin-top:8px;font-size:12.5px;color:var(--crimson);">
+          Mappa interattiva non caricata (connessione assente o tile bloccati). Puoi comunque usare il Radar Vicinanza qui a fianco e tutti i link Google Maps!
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3>🧭 Radar: Cosa c’è vicino a…</h3>
+            <div style="font-size:12.5px;color:var(--ink-muted);" id="radar-anchor-label">Ancora attuale: INNSiDE NoMad</div>
+          </div>
+          <select id="radar-filter" style="min-height:34px;padding:4px 8px;font-size:12.5px;">
+            <option value="all">Tutti i luoghi</option>
+            <option value="quick">Cibo rapido (Bagel, Pizza, Shake, Market)</option>
+            <option value="rooftop">Rooftop &amp; Osservatori</option>
+            <option value="jazz">Jazz Club</option>
+            <option value="souvenir">Souvenir &amp; FDNY</option>
+            <option value="culture">Cultura &amp; Esperienze</option>
+          </select>
+        </div>
+        <div class="radar-list" id="radar-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: ALL PLACES -->
+  <section class="tab-panel" id="tab-places">
+    <div class="toolbar">
+      <input type="search" id="places-search" class="input" placeholder="Cerca nome, nota, via, cibo, museo..." style="flex:1;min-width:220px;" />
+      <select id="places-cat">
+        <option value="">Tutte le categorie</option>
+      </select>
+      <select id="places-hood">
+        <option value="">Tutti i quartieri</option>
+      </select>
+      <select id="places-status">
+        <option value="">Tutti gli stati</option>
+        <option value="confermato">Confermato</option>
+        <option value="da_fare">Da fare</option>
+        <option value="opzionale">Opzionale</option>
+        <option value="scartato">Scartato</option>
+      </select>
+      <select id="places-sort">
+        <option value="dist">Più vicini all’Hotel</option>
+        <option value="name">Ordine alfabetico (A–Z)</option>
+        <option value="status">Per priorità</option>
+      </select>
+    </div>
+    <div style="margin-bottom:10px;font-size:13px;color:var(--ink-muted);" id="places-count-label"></div>
+    <div class="places-grid" id="places-grid"></div>
+  </section>
+
+  <!-- TAB 6: LOGISTICS & BUDGET -->
+  <section class="tab-panel" id="tab-logistics">
+    <div class="grid-2">
+      <!-- Budget Calculator -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3>💶 Budget &amp; Spese Gruppo (5 Persone)</h3>
+            <div style="font-size:12.5px;color:var(--ink-muted);">Sincronizzato con prenotazioni + decisioni selezionate nella Tab 2</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <label for="fx-rate" style="font-size:12px;font-weight:600;">1 USD = €</label>
+            <input type="number" id="fx-rate" step="0.01" value="0.95" style="width:74px;min-height:32px;padding:4px 8px;" />
+          </div>
+        </div>
+        <div id="budget-breakdown"></div>
+        <div class="calc-box" style="margin-top:14px;background:var(--ink);color:#fff;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+            <div>
+              <div style="font-size:12px;opacity:0.75;">TOTALE STIMATO GRUPPO (5 PAX)</div>
+              <div style="font-size:26px;font-weight:800;color:#F5C96B;" id="budget-tot-usd">$0</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:12px;opacity:0.75;">In Euro / Quota a testa</div>
+              <div style="font-size:17px;font-weight:700;" id="budget-tot-eur">€0 · €0 / persona</div>
+            </div>
+          </div>
+          <div style="font-size:11.5px;opacity:0.72;margin-top:6px;">Esclude voli e hotel già prenotati, e pasti liberi non selezionati nei pacchetti speciali.</div>
+        </div>
+      </div>
+
+      <!-- NYC Tax & Tip Calculator -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3>🧾 Calcolatore Mancia &amp; Tasse NYC</h3>
+            <div style="font-size:12.5px;color:var(--ink-muted);">A NYC i menu mostrano prezzi netti: aggiungi 8.875% tax + mancia</div>
+          </div>
+          <span class="badge b-gold">÷ 5 persone</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+          <div>
+            <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;">Subtotale Scontrino ($)</label>
+            <input type="number" id="tip-bill" class="input" value="290" min="0" step="1" style="width:100%;" />
+          </div>
+          <div>
+            <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;">Mancia (% su netto)</label>
+            <select id="tip-pct" style="width:100%;">
+              <option value="18">18% (Standard pranzo)</option>
+              <option value="20" selected>20% (Standard cena / gruppo 5)</option>
+              <option value="22">22% (Servizio top)</option>
+              <option value="0">0% (Take-away / banco)</option>
+            </select>
+          </div>
+        </div>
+        <label class="check-toggle" style="margin-bottom:10px;">
+          <input type="checkbox" id="tip-add-tax" checked />
+          Aggiungi NYC Sales Tax (8.875%) — togli la spunta se già inclusa nello scontrino
+        </label>
+        <div class="calc-box" id="tip-result"></div>
+        <div style="margin-top:12px;font-size:12.5px;color:var(--ink-muted);">
+          💡 <strong>Nota gruppo da 5:</strong> molti ristoranti a NYC applicano già il <em>18–20% Gratuity</em> automatico per tavoli da 5+ persone! Controlla sempre lo scontrino prima di aggiungere altra mancia.
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:16px;">
+      <!-- Pre-departure Checklist -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3>🎒 Checklist Pre-Partenza &amp; Regole Pratiche</h3>
+            <div style="font-size:12.5px;color:var(--ink-muted);">Spunta man mano che completi i preparativi</div>
+          </div>
+          <span class="badge b-pine" id="prep-progress">0/0</span>
+        </div>
+        <div id="prep-checklist"></div>
+      </div>
+
+      <!-- Transit & Backup Controls -->
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="card">
+          <h3>🚇 Trasporti &amp; OMNY (Metro + Bus)</h3>
+          <ul style="margin:10px 0 0;padding-left:18px;font-size:13.5px;color:var(--ink-muted);display:flex;flex-direction:column;gap:6px;">
+            <li><strong>OMNY Tap-to-Pay:</strong> non serve comprare la MetroCard! Ogni persona usa la propria carta contactless o Apple/Google Pay sullo stesso dispositivo.</li>
+            <li><strong>Tetto settimanale gratis ($34):</strong> dopo 12 corse in 7 giorni con la stessa carta/telefono, le corse successive fino a domenica sono gratis! (Importante: 1 carta/telefono diverso per ciascuno dei 5 viaggiatori).</li>
+            <li><strong>Transfer JFK T1 → INNSiDE NoMad:</strong> AirTrain fino a <em>Jamaica Station</em> ($8.50) + treno <em>LIRR</em> per <em>Penn Station</em> ($5–7 CityTicket, 20 min). Da Penn Station 6 min a piedi su W 27th St.</li>
+            <li><strong>Ritorno Domenica 27 Dic (AZ 611 alle 21:15):</strong> ritira bagagli in hotel alle <strong>17:00</strong>, parti alle <strong>17:15</strong>. A Roma FCO hai <strong>1h 35m</strong> da T3 a T1: segui subito i cartelli <em>Transiti / Imbarchi A</em>.</li>
+          </ul>
+        </div>
+
+        <div class="card" id="vault-card" style="border:1.5px solid var(--gold);">
+          <div class="card-header">
+            <div>
+              <h3>🔒 Cassaforte Locale (Solo su questo dispositivo)</h3>
+              <div style="font-size:12.5px;color:var(--ink-muted);">I codici salvati qui restano <strong>solo nel <code>localStorage</code> del tuo browser</strong> e non sono presenti nel codice pubblico su GitHub.</div>
+            </div>
+            <span class="badge b-gold">Solo locale</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));gap:10px;margin-bottom:10px;">
+            <div>
+              <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;">Codice PNR Voli</label>
+              <input type="text" id="vault-input-pnr" class="input" placeholder="Es. codice 6 caratteri" style="width:100%;" />
+            </div>
+            <div>
+              <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;">Order # The Pocket</label>
+              <input type="text" id="vault-input-order" class="input" placeholder="Es. # numero ordine" style="width:100%;" />
+            </div>
+            <div>
+              <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;">Nome Check-in</label>
+              <input type="text" id="vault-input-guest" class="input" placeholder="Nome e Cognome" style="width:100%;" />
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button class="btn btn-pine btn-sm" id="btn-save-vault">💾 Salva in Locale</button>
+            <button class="btn btn-sm" id="btn-clear-vault" style="color:var(--crimson);">🗑️ Svuota Cassaforte</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>💾 Salvataggio, Condivisione &amp; Backup</h3>
+          <p style="margin:6px 0 10px;font-size:13px;color:var(--ink-muted);">Tutte le scelte si salvano automaticamente su questo dispositivo. Puoi esportare un file JSON da mandare agli altri 4 compagni di viaggio.</p>
+          <label class="check-toggle" style="font-size:12.5px;margin-bottom:10px;">
+            <input type="checkbox" id="export-include-vault" />
+            Includi i codici della Cassaforte Locale nel file JSON esportato
+          </label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" id="btn-export-json">⬇️ Esporta Stato JSON</button>
+            <label class="btn btn-sm" style="cursor:pointer;">
+              ⬆️ Importa JSON
+              <input type="file" id="input-import-json" accept="application/json" style="display:none;" />
+            </label>
+            <button class="btn btn-sm" id="btn-reset-state" style="color:var(--crimson);">↺ Ripristina Default</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="mobile-nav" id="mobile-nav">
+  <button class="active" data-tab="overview"><span class="m-ico">🏠</span>Home</button>
+  <button data-tab="decisions"><span class="m-ico">⚡</span>Decidi</button>
+  <button data-tab="itinerary"><span class="m-ico">🗓️</span>Giorni</button>
+  <button data-tab="map"><span class="m-ico">🗺️</span>Mappa</button>
+  <button data-tab="places"><span class="m-ico">📍</span>Luoghi</button>
+  <button data-tab="logistics"><span class="m-ico">💶</span>Budget</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+// ============================================================================
+// EMBEDDED DATA FROM GOOGLE MY MAPS (148 KML pins -> 142 deduplicated places)
+// ============================================================================
+const PLACES = [
+  {
+    "id": "p_1",
+    "name": "INNSiDE by Meliá New York NOMAD",
+    "category": "Confermato / Base",
+    "folders": [
+      "Support"
+    ],
+    "neighborhood": "NoMad / Flatiron",
+    "lat": 40.74597,
+    "lng": -73.99258,
+    "distM": 0,
+    "walkMin": 1,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "BASE HOTEL",
+    "tip": "132 W 27th St (tra 6th e 7th Ave). A 6 min a piedi da Penn Station (LIRR da JFK!), 4 min da 230 Fifth/Nubeluz, 4 min da The Jazz Gallery e 1 min da Whole Foods / 7-Eleven.",
+    "defaultStatus": "confermato",
+    "daySuggestion": "Base"
+  },
+  {
+    "id": "p_2",
+    "name": "SUMMIT One Vanderbilt",
+    "category": "Rooftop & Osservatori",
+    "folders": [
+      "Rooftop/Osservatori",
+      "Itinerario filoquita IG - https://www.instagram.com/reel/DdtOBIOoepa/?stkn=MW9iZHA1eHY4emZiOQ=="
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7527746,
+    "lng": -73.9787253,
+    "distM": 1391,
+    "walkMin": 22,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "OSSERVATORIO TOP",
+    "tip": "Aperto anche il 25 Dic (~10:00–22:00). Biglietti a fascia oraria obbligatori in anticipo; spettacolare al tramonto (~16:30) o di mattina con luce limpida.",
+    "defaultStatus": "da_fare",
+    "daySuggestion": "22 Dic"
+  },
+  {
+    "id": "p_3",
+    "name": "FREE - M Social Hotel New York Times Square",
+    "category": "Rooftop & Osservatori",
+    "folders": [
+      "Rooftop/Osservatori"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.76289,
+    "lng": -73.9838038,
+    "distM": 2021,
+    "walkMin": 32,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_4",
+    "name": "FREE - 230 Fifth",
+    "category": "Rooftop & Osservatori",
+    "folders": [
+      "Rooftop/Osservatori"
+    ],
+    "neighborhood": "NoMad / Flatiron",
+    "lat": 40.7441081,
+    "lng": -73.9888201,
+    "distM": 378,
+    "walkMin": 6,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "IGLOO VICINO HOTEL",
+    "tip": "A soli 5 minuti a piedi dall’INNSiDE NoMad! Rooftop con igloo riscaldati vista Empire State Building. Ingresso gratuito (consumazione consigliata).",
+    "defaultStatus": "da_fare",
+    "daySuggestion": "21 Dic"
+  },
+  {
+    "id": "p_5",
+    "name": "Hamilton Park Observation Deck",
+    "category": "Rooftop & Osservatori",
+    "folders": [
+      "Rooftop/Osservatori"
+    ],
+    "neighborhood": "Fuori Manhattan (NJ / LI / SI)",
+    "lat": 40.771383,
+    "lng": -74.0160101,
+    "distM": 3447,
+    "walkMin": 55,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_6",
+    "name": "Peak with Priceless Restaurant & Bar",
+    "category": "Rooftop & Osservatori",
+    "folders": [
+      "Rooftop/Osservatori",
+      "Cibo"
+    ],
+    "neighborhood": "Chelsea / Hudson Yards",
+    "lat": 40.7548096,
+    "lng": -74.0001452,
+    "distM": 1171,
+    "walkMin": 19,
+    "quickChain": false,
+    "kmlNote": "Pranzo panoramico al 101° piano a 60$",
+    "badge": "PRANZO + EDGE GRATIS",
+    "tip": "101° piano di 30 Hudson Yards. Con il pranzo (spesa minima ~$40–60/p o menu fisso finestra ~$95) l’accesso all’osservatorio The Edge è incluso!",
+    "defaultStatus": "opzionale",
+    "daySuggestion": "24 Dic"
+  },
+  {
+    "id": "p_7",
+    "name": "Dear Irving on Hudson Rooftop Bar",
+    "category": "Rooftop & Osservatori",
+    "folders": [
+      "Rooftop/Osservatori"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7561626,
+    "lng": -73.991717,
+    "distM": 1136,
+    "walkMin": 18,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_8",
+    "name": "Ink 48 Hotel",
+    "category": "Rooftop & Osservatori",
+    "folders": [
+      "Rooftop/Osservatori"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7645714,
+    "lng": -73.9959839,
+    "distM": 2088,
+    "walkMin": 33,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_9",
+    "name": "Nubeluz",
+    "category": "Rooftop & Osservatori",
+    "folders": [
+      "Rooftop/Osservatori"
+    ],
+    "neighborhood": "NoMad / Flatiron",
+    "lat": 40.7455382,
+    "lng": -73.9888515,
+    "distM": 318,
+    "walkMin": 5,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "A 4 MIN DALL’HOTEL",
+    "tip": "Rooftop al 50° piano del Ritz-Carlton NoMad, praticamente dietro l’angolo dell’hotel. Ottimo per un cocktail panoramico serale.",
+    "defaultStatus": "opzionale",
+    "daySuggestion": "21 Dic"
+  },
+  {
+    "id": "p_10",
+    "name": "Overstory",
+    "category": "Rooftop & Osservatori",
+    "folders": [
+      "Rooftop/Osservatori"
+    ],
+    "neighborhood": "Lower Manhattan / FiDi",
+    "lat": 40.7065047,
+    "lng": -74.0077715,
+    "distM": 4571,
+    "walkMin": 73,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_11",
+    "name": "Elevated Acre",
+    "category": "Rooftop & Osservatori",
+    "folders": [
+      "Rooftop/Osservatori"
+    ],
+    "neighborhood": "Lower Manhattan / FiDi",
+    "lat": 40.7033361,
+    "lng": -74.0085763,
+    "distM": 4929,
+    "walkMin": 79,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_12",
+    "name": "Pier 57 Rooftop Park",
+    "category": "Rooftop & Osservatori",
+    "folders": [
+      "Rooftop/Osservatori"
+    ],
+    "neighborhood": "Chelsea / Hudson Yards",
+    "lat": 40.7436531,
+    "lng": -74.0106802,
+    "distM": 1546,
+    "walkMin": 25,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_13",
+    "name": "Biblioteca Pubblica di New York",
+    "category": "Rooftop & Osservatori",
+    "folders": [
+      "Rooftop/Osservatori"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7607707,
+    "lng": -73.9770147,
+    "distM": 2104,
+    "walkMin": 34,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "TERRAZZA SNFL",
+    "tip": "Il pin punta sulla 53rd St, ma la terrazza panoramica GRATUITA vista Empire/Bryant Park è alla Stavros Niarchos Foundation Library (455 5th Ave, 7° piano)!",
+    "defaultStatus": "da_fare",
+    "daySuggestion": "22 Dic"
+  },
+  {
+    "id": "p_14",
+    "name": "FREE - CityStore",
+    "category": "Rooftop & Osservatori",
+    "folders": [
+      "Rooftop/Osservatori"
+    ],
+    "neighborhood": "Lower Manhattan / FiDi",
+    "lat": 40.71341,
+    "lng": -74.0035208,
+    "distM": 3736,
+    "walkMin": 60,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_15",
+    "name": "Morgan Library & Museum",
+    "category": "Musei & Cultura",
+    "folders": [
+      "Cultura",
+      "Musei gratuiti"
+    ],
+    "neighborhood": "NoMad / Flatiron",
+    "lat": 40.7492258,
+    "lng": -73.9813971,
+    "distM": 1009,
+    "walkMin": 16,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "ATTENZIONE NATALE",
+    "tip": "Ven 25 Dic è CHIUSO per Natale! Sale storiche gratuite senza prenotazione Mar 22 e Dom 27 ore 15:00–17:00 (verifica orari festivi sul sito).",
+    "defaultStatus": "opzionale",
+    "daySuggestion": "22 Dic"
+  },
+  {
+    "id": "p_16",
+    "name": "Museum of Modern Art",
+    "category": "Musei & Cultura",
+    "folders": [
+      "Cultura"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7614327,
+    "lng": -73.9776216,
+    "distM": 2132,
+    "walkMin": 34,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_17",
+    "name": "Empty Sky",
+    "category": "Musei & Cultura",
+    "folders": [
+      "Cultura"
+    ],
+    "neighborhood": "Fuori Manhattan (NJ / LI / SI)",
+    "lat": 40.7082213,
+    "lng": -74.0349253,
+    "distM": 5509,
+    "walkMin": 88,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_18",
+    "name": "St. Paul's Chapel",
+    "category": "Musei & Cultura",
+    "folders": [
+      "Cultura"
+    ],
+    "neighborhood": "Lower Manhattan / FiDi",
+    "lat": 40.7113281,
+    "lng": -74.0091831,
+    "distM": 4098,
+    "walkMin": 66,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_19",
+    "name": "Fulton Street Art Wall",
+    "category": "Musei & Cultura",
+    "folders": [
+      "Cultura"
+    ],
+    "neighborhood": "Lower Manhattan / FiDi",
+    "lat": 40.7120104,
+    "lng": -74.0115033,
+    "distM": 4099,
+    "walkMin": 66,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_20",
+    "name": "Sheep Meadow",
+    "category": "Musei & Cultura",
+    "folders": [
+      "Cultura"
+    ],
+    "neighborhood": "Upper Side & Central Park",
+    "lat": 40.7717813,
+    "lng": -73.9748418,
+    "distM": 3236,
+    "walkMin": 52,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_21",
+    "name": "Castello di Belvedere",
+    "category": "Musei & Cultura",
+    "folders": [
+      "Cultura"
+    ],
+    "neighborhood": "Upper Side & Central Park",
+    "lat": 40.7794302,
+    "lng": -73.9690677,
+    "distM": 4215,
+    "walkMin": 67,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_22",
+    "name": "Coney Island",
+    "category": "Musei & Cultura",
+    "folders": [
+      "Cultura"
+    ],
+    "neighborhood": "Brooklyn",
+    "lat": 40.5755438,
+    "lng": -73.9707016,
+    "distM": 19040,
+    "walkMin": 305,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_23",
+    "name": "Chinatown",
+    "category": "Musei & Cultura",
+    "folders": [
+      "Cultura"
+    ],
+    "neighborhood": "SoHo / Village / Chinatown",
+    "lat": 40.7157509,
+    "lng": -73.9970307,
+    "distM": 3381,
+    "walkMin": 54,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_24",
+    "name": "Little Italy",
+    "category": "Musei & Cultura",
+    "folders": [
+      "Cultura"
+    ],
+    "neighborhood": "SoHo / Village / Chinatown",
+    "lat": 40.7191413,
+    "lng": -73.9973273,
+    "distM": 3010,
+    "walkMin": 48,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_25",
+    "name": "Intrepid Sea-Air-Space Museum",
+    "category": "Musei & Cultura",
+    "folders": [
+      "Cultura",
+      "Musei gratuiti"
+    ],
+    "neighborhood": "Chelsea / Hudson Yards",
+    "lat": 40.7648801,
+    "lng": -74.0008306,
+    "distM": 2215,
+    "walkMin": 35,
+    "quickChain": false,
+    "kmlNote": "Ingresso libero tutto il giorno.\nBisogna prendere il coupon nell'area biglietteria",
+    "badge": "NOTA MAPPA",
+    "tip": "Non ha un giovedì gratuito settimanale (il Free Friday è solo in mesi selezionati). Ogni giorno si può prendere il Pier Pass gratuito al botteghino per vedere gli aerei sul molo.",
+    "defaultStatus": "opzionale",
+    "daySuggestion": "24 Dic"
+  },
+  {
+    "id": "p_26",
+    "name": "O'Hara's",
+    "category": "Musei & Cultura",
+    "folders": [
+      "Cultura"
+    ],
+    "neighborhood": "Lower Manhattan / FiDi",
+    "lat": 40.7095008,
+    "lng": -74.0126642,
+    "distM": 4394,
+    "walkMin": 70,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_27",
+    "name": "Museo Guggenheim",
+    "category": "Musei & Cultura",
+    "folders": [
+      "Cultura",
+      "Musei gratuiti"
+    ],
+    "neighborhood": "Upper Side & Central Park",
+    "lat": 40.7829796,
+    "lng": -73.9589706,
+    "distM": 4995,
+    "walkMin": 80,
+    "quickChain": false,
+    "kmlNote": "Tutti i lunedì e i sabati dalle 16 alle 17.30 il Guggenheim Museum si avvale della formula “pay as you wish” (da 1$ a 10$).",
+    "badge": "PAY WHAT YOU WISH",
+    "tip": "Orari Pay-What-You-Wish verificati: Sabato 17:00–20:00 e Martedì/Domenica 16:00–17:30 (prenotazione online consigliata). Ottimo Sab 26 prima del Jazz!",
+    "defaultStatus": "opzionale",
+    "daySuggestion": "26 Dic"
+  },
+  {
+    "id": "p_28",
+    "name": "Cattedrale di San Patrizio",
+    "category": "Musei & Cultura",
+    "folders": [
+      "Cultura"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7586117,
+    "lng": -73.9761953,
+    "distM": 1970,
+    "walkMin": 32,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_29",
+    "name": "Roosevelt Island Tramway",
+    "category": "Esperienze",
+    "folders": [
+      "Esperienze",
+      "Itinerario filoquita IG - https://www.instagram.com/reel/DdtOBIOoepa/?stkn=MW9iZHA1eHY4emZiOQ=="
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7612789,
+    "lng": -73.9641664,
+    "distM": 2937,
+    "walkMin": 47,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "da_fare",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_30",
+    "name": "Rockefeller Center",
+    "category": "Esperienze",
+    "folders": [
+      "Esperienze"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7587402,
+    "lng": -73.9786736,
+    "distM": 1841,
+    "walkMin": 29,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_31",
+    "name": "Madison Square Garden",
+    "category": "Esperienze",
+    "folders": [
+      "Esperienze"
+    ],
+    "neighborhood": "NoMad / Flatiron",
+    "lat": 40.7505045,
+    "lng": -73.9934387,
+    "distM": 509,
+    "walkMin": 8,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_32",
+    "name": "Yankee Stadium",
+    "category": "Esperienze",
+    "folders": [
+      "Esperienze"
+    ],
+    "neighborhood": "Harlem / Bronx",
+    "lat": 40.8296426,
+    "lng": -73.9261745,
+    "distM": 10854,
+    "walkMin": 174,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_33",
+    "name": "MetLife Stadium",
+    "category": "Esperienze",
+    "folders": [
+      "Esperienze"
+    ],
+    "neighborhood": "Fuori Manhattan (NJ / LI / SI)",
+    "lat": 40.8135064,
+    "lng": -74.074457,
+    "distM": 10194,
+    "walkMin": 163,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_34",
+    "name": "Washington Square Park",
+    "category": "Esperienze",
+    "folders": [
+      "Esperienze"
+    ],
+    "neighborhood": "SoHo / Village / Chinatown",
+    "lat": 40.7308838,
+    "lng": -73.997332,
+    "distM": 1725,
+    "walkMin": 28,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_35",
+    "name": "Flatiron Building",
+    "category": "Esperienze",
+    "folders": [
+      "Esperienze"
+    ],
+    "neighborhood": "NoMad / Flatiron",
+    "lat": 40.7410605,
+    "lng": -73.9896986,
+    "distM": 597,
+    "walkMin": 10,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_36",
+    "name": "The Palm Court",
+    "category": "Esperienze",
+    "folders": [
+      "Esperienze"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7646318,
+    "lng": -73.9743251,
+    "distM": 2583,
+    "walkMin": 41,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_37",
+    "name": "Empire Outlets",
+    "category": "Esperienze",
+    "folders": [
+      "Esperienze"
+    ],
+    "neighborhood": "Fuori Manhattan (NJ / LI / SI)",
+    "lat": 40.6444979,
+    "lng": -74.0762802,
+    "distM": 13308,
+    "walkMin": 213,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_38",
+    "name": "Radio City Music Hall",
+    "category": "Esperienze",
+    "folders": [
+      "Esperienze"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.759976,
+    "lng": -73.9799772,
+    "distM": 1885,
+    "walkMin": 30,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_39",
+    "name": "FREE - Giardino botanico di New York",
+    "category": "Esperienze",
+    "folders": [
+      "Esperienze"
+    ],
+    "neighborhood": "Harlem / Bronx",
+    "lat": 40.8622871,
+    "lng": -73.8773946,
+    "distM": 16164,
+    "walkMin": 259,
+    "quickChain": false,
+    "kmlNote": "tutti mercoledì entrando dalle 10 alle 11 tutti",
+    "badge": "MER 10-11 GRATIS",
+    "tip": "Accesso gratuito ai giardini esterni per tutti il mercoledì dalle 10:00 alle 11:00 (serra esclusa). Considera ~1h di viaggio e clima invernale.",
+    "defaultStatus": "opzionale",
+    "daySuggestion": "23 Dic"
+  },
+  {
+    "id": "p_40",
+    "name": "Photo Spot One World Trade Center",
+    "category": "Esperienze",
+    "folders": [
+      "Esperienze"
+    ],
+    "neighborhood": "Lower Manhattan / FiDi",
+    "lat": 40.7101535,
+    "lng": -74.0078305,
+    "distM": 4185,
+    "walkMin": 67,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_41",
+    "name": "Grand Central Terminal",
+    "category": "Itinerario IG",
+    "folders": [
+      "Itinerario filoquita IG - https://www.instagram.com/reel/DdtOBIOoepa/?stkn=MW9iZHA1eHY4emZiOQ=="
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.752714,
+    "lng": -73.9772269,
+    "distM": 1495,
+    "walkMin": 24,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "da_fare",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_42",
+    "name": "New York Public Library",
+    "category": "Itinerario IG",
+    "folders": [
+      "Itinerario filoquita IG - https://www.instagram.com/reel/DdtOBIOoepa/?stkn=MW9iZHA1eHY4emZiOQ=="
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7531823,
+    "lng": -73.9822534,
+    "distM": 1183,
+    "walkMin": 19,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "da_fare",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_43",
+    "name": "Bryant Park",
+    "category": "Itinerario IG",
+    "folders": [
+      "Itinerario filoquita IG - https://www.instagram.com/reel/DdtOBIOoepa/?stkn=MW9iZHA1eHY4emZiOQ=="
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7535367,
+    "lng": -73.9829529,
+    "distM": 1169,
+    "walkMin": 19,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "da_fare",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_44",
+    "name": "Times Square",
+    "category": "Itinerario IG",
+    "folders": [
+      "Itinerario filoquita IG - https://www.instagram.com/reel/DdtOBIOoepa/?stkn=MW9iZHA1eHY4emZiOQ=="
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7579747,
+    "lng": -73.9855426,
+    "distM": 1461,
+    "walkMin": 23,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "da_fare",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_45",
+    "name": "Battery Park",
+    "category": "Itinerario IG",
+    "folders": [
+      "Itinerario filoquita IG - https://www.instagram.com/reel/DdtOBIOoepa/?stkn=MW9iZHA1eHY4emZiOQ=="
+    ],
+    "neighborhood": "Lower Manhattan / FiDi",
+    "lat": 40.7029312,
+    "lng": -74.0153603,
+    "distM": 5156,
+    "walkMin": 82,
+    "quickChain": false,
+    "kmlNote": "Da qui prendere il traghetto GRATUITO.\nWhitehall terminal.\nArrivi, entri nel terminal, sali, nessuna fila in biglietteria.\n24/7 ogni 30' \n90 minuti A/R prendendo l'altro traghetto al ritorno a Staten Island",
+    "badge": "TRAGHETTO GRATIS",
+    "tip": "Staten Island Ferry gratuito 24/7 dal Whitehall Terminal (ogni 30’ nei giorni festivi/weekend, ~90 min A/R per foto Statua della Libertà gratis).",
+    "defaultStatus": "da_fare",
+    "daySuggestion": "23 Dic"
+  },
+  {
+    "id": "p_46",
+    "name": "Statua della Libertà",
+    "category": "Itinerario IG",
+    "folders": [
+      "Itinerario filoquita IG - https://www.instagram.com/reel/DdtOBIOoepa/?stkn=MW9iZHA1eHY4emZiOQ=="
+    ],
+    "neighborhood": "Fuori Manhattan (NJ / LI / SI)",
+    "lat": 40.6892494,
+    "lng": -74.0445004,
+    "distM": 7676,
+    "walkMin": 123,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "da_fare",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_47",
+    "name": "Ellis Island",
+    "category": "Itinerario IG",
+    "folders": [
+      "Itinerario filoquita IG - https://www.instagram.com/reel/DdtOBIOoepa/?stkn=MW9iZHA1eHY4emZiOQ=="
+    ],
+    "neighborhood": "Fuori Manhattan (NJ / LI / SI)",
+    "lat": 40.6994748,
+    "lng": -74.0395587,
+    "distM": 6512,
+    "walkMin": 104,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "da_fare",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_48",
+    "name": "Wall Street",
+    "category": "Itinerario IG",
+    "folders": [
+      "Itinerario filoquita IG - https://www.instagram.com/reel/DdtOBIOoepa/?stkn=MW9iZHA1eHY4emZiOQ=="
+    ],
+    "neighborhood": "Lower Manhattan / FiDi",
+    "lat": 40.7061801,
+    "lng": -74.0091197,
+    "distM": 4639,
+    "walkMin": 74,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "da_fare",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_49",
+    "name": "Oculus World Trade Center",
+    "category": "Itinerario IG",
+    "folders": [
+      "Itinerario filoquita IG - https://www.instagram.com/reel/DdtOBIOoepa/?stkn=MW9iZHA1eHY4emZiOQ=="
+    ],
+    "neighborhood": "Lower Manhattan / FiDi",
+    "lat": 40.7118042,
+    "lng": -74.0118498,
+    "distM": 4132,
+    "walkMin": 66,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "da_fare",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_50",
+    "name": "National September 11 Memorial & Museum",
+    "category": "Musei & Cultura",
+    "folders": [
+      "Itinerario filoquita IG - https://www.instagram.com/reel/DdtOBIOoepa/?stkn=MW9iZHA1eHY4emZiOQ==",
+      "Musei gratuiti"
+    ],
+    "neighborhood": "Lower Manhattan / FiDi",
+    "lat": 40.7115776,
+    "lng": -74.0133362,
+    "distM": 4205,
+    "walkMin": 67,
+    "quickChain": false,
+    "kmlNote": "Ingresso libero dalle 17:00 in poi.\nBiglietti lo stesso giorno sul loro sito.",
+    "badge": "VERIFICA LUNEDÌ",
+    "tip": "Memorial esterno sempre gratis. Museo gratis il lunedì 17:30–19:00 (biglietti online lunedì alle 07:00), ma Lun 21 atterrate alle 14:15 a JFK: quasi impossibile arrivare per le 17:00!",
+    "defaultStatus": "da_fare",
+    "daySuggestion": "23 Dic"
+  },
+  {
+    "id": "p_51",
+    "name": "Williamsburg",
+    "category": "Itinerario IG",
+    "folders": [
+      "Itinerario filoquita IG - https://www.instagram.com/reel/DdtOBIOoepa/?stkn=MW9iZHA1eHY4emZiOQ=="
+    ],
+    "neighborhood": "Brooklyn",
+    "lat": 40.7081156,
+    "lng": -73.9570696,
+    "distM": 5164,
+    "walkMin": 83,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "da_fare",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_52",
+    "name": "North 5th Street Pier and Park",
+    "category": "Itinerario IG",
+    "folders": [
+      "Itinerario filoquita IG - https://www.instagram.com/reel/DdtOBIOoepa/?stkn=MW9iZHA1eHY4emZiOQ=="
+    ],
+    "neighborhood": "Brooklyn",
+    "lat": 40.7202338,
+    "lng": -73.9641344,
+    "distM": 3733,
+    "walkMin": 60,
+    "quickChain": false,
+    "kmlNote": "Da qui prendere il traghetto per DUMBO",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "da_fare",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_53",
+    "name": "DUMBO",
+    "category": "Itinerario IG",
+    "folders": [
+      "Itinerario filoquita IG - https://www.instagram.com/reel/DdtOBIOoepa/?stkn=MW9iZHA1eHY4emZiOQ=="
+    ],
+    "neighborhood": "Brooklyn",
+    "lat": 40.7033164,
+    "lng": -73.9881451,
+    "distM": 4758,
+    "walkMin": 76,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "da_fare",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_54",
+    "name": "Ponte di Brooklyn",
+    "category": "Itinerario IG",
+    "folders": [
+      "Itinerario filoquita IG - https://www.instagram.com/reel/DdtOBIOoepa/?stkn=MW9iZHA1eHY4emZiOQ=="
+    ],
+    "neighborhood": "Brooklyn",
+    "lat": 40.7060855,
+    "lng": -73.9968643,
+    "distM": 4450,
+    "walkMin": 71,
+    "quickChain": false,
+    "kmlNote": "Vista da Brooklin verso Manhattan",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "da_fare",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_55",
+    "name": "Central Park",
+    "category": "Itinerario IG",
+    "folders": [
+      "Itinerario filoquita IG - https://www.instagram.com/reel/DdtOBIOoepa/?stkn=MW9iZHA1eHY4emZiOQ=="
+    ],
+    "neighborhood": "Upper Side & Central Park",
+    "lat": 40.7825547,
+    "lng": -73.9655834,
+    "distM": 4660,
+    "walkMin": 75,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "da_fare",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_56",
+    "name": "American Museum of Natural History",
+    "category": "Musei & Cultura",
+    "folders": [
+      "Itinerario filoquita IG - https://www.instagram.com/reel/DdtOBIOoepa/?stkn=MW9iZHA1eHY4emZiOQ==",
+      "Musei gratuiti"
+    ],
+    "neighborhood": "Upper Side & Central Park",
+    "lat": 40.7813241,
+    "lng": -73.9739882,
+    "distM": 4232,
+    "walkMin": 68,
+    "quickChain": false,
+    "kmlNote": "Ultima ora di apertura",
+    "badge": "ULTIMA ORA GRATIS",
+    "tip": "Ingresso gratuito per tutti nell’ultima ora di apertura (16:30–17:30). Ideale abbinarlo al pomeriggio di Central Park.",
+    "defaultStatus": "opzionale",
+    "daySuggestion": "25 Dic"
+  },
+  {
+    "id": "p_57",
+    "name": "Top of the Rock",
+    "category": "Itinerario IG",
+    "folders": [
+      "Itinerario filoquita IG - https://www.instagram.com/reel/DdtOBIOoepa/?stkn=MW9iZHA1eHY4emZiOQ=="
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7593495,
+    "lng": -73.9794087,
+    "distM": 1856,
+    "walkMin": 30,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "VISTA EMPIRE",
+    "tip": "Aperto a Natale. Prenotazione oraria consigliata; l’Albero del Rockefeller Center sotto è acceso 24h su 24 il 25 Dicembre.",
+    "defaultStatus": "opzionale",
+    "daySuggestion": "25 Dic"
+  },
+  {
+    "id": "p_58",
+    "name": "Empire State Building",
+    "category": "Itinerario IG",
+    "folders": [
+      "Itinerario filoquita IG - https://www.instagram.com/reel/DdtOBIOoepa/?stkn=MW9iZHA1eHY4emZiOQ=="
+    ],
+    "neighborhood": "NoMad / Flatiron",
+    "lat": 40.7484405,
+    "lng": -73.9856644,
+    "distM": 644,
+    "walkMin": 10,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "APERTO 365 GG",
+    "tip": "Aperto anche a Natale fino a tardi, ingresso a fascia oraria obbligatorio. Vicino a NoMad (10 min a piedi dall’hotel).",
+    "defaultStatus": "opzionale",
+    "daySuggestion": "24 Dic"
+  },
+  {
+    "id": "p_59",
+    "name": "High Line Interim Walkway",
+    "category": "Itinerario IG",
+    "folders": [
+      "Itinerario filoquita IG - https://www.instagram.com/reel/DdtOBIOoepa/?stkn=MW9iZHA1eHY4emZiOQ=="
+    ],
+    "neighborhood": "Chelsea / Hudson Yards",
+    "lat": 40.7548149,
+    "lng": -74.0059591,
+    "distM": 1496,
+    "walkMin": 24,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "da_fare",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_60",
+    "name": "Chelsea Market",
+    "category": "Itinerario IG",
+    "folders": [
+      "Itinerario filoquita IG - https://www.instagram.com/reel/DdtOBIOoepa/?stkn=MW9iZHA1eHY4emZiOQ=="
+    ],
+    "neighborhood": "Chelsea / Hudson Yards",
+    "lat": 40.7424396,
+    "lng": -74.0061439,
+    "distM": 1208,
+    "walkMin": 19,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "da_fare",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_61",
+    "name": "Little Island",
+    "category": "Itinerario IG",
+    "folders": [
+      "Itinerario filoquita IG - https://www.instagram.com/reel/DdtOBIOoepa/?stkn=MW9iZHA1eHY4emZiOQ=="
+    ],
+    "neighborhood": "Chelsea / Hudson Yards",
+    "lat": 40.7420024,
+    "lng": -74.010299,
+    "distM": 1557,
+    "walkMin": 25,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "da_fare",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_62",
+    "name": "Harlem",
+    "category": "Itinerario IG",
+    "folders": [
+      "Itinerario filoquita IG - https://www.instagram.com/reel/DdtOBIOoepa/?stkn=MW9iZHA1eHY4emZiOQ=="
+    ],
+    "neighborhood": "Harlem / Bronx",
+    "lat": 40.8078786,
+    "lng": -73.9454154,
+    "distM": 7947,
+    "walkMin": 127,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "da_fare",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_63",
+    "name": "The Greater Refuge Temple",
+    "category": "Itinerario IG",
+    "folders": [
+      "Itinerario filoquita IG - https://www.instagram.com/reel/DdtOBIOoepa/?stkn=MW9iZHA1eHY4emZiOQ=="
+    ],
+    "neighborhood": "Harlem / Bronx",
+    "lat": 40.8083238,
+    "lng": -73.948477,
+    "distM": 7865,
+    "walkMin": 126,
+    "quickChain": false,
+    "kmlNote": "Messa Gospel",
+    "badge": "GOSPEL DOM 11:00",
+    "tip": "2081 Adam Clayton Powell Jr Blvd (Harlem). Culto Gospel domenicale alle 11:00 (arriva entro le 10:30, abbigliamento sobrio, niente foto/video). Perfetto Dom 27 Dic!",
+    "defaultStatus": "da_fare",
+    "daySuggestion": "27 Dic"
+  },
+  {
+    "id": "p_64",
+    "name": "The Broadway Theatre",
+    "category": "Itinerario IG",
+    "folders": [
+      "Itinerario filoquita IG - https://www.instagram.com/reel/DdtOBIOoepa/?stkn=MW9iZHA1eHY4emZiOQ=="
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7632593,
+    "lng": -73.983051,
+    "distM": 2083,
+    "walkMin": 33,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "da_fare",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_65",
+    "name": "Pastaru Pastificio",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "Fuori Manhattan (NJ / LI / SI)",
+    "lat": 40.7426262,
+    "lng": -73.6410868,
+    "distM": 29614,
+    "walkMin": 474,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "FUORI MANHATTAN",
+    "tip": "Attenzione: il pin è a Mineola (Long Island, ~35 km da Manhattan!). Da ignorare salvo tappe fuori città.",
+    "defaultStatus": "scartato",
+    "daySuggestion": "-"
+  },
+  {
+    "id": "p_66",
+    "name": "Ellen's Stardust Diner",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7618723,
+    "lng": -73.9834356,
+    "distM": 1929,
+    "walkMin": 31,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_67",
+    "name": "7-Eleven",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "Lower Manhattan / FiDi",
+    "lat": 40.7078278,
+    "lng": -74.0056597,
+    "distM": 4382,
+    "walkMin": 70,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_68",
+    "name": "7-Eleven",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "Lower Manhattan / FiDi",
+    "lat": 40.7076413,
+    "lng": -74.0138703,
+    "distM": 4624,
+    "walkMin": 74,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_69",
+    "name": "7-Eleven",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "Lower Manhattan / FiDi",
+    "lat": 40.7135918,
+    "lng": -74.0092858,
+    "distM": 3866,
+    "walkMin": 62,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_70",
+    "name": "7-Eleven",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "SoHo / Village / Chinatown",
+    "lat": 40.7155613,
+    "lng": -74.0053156,
+    "distM": 3547,
+    "walkMin": 57,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_71",
+    "name": "7-Eleven",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "SoHo / Village / Chinatown",
+    "lat": 40.7182516,
+    "lng": -74.000929,
+    "distM": 3161,
+    "walkMin": 51,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_72",
+    "name": "7-Eleven",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "Upper Side & Central Park",
+    "lat": 40.7964539,
+    "lng": -73.9683902,
+    "distM": 5972,
+    "walkMin": 96,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_73",
+    "name": "7-Eleven",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "Upper Side & Central Park",
+    "lat": 40.776298,
+    "lng": -73.955481,
+    "distM": 4597,
+    "walkMin": 74,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_74",
+    "name": "7-Eleven",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "Upper Side & Central Park",
+    "lat": 40.7778252,
+    "lng": -73.949025,
+    "distM": 5099,
+    "walkMin": 82,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_75",
+    "name": "7-Eleven",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "Upper Side & Central Park",
+    "lat": 40.7746027,
+    "lng": -73.9477154,
+    "distM": 4941,
+    "walkMin": 79,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_76",
+    "name": "7-Eleven",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7643597,
+    "lng": -73.9618756,
+    "distM": 3297,
+    "walkMin": 53,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_77",
+    "name": "7-Eleven",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "Upper Side & Central Park",
+    "lat": 40.7967296,
+    "lng": -73.9376124,
+    "distM": 7300,
+    "walkMin": 117,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_78",
+    "name": "7-Eleven",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7639979,
+    "lng": -73.9851384,
+    "distM": 2100,
+    "walkMin": 34,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_79",
+    "name": "7-Eleven",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7577618,
+    "lng": -73.989631,
+    "distM": 1335,
+    "walkMin": 21,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_80",
+    "name": "Liberty Bagels Wall Street",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "Lower Manhattan / FiDi",
+    "lat": 40.7058715,
+    "lng": -74.0129819,
+    "distM": 4779,
+    "walkMin": 76,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_81",
+    "name": "Liberty Bagels 7 Ave",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7519421,
+    "lng": -73.9901645,
+    "distM": 695,
+    "walkMin": 11,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_82",
+    "name": "Liberty Bagels Flatiron",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "NoMad / Flatiron",
+    "lat": 40.7417673,
+    "lng": -73.9907595,
+    "distM": 492,
+    "walkMin": 8,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_83",
+    "name": "Liberty Bagels 5th Ave",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.763203,
+    "lng": -73.972675,
+    "distM": 2546,
+    "walkMin": 41,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_84",
+    "name": "Liberty Bagels Grand Central",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.756565,
+    "lng": -73.9777634,
+    "distM": 1716,
+    "walkMin": 27,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_85",
+    "name": "Joe's Pizza Broadway",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7546795,
+    "lng": -73.9870291,
+    "distM": 1075,
+    "walkMin": 17,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_86",
+    "name": "Joe's Pizza",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "SoHo / Village / Chinatown",
+    "lat": 40.7306597,
+    "lng": -74.0021707,
+    "distM": 1884,
+    "walkMin": 30,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_87",
+    "name": "Joe’s Pizza",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "Lower Manhattan / FiDi",
+    "lat": 40.7100842,
+    "lng": -74.007677,
+    "distM": 4188,
+    "walkMin": 67,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_88",
+    "name": "Joe's Pizza",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "SoHo / Village / Chinatown",
+    "lat": 40.7332362,
+    "lng": -73.9876852,
+    "distM": 1475,
+    "walkMin": 24,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_89",
+    "name": "Joe's Pizza",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "NoMad / Flatiron",
+    "lat": 40.7438981,
+    "lng": -73.9997252,
+    "distM": 645,
+    "walkMin": 10,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_90",
+    "name": "Joe's Pizza",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "Brooklyn",
+    "lat": 40.7168896,
+    "lng": -73.958936,
+    "distM": 4300,
+    "walkMin": 69,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_91",
+    "name": "Bubby's",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "SoHo / Village / Chinatown",
+    "lat": 40.719819,
+    "lng": -74.0083829,
+    "distM": 3198,
+    "walkMin": 51,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_92",
+    "name": "Shake Shack West Village",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "SoHo / Village / Chinatown",
+    "lat": 40.7292192,
+    "lng": -74.0054594,
+    "distM": 2156,
+    "walkMin": 34,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_93",
+    "name": "Shake Shack Battery Park City",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "SoHo / Village / Chinatown",
+    "lat": 40.7152189,
+    "lng": -74.0148807,
+    "distM": 3902,
+    "walkMin": 62,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_94",
+    "name": "Shake Shack",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "Lower Manhattan / FiDi",
+    "lat": 40.710501,
+    "lng": -74.0090004,
+    "distM": 4180,
+    "walkMin": 67,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_95",
+    "name": "Shake Shack Astor Place",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "SoHo / Village / Chinatown",
+    "lat": 40.7300922,
+    "lng": -73.9900398,
+    "distM": 1778,
+    "walkMin": 28,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_96",
+    "name": "Shake Shack Madison Square Park",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "NoMad / Flatiron",
+    "lat": 40.741518,
+    "lng": -73.9881734,
+    "distM": 619,
+    "walkMin": 10,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_97",
+    "name": "Shake Shack Lower East Side",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "SoHo / Village / Chinatown",
+    "lat": 40.7193681,
+    "lng": -73.9866963,
+    "distM": 2999,
+    "walkMin": 48,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_98",
+    "name": "Shake Shack Meatpacking District",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "Chelsea / Hudson Yards",
+    "lat": 40.7397991,
+    "lng": -74.0081894,
+    "distM": 1483,
+    "walkMin": 24,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_99",
+    "name": "Shake Shack Dumbo",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "Brooklyn",
+    "lat": 40.7030779,
+    "lng": -73.9939529,
+    "distM": 4771,
+    "walkMin": 76,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_100",
+    "name": "Shake Shack Theater District",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7584105,
+    "lng": -73.989219,
+    "distM": 1412,
+    "walkMin": 23,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_101",
+    "name": "Shake Shack Herald Square",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7514265,
+    "lng": -73.9879403,
+    "distM": 722,
+    "walkMin": 12,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_102",
+    "name": "Whole Foods Market",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "Brooklyn",
+    "lat": 40.7161409,
+    "lng": -73.9597096,
+    "distM": 4321,
+    "walkMin": 69,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_103",
+    "name": "Whole Foods Market",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "SoHo / Village / Chinatown",
+    "lat": 40.7310514,
+    "lng": -73.980845,
+    "distM": 1931,
+    "walkMin": 31,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_104",
+    "name": "Whole Foods Market",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7545529,
+    "lng": -73.984657,
+    "distM": 1165,
+    "walkMin": 19,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_105",
+    "name": "Whole Foods Market",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "SoHo / Village / Chinatown",
+    "lat": 40.7346935,
+    "lng": -73.9912519,
+    "distM": 1259,
+    "walkMin": 20,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_106",
+    "name": "Whole Foods Market",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "SoHo / Village / Chinatown",
+    "lat": 40.7238246,
+    "lng": -73.9923102,
+    "distM": 2463,
+    "walkMin": 39,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_107",
+    "name": "Whole Foods Market",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "NoMad / Flatiron",
+    "lat": 40.7437483,
+    "lng": -73.9855594,
+    "distM": 641,
+    "walkMin": 10,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_108",
+    "name": "Whole Foods Market",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "NoMad / Flatiron",
+    "lat": 40.7449592,
+    "lng": -73.9952913,
+    "distM": 255,
+    "walkMin": 4,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_109",
+    "name": "Whole Foods Market",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "Brooklyn",
+    "lat": 40.7116124,
+    "lng": -73.9420881,
+    "distM": 5718,
+    "walkMin": 91,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_110",
+    "name": "Whole Foods Market",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7595722,
+    "lng": -73.9663329,
+    "distM": 2679,
+    "walkMin": 43,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_111",
+    "name": "Whole Foods Market",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "SoHo / Village / Chinatown",
+    "lat": 40.7155877,
+    "lng": -74.0114521,
+    "distM": 3734,
+    "walkMin": 60,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_112",
+    "name": "ALDI",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7577483,
+    "lng": -73.9904066,
+    "distM": 1322,
+    "walkMin": 21,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_113",
+    "name": "ALDI",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "Upper Side & Central Park",
+    "lat": 40.7953571,
+    "lng": -73.9310746,
+    "distM": 7549,
+    "walkMin": 121,
+    "quickChain": true,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_114",
+    "name": "Shaver Hall",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7513554,
+    "lng": -73.9827225,
+    "distM": 1024,
+    "walkMin": 16,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_115",
+    "name": "Eataly Chiosco",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "NoMad / Flatiron",
+    "lat": 40.7420204,
+    "lng": -73.9890699,
+    "distM": 529,
+    "walkMin": 8,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_116",
+    "name": "$ Gallagher's Steak House",
+    "category": "Cibo & Market",
+    "folders": [
+      "Cibo"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7628486,
+    "lng": -73.9838549,
+    "distM": 2016,
+    "walkMin": 32,
+    "quickChain": false,
+    "kmlNote": "Lunch Special a 34$ a testa con antipasto a scelta, carne con contorno e cheesecake",
+    "badge": "LUNCH $34",
+    "tip": "228 W 52nd St. Lunch Special $34 (3 portate) tutti i giorni 11:45–15:45, MA ESCLUSO IL 25 DICEMBRE (Natale). Ottimo Sab 26 prima del Pocket o Mar 22!",
+    "defaultStatus": "opzionale",
+    "daySuggestion": "26 Dic"
+  },
+  {
+    "id": "p_117",
+    "name": "Grand Slam New York",
+    "category": "Souvenir & FDNY",
+    "folders": [
+      "Souvenir"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7591631,
+    "lng": -73.9854098,
+    "distM": 1586,
+    "walkMin": 25,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_118",
+    "name": "Gifts on the Square",
+    "category": "Souvenir & FDNY",
+    "folders": [
+      "Souvenir"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7603823,
+    "lng": -73.9840436,
+    "distM": 1756,
+    "walkMin": 28,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_119",
+    "name": "Gift Expression Inc",
+    "category": "Souvenir & FDNY",
+    "folders": [
+      "Souvenir"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7593188,
+    "lng": -73.9880731,
+    "distM": 1532,
+    "walkMin": 25,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_120",
+    "name": "Gotham Gifts",
+    "category": "Souvenir & FDNY",
+    "folders": [
+      "Souvenir"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7603864,
+    "lng": -73.9878782,
+    "distM": 1651,
+    "walkMin": 26,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_121",
+    "name": "Theatre Circle",
+    "category": "Souvenir & FDNY",
+    "folders": [
+      "Souvenir"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7583014,
+    "lng": -73.9885097,
+    "distM": 1413,
+    "walkMin": 23,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_122",
+    "name": "FDNY Engine 54/Ladder 4/Battalion 9",
+    "category": "Souvenir & FDNY",
+    "folders": [
+      "Souvenir"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7607837,
+    "lng": -73.9869333,
+    "distM": 1715,
+    "walkMin": 27,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_123",
+    "name": "FDNY Engine 7, Ladder 1, Battalion 1",
+    "category": "Souvenir & FDNY",
+    "folders": [
+      "Souvenir"
+    ],
+    "neighborhood": "SoHo / Village / Chinatown",
+    "lat": 40.7154018,
+    "lng": -74.0061306,
+    "distM": 3586,
+    "walkMin": 57,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_124",
+    "name": "FDNY Engine 1/Ladder 24",
+    "category": "Souvenir & FDNY",
+    "folders": [
+      "Souvenir"
+    ],
+    "neighborhood": "NoMad / Flatiron",
+    "lat": 40.7485676,
+    "lng": -73.9910449,
+    "distM": 316,
+    "walkMin": 5,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_125",
+    "name": "FDNY Rescue 1",
+    "category": "Souvenir & FDNY",
+    "folders": [
+      "Souvenir"
+    ],
+    "neighborhood": "Chelsea / Hudson Yards",
+    "lat": 40.7607549,
+    "lng": -73.9965583,
+    "distM": 1678,
+    "walkMin": 27,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_126",
+    "name": "FDNY Ten House",
+    "category": "Souvenir & FDNY",
+    "folders": [
+      "Souvenir"
+    ],
+    "neighborhood": "Lower Manhattan / FiDi",
+    "lat": 40.7099753,
+    "lng": -74.0125282,
+    "distM": 4341,
+    "walkMin": 69,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_127",
+    "name": "FDNY Ladder 8",
+    "category": "Souvenir & FDNY",
+    "folders": [
+      "Souvenir"
+    ],
+    "neighborhood": "SoHo / Village / Chinatown",
+    "lat": 40.719559,
+    "lng": -74.0066219,
+    "distM": 3166,
+    "walkMin": 51,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_128",
+    "name": "Zoo del Bronx",
+    "category": "Musei & Cultura",
+    "folders": [
+      "Musei gratuiti"
+    ],
+    "neighborhood": "Harlem / Bronx",
+    "lat": 40.8501415,
+    "lng": -73.8767217,
+    "distM": 15142,
+    "walkMin": 242,
+    "quickChain": false,
+    "kmlNote": "Orari specifici.\nPrenotazioni il lunedì della stessa settimana alle 17:00",
+    "badge": "MERCOLEDÌ PRENOT.",
+    "tip": "Ingresso limitato il mercoledì (prenotazione obbligatoria lunedì alle 17:00 della stessa settimana). Circa 1h da NoMad.",
+    "defaultStatus": "opzionale",
+    "daySuggestion": "23 Dic"
+  },
+  {
+    "id": "p_129",
+    "name": "The Pocket Jazz Club",
+    "category": "Confermato / Base",
+    "folders": [
+      "Jazz club"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.757798,
+    "lng": -73.9837873,
+    "distM": 1509,
+    "walkMin": 24,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "PRENOTATO 26 DIC",
+    "tip": "130 W 46th St. Cyrus Chestnut Plays Charlie Brown Christmas (Table Seat ×5, $232.03). Porte 20:30, Show 21:00. Check-in con nome e codice ordine salvati nella Cassaforte Locale.",
+    "defaultStatus": "confermato",
+    "daySuggestion": "26 Dic"
+  },
+  {
+    "id": "p_130",
+    "name": "Red Rooster Harlem",
+    "category": "Jazz Club",
+    "folders": [
+      "Jazz club"
+    ],
+    "neighborhood": "Harlem / Bronx",
+    "lat": 40.8081442,
+    "lng": -73.9448817,
+    "distM": 7995,
+    "walkMin": 128,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_131",
+    "name": "Smoke",
+    "category": "Jazz Club",
+    "folders": [
+      "Jazz club"
+    ],
+    "neighborhood": "Harlem / Bronx",
+    "lat": 40.8011101,
+    "lng": -73.9682369,
+    "distM": 6465,
+    "walkMin": 103,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_132",
+    "name": "Tomi Jazz",
+    "category": "Jazz Club",
+    "folders": [
+      "Jazz club"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7571749,
+    "lng": -73.9678057,
+    "distM": 2431,
+    "walkMin": 39,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_133",
+    "name": "Blue Note Jazz Club",
+    "category": "Jazz Club",
+    "folders": [
+      "Jazz club"
+    ],
+    "neighborhood": "SoHo / Village / Chinatown",
+    "lat": 40.7309083,
+    "lng": -74.0006557,
+    "distM": 1808,
+    "walkMin": 29,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_134",
+    "name": "The Django",
+    "category": "Jazz Club",
+    "folders": [
+      "Jazz club"
+    ],
+    "neighborhood": "SoHo / Village / Chinatown",
+    "lat": 40.7194085,
+    "lng": -74.0049093,
+    "distM": 3131,
+    "walkMin": 50,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_135",
+    "name": "Birdland",
+    "category": "Jazz Club",
+    "folders": [
+      "Jazz club"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7590889,
+    "lng": -73.9897175,
+    "distM": 1479,
+    "walkMin": 24,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_136",
+    "name": "Village Vanguard",
+    "category": "Jazz Club",
+    "folders": [
+      "Jazz club"
+    ],
+    "neighborhood": "Chelsea / Hudson Yards",
+    "lat": 40.7360334,
+    "lng": -74.0016548,
+    "distM": 1344,
+    "walkMin": 22,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_137",
+    "name": "Zinc Bar",
+    "category": "Jazz Club",
+    "folders": [
+      "Jazz club"
+    ],
+    "neighborhood": "SoHo / Village / Chinatown",
+    "lat": 40.7296714,
+    "lng": -73.9989913,
+    "distM": 1891,
+    "walkMin": 30,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_138",
+    "name": "The Jazz Gallery",
+    "category": "Jazz Club",
+    "folders": [
+      "Jazz club"
+    ],
+    "neighborhood": "NoMad / Flatiron",
+    "lat": 40.7445736,
+    "lng": -73.9886311,
+    "distM": 367,
+    "walkMin": 6,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_139",
+    "name": "Mezzrow",
+    "category": "Jazz Club",
+    "folders": [
+      "Jazz club"
+    ],
+    "neighborhood": "SoHo / Village / Chinatown",
+    "lat": 40.7346,
+    "lng": -74.001924,
+    "distM": 1489,
+    "walkMin": 24,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_140",
+    "name": "Ornithology Jazz Club",
+    "category": "Jazz Club",
+    "folders": [
+      "Jazz club"
+    ],
+    "neighborhood": "Brooklyn",
+    "lat": 40.6955888,
+    "lng": -73.9319823,
+    "distM": 7580,
+    "walkMin": 121,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  },
+  {
+    "id": "p_141",
+    "name": "Eataly SoHo",
+    "category": "Confermato / Base",
+    "folders": [
+      "Confermati"
+    ],
+    "neighborhood": "SoHo / Village / Chinatown",
+    "lat": 40.7212,
+    "lng": -73.9985,
+    "distM": 2799,
+    "walkMin": 45,
+    "quickChain": false,
+    "kmlNote": "200 Lafayette St, New York, NY 10012 — Pranzo di Natale confermato (25 Dicembre, $58/persona bevande escluse, 5 pax).",
+    "badge": "NATALE CONFERMATO",
+    "tip": "200 Lafayette St (angolo Broome St). Pranzo di Natale confermato a $58/persona bevande escluse (5 pax).",
+    "defaultStatus": "confermato",
+    "daySuggestion": "25 Dic"
+  },
+  {
+    "id": "p_142",
+    "name": "JFK Airport - Terminal 1",
+    "category": "Logistica",
+    "folders": [
+      "Support"
+    ],
+    "neighborhood": "Aeroporto JFK",
+    "lat": 40.6438,
+    "lng": -73.7897,
+    "distM": 20533,
+    "walkMin": 329,
+    "quickChain": false,
+    "kmlNote": "Arrivo AZ 608 (21 Dic 14:15) · Partenza AZ 611 (27 Dic 21:15). Collegato via AirTrain a Jamaica (LIRR diretto per Penn Station a 6 min dall’hotel).",
+    "badge": "",
+    "tip": "",
+    "defaultStatus": "opzionale",
+    "daySuggestion": ""
+  }
+];
+const HOTEL_COORDS = { lat: 40.74597, lng: -73.99258 };
+
+// ============================================================================
+// DECISION GROUPS DATA
+// ============================================================================
+const DECISION_GROUPS = [
+  {
+    id: 'observatory',
+    type: 'multi',
+    title: '1. Osservatori Panoramici & Rooftop',
+    subtitle: 'Dicembre: il tramonto è alle 16:32! Scegli 1–2 osservatori a pagamento + i rooftop gratuiti vicino all’hotel.',
+    options: [
+      { id: 'obs_summit', label: 'SUMMIT One Vanderbilt', pricePerPax: 46, badge: 'TOP SCELTA IG', desc: 'Specchi, installazioni, vista ravvicinata su Chrysler e Empire. Aperto a Natale (~10–22). Prenotazione oraria obbligatoria.', placeId: 'p_2', defaultSelected: true },
+      { id: 'obs_totr', label: 'Top of the Rock', pricePerPax: 44, badge: 'VISTA CLASSICA', desc: 'Vista frontale perfetta su Empire State Building + Central Park. Aperto a Natale. Sotto c’è l’Albero del Rockefeller.', placeId: 'p_57', defaultSelected: false },
+      { id: 'obs_esb', label: 'Empire State Building', pricePerPax: 48, badge: 'A 10 MIN HOTEL', desc: 'Iconico 86° piano, aperto 365 giorni fino a tarda sera. Vicinissimo all’hotel INNSiDE NoMad.', placeId: 'p_58', defaultSelected: false },
+      { id: 'obs_peak', label: 'Peak with Priceless (Pranzo + Edge GRATIS)', pricePerPax: 65, badge: 'SMART COMBO', desc: 'Pranzo al 101° piano di Hudson Yards: con spesa minima (~$60–65 o $95 finestra) l’ingresso a The Edge è incluso!', placeId: 'p_6', defaultSelected: false },
+      { id: 'obs_230fifth', label: '230 Fifth Rooftop (Igloo riscaldati)', pricePerPax: 0, badge: 'GRATIS · 5 MIN HOTEL', desc: 'Ingresso gratuito, igloo riscaldati con vista diretta sull’Empire. Perfetto la prima sera Lun 21!', placeId: 'p_4', defaultSelected: true },
+      { id: 'obs_snfl', label: 'Terrazza Biblioteca SNFL (7° piano)', pricePerPax: 0, badge: 'GRATIS', desc: '455 5th Ave di fronte Bryant Park: vista su Empire State e facciata NYPL a costo zero.', placeId: 'p_13', defaultSelected: true }
+    ]
+  },
+  {
+    id: 'liberty',
+    type: 'single',
+    title: '2. Statua della Libertà & Ellis Island',
+    subtitle: 'Scegli l’approccio per Martedì 22 o Mercoledì 23 Dicembre.',
+    options: [
+      { id: 'lib_ferry', label: 'Staten Island Ferry (GRATIS)', pricePerPax: 0, badge: 'CONSIGLIATO DA MAPPA', desc: 'Da Whitehall Terminal ogni 30’ (24/7), 90 min A/R passando davanti alla Statua. Zero code biglietteria!', placeId: 'p_45', defaultSelected: true },
+      { id: 'lib_cruise', label: 'Statue City Cruises (Sbarco Isola)', pricePerPax: 26, badge: 'SBARCO + MUSEO', desc: 'Traghetto ufficiale da Battery Park con sbarco a Liberty Island ed Ellis Island (~3–4 ore totali).', placeId: 'p_46', defaultSelected: false }
+    ]
+  },
+  {
+    id: 'transfer',
+    type: 'single',
+    title: '3. Transfer JFK T1 ↔ Hotel NoMad (5 Persone + Bagagli)',
+    subtitle: 'Ricorda: i Taxi Gialli portano max 4 passeggeri! Qui il confronto è su base A/R totale gruppo (non a persona).',
+    isGroupPrice: true,
+    options: [
+      { id: 'tr_lirr', label: 'AirTrain + LIRR fino a Penn Station (A/R)', priceGroup: 155, badge: 'PIÙ VELOCE & SMART', desc: '~$15.50/p a tratta (~$78 andata + ~$78 ritorno). Penn Station è a 6 minuti a piedi dall’INNSiDE NoMad!', defaultSelected: true },
+      { id: 'tr_uberxl', label: 'Uber XL / Minivan privato (A/R)', priceGroup: 280, badge: 'PORTA A PORTA', desc: '~$130–150 a tratta per 5 persone con bagagli. Comodissimo al ritorno Dom 27 se avete molte valigie.', defaultSelected: false },
+      { id: 'tr_2cab', label: '2 Taxi Gialli separati (A/R)', priceGroup: 380, badge: 'SCONSIGLIATO', desc: 'Tariffa fissa $70 + pedaggi + mancia × 2 auto × 2 tratte ≈ $380 totali, e vi dividete in due macchine.', defaultSelected: false }
+    ]
+  },
+  {
+    id: 'museums',
+    type: 'multi',
+    title: '4. Musei & Finestre Gratuite Verificate',
+    subtitle: 'Corretti rispetto alle note della mappa tenendo conto del Natale (25 Dic).',
+    options: [
+      { id: 'mus_gugg', label: 'Museo Guggenheim (Pay-What-You-Wish)', pricePerPax: 5, badge: 'SAB 26 (17–20) / MAR 22', desc: 'Offerta libera ($1–10 consigliati) Sabato 17:00–20:00 o Martedì 16:00–17:30. Prenota online in anticipo!', placeId: 'p_27', defaultSelected: true },
+      { id: 'mus_amnh', label: 'American Museum of Natural History (Ultima ora)', pricePerPax: 0, badge: 'GRATIS 16:30–17:30', desc: 'Ingresso gratuito per tutti nell’ultima ora di apertura. Perfetto dopo Central Park.', placeId: 'p_56', defaultSelected: true },
+      { id: 'mus_morgan', label: 'Morgan Library (Sale Storiche Gratis)', pricePerPax: 0, badge: 'MAR 22 / DOM 27 (15–17)', desc: 'Venerdì 25 è CHIUSO! Le sale storiche di J.P. Morgan sono gratis Mar 22 e Dom 27 dalle 15:00 alle 17:00.', placeId: 'p_15', defaultSelected: true },
+      { id: 'mus_moma', label: 'MoMA (Museum of Modern Art)', pricePerPax: 30, badge: 'A PAGAMENTO', desc: 'Uno dei musei più iconici al mondo (Midtown 53rd St). Gratis solo per residenti NY il venerdì sera.', placeId: 'p_16', defaultSelected: false },
+      { id: 'mus_911', label: '9/11 Memorial Museum (Biglietto Standard)', pricePerPax: 36, badge: 'LUN 17:00 IMPOSSIBILE', desc: 'Il Memorial esterno è sempre gratis. Il museo costa $36 (gratis solo Lun 17:30 ma voi atterrate alle 14:15).', placeId: 'p_50', defaultSelected: false },
+      { id: 'mus_intrepid', label: 'Intrepid Sea-Air-Space Museum (Pier Pass)', pricePerPax: 0, badge: 'PIER PASS GRATIS', desc: 'Interno a pagamento ($38), ma puoi prendere il Pier Pass gratuito in cassa tutti i giorni per gli aerei sul molo.', placeId: 'p_25', defaultSelected: false }
+    ]
+  },
+  {
+    id: 'dining_jazz',
+    type: 'multi',
+    title: '5. Cibo Iconico & Seconda Serata Jazz',
+    subtitle: 'Eataly SoHo (25/12) e The Pocket Jazz (26/12) sono già nel budget fisso. Scegli gli extra!',
+    options: [
+      { id: 'din_gallaghers', label: "Gallagher's Steak House — Lunch Special $34", pricePerPax: 34, badge: 'BEST VALUE', desc: '3 portate a $34 (+tax/tip) tutti i giorni 11:45–15:45 (ESCLUSO Natale 25 Dic). Ottimo Sab 26 a pranzo!', placeId: 'p_116', defaultSelected: true },
+      { id: 'din_ellen', label: "Ellen's Stardust Diner", pricePerPax: 32, badge: 'CAMERIERI CANTANTI', desc: 'Esperienza super natalizia a Times Square (no prenotazioni: meglio colazione presto o metà pomeriggio).', placeId: 'p_66', defaultSelected: false },
+      { id: 'din_bubbys', label: "Bubby's (Tribeca)", pricePerPax: 30, badge: 'PANCAKE & PIE', desc: 'Istituzione di Tribeca vicino a FDNY Ladder 8 (Ghostbusters) e DUMBO/FiDi.', placeId: 'p_91', defaultSelected: false },
+      { id: 'jazz_extra', label: '2° Jazz Club (Village Vanguard / Blue Note / The Jazz Gallery)', pricePerPax: 35, badge: 'EXTRA SERALE', desc: 'The Jazz Gallery è a 4 min a piedi dall’hotel; Village Vanguard & Blue Note nel West Village.', placeId: 'p_138', defaultSelected: false }
+    ]
+  },
+  {
+    id: 'outskirts',
+    type: 'multi',
+    title: '6. Tappe Fuori Porta della Mappa (Tenere o Tagliare?)',
+    subtitle: 'In 6,5 giorni invernali queste mete richiedono 2–4 ore di spostamento ciascuna: decidi subito se includerle.',
+    options: [
+      { id: 'out_harlem_gospel', label: 'Harlem & Messa Gospel (Greater Refuge Temple)', pricePerPax: 0, badge: 'CONSIGLIATA DOM 27', desc: 'Culto ore 11:00 (arriva alle 10:30). Esperienza autentica e perfettamente compatibile col volo serale delle 21:15.', placeId: 'p_63', defaultSelected: true },
+      { id: 'out_tram', label: 'Roosevelt Island Tramway', pricePerPax: 3, badge: 'SI FA CON OMNY!', desc: 'Funivia panoramica con la normale corsa metro ($2.90). Dura 30 min A/R ed è stupenda al tramonto!', placeId: 'p_29', defaultSelected: true },
+      { id: 'out_bronx', label: 'Zoo del Bronx / Giardino Botanico (Mer 23)', pricePerPax: 0, badge: '1H VIAGGIO · FREDDO', desc: 'Gratis il mercoledì (Zoo prenota Lun 21 alle 17:00; Botanico 10–11). Valuta se sacrificare mezza giornata invernale.', placeId: 'p_39', defaultSelected: false },
+      { id: 'out_coney', label: 'Coney Island (1h15 di metro)', pricePerPax: 0, badge: 'TAGLIARE IN INVERNO', desc: 'Luna Park chiuso a dicembre, vento gelido sull’oceano (19 km dall’hotel). Consigliato saltare.', defaultSelected: false },
+      { id: 'out_nj', label: 'MetLife / Empty Sky / Hamilton Park (NJ) / Empire Outlets', pricePerPax: 12, badge: 'SOLO SE AVANZA TEMPO', desc: 'Fuori Manhattan (New Jersey / Staten Island). Hamilton Park ha bella vista skyline, ma in 6 gg a dicembre conviene restare in città.', defaultSelected: false }
+    ]
+  }
+];
+
+// ============================================================================
+// 7-DAY OPTIMIZED ITINERARY (21-27 DICEMBRE 2026)
+// ============================================================================
+const ITINERARY_DAYS = [
+  {
+    id: 'day1',
+    date: 'Lun 21 Dic',
+    shortTitle: 'Arrivo & NoMad',
+    theme: 'Atterraggio JFK, check-in NoMad & primo impatto luminoso senza stress',
+    neighborhood: 'NoMad / Flatiron',
+    warning: 'Atterrate alle 14:15 a JFK T1: impossibile raggiungere il 9/11 Museum per l’ingresso gratis delle 17:00. Tenete il primo giorno leggero e vicino all’hotel!',
+    stops: [
+      { id: 'd1_1', slot: '14:15–16:45', title: 'Arrivo JFK T1 → Transfer AirTrain + LIRR → Penn Station', placeId: 'p_142', status: 'Fisso', desc: 'Controllo passaporti, bagagli, AirTrain fino a Jamaica ($8.50) e treno LIRR fino a Penn Station ($5–7). Poi 6 minuti a piedi fino all’hotel.' },
+      { id: 'd1_2', slot: '17:00', title: 'Check-in INNSiDE by Meliá New York NoMad', placeId: 'p_1', status: 'Confermato', desc: '132 W 27th St. Lascia le valigie, doccia veloce e tappa da Whole Foods o 7-Eleven sotto casa per acqua e snack.' },
+      { id: 'd1_3', slot: '18:30', title: 'Passeggiata Flatiron Building + Eataly Chiosco / Madison Square Park', placeId: 'p_35', status: 'Da fare', desc: 'A 5 minuti dall’hotel. Prima foto iconica sotto il Flatiron illuminato.' },
+      { id: 'd1_4', slot: '20:00', title: 'Cena veloce (Shake Shack Madison Sq Park o Joe’s Pizza) + 230 Fifth Igloo', placeId: 'p_4', status: 'Gratis', desc: '230 Fifth è a 5 minuti dall’hotel: salite agli igloo riscaldati per la prima vista sull’Empire State Building di notte! (Alternativa lusso: Nubeluz a 4 min).' }
+    ]
+  },
+  {
+    id: 'day2',
+    date: 'Mar 22 Dic',
+    shortTitle: 'Midtown & SUMMIT',
+    theme: 'Classici di Midtown, Terrazza SNFL gratis, SUMMIT al tramonto & Morgan Library',
+    neighborhood: 'Midtown',
+    warning: 'Giornata chiave per sfruttare le librerie/musei prima delle chiusure natalizie! Morgan Library gratis 15:00–17:00 o Guggenheim PWYW 16:00–17:30.',
+    stops: [
+      { id: 'd2_1', slot: '09:00', title: 'Grand Central Terminal + Chrysler View', placeId: 'p_41', status: 'Da fare', desc: 'Soffitto astronomico della Main Concourse e Whispering Gallery.' },
+      { id: 'd2_2', slot: '10:30', title: 'New York Public Library + Terrazza Gratis SNFL (7° piano)', placeId: 'p_42', status: 'Gratis', desc: 'Visita la Rose Main Reading Room storica, poi attraversa Fifth Ave alla SNFL (455 5th Ave) e sali al 7° piano per la vista gratuita.' },
+      { id: 'd2_3', slot: '11:45', title: 'Bryant Park Winter Village & Mercatini di Natale', placeId: 'p_43', status: 'Gratis', desc: 'Pattinaggio, chioschi natalizi e cioccolata calda.' },
+      { id: 'd2_4', slot: '13:00', title: 'Pranzo in zona: Shaver Hall o Liberty Bagels Grand Central', placeId: 'p_114', status: 'Cibo', desc: 'Veloce ed economico prima della salita panoramica.' },
+      { id: 'd2_5', slot: '15:00', title: 'Morgan Library & Museum (Sale storiche GRATIS 15–17) OPPURE SUMMIT al tramonto', placeId: 'p_15', status: 'Gratis', desc: 'Poiché Ven 25 è chiuso per Natale, oggi 15:00–17:00 puoi vedere gratis la sala di J.P. Morgan! Oppure prenota SUMMIT One Vanderbilt alle 15:30 per vedere giorno + tramonto (16:32) + notte.' },
+      { id: 'd2_6', slot: '19:30', title: 'Cattedrale di San Patrizio + Rockefeller Center + Times Square di sera', placeId: 'p_44', status: 'Da fare', desc: 'Vetrine natalizie sulla Fifth Ave, l’Albero di Natale e chiusura a Times Square (con negozi souvenir Grand Slam / Theatre Circle).' }
+    ]
+  },
+  {
+    id: 'day3',
+    date: 'Mer 23 Dic',
+    shortTitle: 'FiDi, Statua & Brooklyn',
+    theme: 'Downtown, Statua della Libertà (Ferry gratis), Wall Street, DUMBO & Ponte di Brooklyn',
+    neighborhood: 'Lower Manhattan / FiDi',
+    warning: 'Se qualcuno vuole tentare Bronx Zoo (prenotabile Lun 21 ore 17:00) o NYBG (10–11 gratis) è oggi, altrimenti questo anello FiDi + Brooklyn è il giorno più scenografico del viaggio.',
+    stops: [
+      { id: 'd3_1', slot: '09:00', title: 'Battery Park → Staten Island Ferry GRATIS (A/R 90 min)', placeId: 'p_45', status: 'Gratis', desc: 'Whitehall Terminal: entra e sali direttamente a destra sul ponte esterno all’andata per vedere la Statua della Libertà.' },
+      { id: 'd3_2', slot: '11:00', title: 'Wall Street, Toro & Elevated Acre (giardino segreto)', placeId: 'p_48', status: 'Da fare', desc: 'Stock Exchange, Charging Bull e sosta panoramica gratuita all’Elevated Acre (o Overstory la sera).' },
+      { id: 'd3_3', slot: '12:30', title: 'Oculus WTC, 9/11 Memorial, St. Paul’s Chapel & FDNY Ten House', placeId: 'p_49', status: 'Da fare', desc: 'Le vasche del Memorial sono sempre gratuite. Museo 9/11 opzionale ($36). Foto iconica One WTC e birra/panino storico da O’Hara’s.' },
+      { id: 'd3_4', slot: '15:00', title: 'Traghetto NYC Ferry o Metro verso DUMBO (Brooklyn)', placeId: 'p_53', status: 'Da fare', desc: 'Washington St per la foto tra i palazzi con il Manhattan Bridge sullo sfondo (facoltativo North 5th St Pier / Williamsburg prima).' },
+      { id: 'd3_5', slot: '16:30', title: 'Attraversata a piedi del Ponte di Brooklyn al tramonto', placeId: 'p_54', status: 'Gratis', desc: 'Cammina da Brooklyn verso Manhattan mentre si accendono i grattacieli! Poi Joe’s Pizza / Shake Shack DUMBO o rientro in hotel.' }
+    ]
+  },
+  {
+    id: 'day4',
+    date: 'Gio 24 Dic',
+    shortTitle: 'Chelsea, High Line & Vigilia',
+    theme: 'Hudson Yards, High Line, Chelsea Market, Little Island & Vigilia nel West Village',
+    neighborhood: 'Chelsea / Hudson Yards',
+    warning: 'Vigilia di Natale: molti locali chiudono presto la sera (18–20). Nota Intrepid: niente giovedì gratuito sulla mappa, solo Pier Pass esterno gratis!',
+    stops: [
+      { id: 'd4_1', slot: '10:00', title: 'Intrepid Pier Pass gratis (opzionale) → Hudson Yards & Vessel', placeId: 'p_25', status: 'Opzionale', desc: 'Se siete curiosi degli aerei sul molo, ritirate il Pier Pass gratis; poi inizio passeggiata a Hudson Yards.' },
+      { id: 'd4_2', slot: '12:00', title: 'Pranzo a Peak with Priceless (101° piano + Edge gratis) o Chelsea Market', placeId: 'p_6', status: 'Opzionale', desc: 'Con il pranzo a Peak ottieni l’ingresso a The Edge; alternativa informale e calda: mille chioschi dentro il Chelsea Market!' },
+      { id: 'd4_3', slot: '14:00', title: 'Passeggiata sulla High Line → Little Island → Pier 57 Rooftop Park', placeId: 'p_59', status: 'Gratis', desc: 'Percorso pedonale continuo da nord verso sud: High Line, arrivo al Chelsea Market, poi Little Island e vista gratuita dal tetto verde del Pier 57.' },
+      { id: 'd4_4', slot: '17:00', title: 'FDNY Rescue 1 / West Village / Empire State Building (opzionale)', placeId: 'p_58', status: 'Da fare', desc: 'Passeggiata della Vigilia tra Bleecker St, Joe’s Pizza Carmine St e Washington Square Park con l’albero sotto l’arco.' },
+      { id: 'd4_5', slot: '20:00', title: 'Cena Vigilia in zona NoMad o Jazz al Village Vanguard / Blue Note (se aperto)', placeId: 'p_136', status: 'Opzionale', desc: 'Prendere scorte da Whole Foods entro le 19:00 in caso di chiusure serali della Vigilia.' }
+    ]
+  },
+  {
+    id: 'day5',
+    date: 'Ven 25 Dic',
+    shortTitle: 'NATALE: Eataly SoHo',
+    theme: 'Natale a SoHo/Chinatown/Little Italy, Pranzo Eataly confermato, Central Park & Albero Rockefeller',
+    neighborhood: 'SoHo / Village / Chinatown',
+    warning: 'Giorno di Natale: negozi e musei quasi tutti chiusi, MA Chinatown è vivissima, Central Park è aperto 24/7, gli Osservatori (SUMMIT/ESB/Top of the Rock) sono APERTI e l’Albero del Rockefeller Center resta acceso 24 ore su 24!',
+    stops: [
+      { id: 'd5_1', slot: '10:00', title: 'Passeggiata natalizia: Washington Square Park → Little Italy → Chinatown', placeId: 'p_23', status: 'Da fare', desc: 'Chinatown è uno dei pochi quartieri completamente aperti e animati anche il 25 Dicembre! Passa anche da FDNY Ladder 8 (Ghostbusters) a Tribeca.' },
+      { id: 'd5_2', slot: '13:00', title: 'PRANZO DI NATALE CONFERMATO: Eataly SoHo', placeId: 'p_141', status: 'Confermato', desc: '200 Lafayette St ($58/persona bevande escluse, 5 pax). Arrivare 15 min prima.' },
+      { id: 'd5_3', slot: '16:00', title: 'Central Park (Sheep Meadow, Gapstow Bridge, Belvedere Castle)', placeId: 'p_55', status: 'Gratis', desc: 'Pomeriggio di Natale nel parco con pista Wollman Rink aperta e atmosfera da film.' },
+      { id: 'd5_4', slot: '19:30', title: 'Albero Rockefeller Center (acceso 24h!) + eventuale Top of the Rock', placeId: 'p_30', status: 'Da fare', desc: 'Spettacolo luci Saks Fifth Avenue e visita serale all’Albero illuminato tutta la notte.' }
+    ]
+  },
+  {
+    id: 'day6',
+    date: 'Sab 26 Dic',
+    shortTitle: 'Guggenheim & THE POCKET',
+    theme: 'Gallagher’s Lunch $34, Guggenheim Pay-What-You-Wish, Roosevelt Tram & Jazz al Pocket ore 21:00',
+    neighborhood: 'Midtown',
+    warning: 'Alle 20:30 aprono le porte di The Pocket (130 W 46th St) per lo show delle 21:00! Check-in con il nome salvato nella Cassaforte Locale.',
+    stops: [
+      { id: 'd6_1', slot: '10:30', title: 'Upper East Side & Roosevelt Island Tramway (o MoMA / shopping)', placeId: 'p_29', status: 'Da fare', desc: 'Funivia panoramica con carta OMNY ($2.90) oppure Mattina al MoMA / 5th Avenue (oggi tutto riaperto!).' },
+      { id: 'd6_2', slot: '12:30', title: "Pranzo consigliato: Gallagher's Steak House ($34 Lunch Special)", placeId: 'p_116', status: 'Opzionale', desc: '228 W 52nd St: 3 portate a $34 dalle 11:45 alle 15:45 (oggi attivo!). Prenota su OpenTable/sito.' },
+      { id: 'd6_3', slot: '16:30', title: 'Museo Guggenheim (Pay-What-You-Wish Sabato 17:00–20:00)', placeId: 'p_27', status: 'Gratis', desc: 'Prenota lo slot PWYW ($1–10) delle 17:00 per vedere la spirale di Frank Lloyd Wright prima di scendere verso Midtown.' },
+      { id: 'd6_4', slot: '20:30', title: 'THE POCKET JAZZ CLUB — Show 21:00 (CONFERMATO)', placeId: 'p_129', status: 'Confermato', desc: '130 W 46th St. Cyrus Chestnut Plays Charlie Brown Christmas (Table Seat ×5). Porte 20:30, Show 21:00 — usa nome e codice salvati in Cassaforte Locale!' }
+    ]
+  },
+  {
+    id: 'day7',
+    date: 'Dom 27 Dic',
+    shortTitle: 'Harlem Gospel & Rientro',
+    theme: 'Messa Gospel ad Harlem ore 11:00, ultimi acquisti, ritiro bagagli & volo JFK 21:15',
+    neighborhood: 'Harlem / Bronx',
+    warning: 'Volo AZ 611 alle 21:15 da JFK T1: lasciare l’INNSiDE NoMad tassativamente entro le 17:15 (ritiro bagagli ore 17:00).',
+    stops: [
+      { id: 'd7_1', slot: '09:00', title: 'Check-out Hotel & Deposito Bagagli alla reception INNSiDE NoMad', placeId: 'p_1', status: 'Fisso', desc: 'Prepara già gli zaini da cabina per il volo serale.' },
+      { id: 'd7_2', slot: '10:30', title: 'Harlem: Messa Gospel al The Greater Refuge Temple (inizio 11:00)', placeId: 'p_63', status: 'Da fare', desc: '2081 Adam Clayton Powell Jr Blvd (metro 2/3 o A/B/C/D fino a 125th St). Arriva entro le 10:30, vesti sobrio, niente foto/video.' },
+      { id: 'd7_3', slot: '13:30', title: 'Pranzo ad Harlem (Red Rooster Harlem) o rientro verso Midtown/NoMad', placeId: 'p_130', status: 'Opzionale', desc: 'Ultimo pranzo americano prima degli ultimi souvenir o eventuale Morgan Library (sale storiche gratis 15:00–17:00, a 12 min dall’hotel).' },
+      { id: 'd7_4', slot: '17:15', title: 'Partenza da Hotel → Penn Station LIRR / Uber XL → JFK Terminal 1', placeId: 'p_142', status: 'Fisso', desc: 'Arrivo a JFK entro le 18:30 per check-in internazionale AZ 611 (decollo 21:15).' }
+    ]
+  }
+];
+
+const PREP_ITEMS = [
+  { id: 'prep_esta', text: 'ESTA approvati e stampati/salvati per tutti e 5 i viaggiatori' },
+  { id: 'prep_pass', text: 'Passaporti validi + assicurazione sanitaria USA (fondamentale!)' },
+  { id: 'prep_omny', text: '5 carte/telefoni contactless separati per OMNY ($34 cap settimanale)' },
+  { id: 'prep_esim', text: 'eSIM dati USA (o roaming) + adattatori presa USA (tipo A/B)' },
+  { id: 'prep_summit', text: 'Prenotazione oraria Osservatorio scelto (SUMMIT / Top of the Rock / ESB)' },
+  { id: 'prep_gugg', text: 'Prenotazione Guggenheim Pay-What-You-Wish (Sab 26 ore 17:00) se scelto' },
+  { id: 'prep_gall', text: "Prenotazione pranzo Gallagher's Steak House ($34 Lunch Special) per Sab 26" },
+  { id: 'prep_pocket', text: 'Conferma prenotazione The Pocket salvata offline + documento intestatario' },
+  { id: 'prep_eataly', text: 'Conferma prenotazione Eataly SoHo (25 Dic, 200 Lafayette St) salvata offline' },
+  { id: 'prep_cold', text: 'Abbigliamento termico a strati, guanti touch, cappello & scarpe impermeabili' }
+];
+
+// ============================================================================
+// STATE MANAGEMENT (localStorage)
+// ============================================================================
+const STORAGE_KEY = 'nyc_2026_hub_v1';
+
+function getDefaultState() {
+  const decisions = {};
+  for (const g of DECISION_GROUPS) {
+    if (g.type === 'single') {
+      const def = g.options.find((o) => o.defaultSelected) || g.options[0];
+      decisions[g.id] = def.id;
+    } else {
+      decisions[g.id] = g.options.filter((o) => o.defaultSelected).map((o) => o.id);
+    }
+  }
+  const placeStatus = {};
+  for (const p of PLACES) {
+    placeStatus[p.id] = p.defaultStatus || 'opzionale';
+  }
+  return {
+    activeTab: 'overview',
+    activeDay: 'day1',
+    decisions,
+    placeStatus,
+    doneStops: {},
+    dayNotes: {},
+    customStops: {},
+    prepDone: {},
+    fxRate: 0.95,
+    vault: { pnr: '', pocketOrder: '', guestName: '' }
+  };
+}
+
+function loadState() {
+  const def = getDefaultState();
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return def;
+    const parsed = JSON.parse(raw);
+    return {
+      ...def,
+      ...parsed,
+      decisions: { ...def.decisions, ...(parsed.decisions || {}) },
+      placeStatus: { ...def.placeStatus, ...(parsed.placeStatus || {}) },
+      doneStops: parsed.doneStops || {},
+      dayNotes: parsed.dayNotes || {},
+      customStops: parsed.customStops || {},
+      prepDone: parsed.prepDone || {},
+      vault: { pnr: '', pocketOrder: '', guestName: '', ...(parsed.vault || {}) }
+    };
+  } catch (e) {
+    return def;
+  }
+}
+
+let STATE = loadState();
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE));
+  } catch (e) {}
+}
+
+// ============================================================================
+// UTILITIES
+// ============================================================================
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+function copyText(txt, msg) {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(txt).then(() => showToast(msg || 'Copiato!')).catch(() => showToast(txt));
+  } else {
+    showToast(txt);
+  }
+}
+
+function haversineMeters(lat1, lng1, lat2, lng2) {
+  const R = 6371000;
+  const toRad = (d) => (d * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+  return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+}
+
+function formatDist(m) {
+  if (m < 1000) return m + ' m';
+  return (m / 1000).toFixed(1) + ' km';
+}
+
+function mapsUrl(lat, lng) {
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(lat + ',' + lng);
+}
+
+function escHtml(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+// ============================================================================
+// LIVE CLOCKS & COUNTDOWN
+// ============================================================================
+function updateClocks() {
+  const now = new Date();
+  try {
+    const itStr = new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', hour: '2-digit', minute: '2-digit' }).format(now);
+    const nyStr = new Intl.DateTimeFormat('it-IT', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit' }).format(now);
+    document.getElementById('clock-it').textContent = itStr;
+    document.getElementById('clock-nyc').textContent = nyStr;
+  } catch (e) {}
+
+  const dep = new Date('2026-12-21T06:20:00+01:00').getTime();
+  const ret = new Date('2026-12-28T14:35:00+01:00').getTime();
+  const diff = dep - now.getTime();
+  const pill = document.getElementById('countdown-pill');
+  if (diff > 0) {
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    pill.innerHTML = '✈️ Decollo tra <strong>' + d + 'g ' + h + 'h ' + m + 'm</strong>';
+  } else if (now.getTime() < ret) {
+    pill.innerHTML = '🗽 <strong>In viaggio a New York!</strong>';
+  } else {
+    pill.innerHTML = '📸 <strong>Viaggio completato</strong>';
+  }
+}
+
+// ============================================================================
+// NAVIGATION
+// ============================================================================
+function switchTab(tabId) {
+  STATE.activeTab = tabId;
+  saveState();
+  document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === 'tab-' + tabId));
+  document.querySelectorAll('#desktop-nav .nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tabId));
+  document.querySelectorAll('#mobile-nav button').forEach((b) => b.classList.toggle('active', b.dataset.tab === tabId));
+  if (tabId === 'map') {
+    initMapIfNeeded();
+    setTimeout(() => { if (leafletMap) leafletMap.invalidateSize(); }, 120);
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ============================================================================
+// BUDGET ENGINE
+// ============================================================================
+function computeBudget() {
+  const items = [
+    { label: 'The Pocket Jazz Club (Table ×5 — 26 Dic)', usd: 232.03, tag: 'Già pagato', paid: true },
+    { label: 'Pranzo Natale Eataly SoHo ($58 × 5, stima +tax/tip ~29%)', usd: Math.round(58 * 5 * 1.28875), tag: 'Confermato (in loco)', paid: false },
+    { label: '5× OMNY Metro & Bus cap 7 giorni ($34 × 5)', usd: 170, tag: 'Stima trasporti', paid: false }
+  ];
+
+  let extraSelectedUsd = 0;
+  for (const g of DECISION_GROUPS) {
+    const sel = STATE.decisions[g.id];
+    const selectedIds = Array.isArray(sel) ? sel : [sel];
+    for (const opt of g.options) {
+      if (!selectedIds.includes(opt.id)) continue;
+      const cost = g.isGroupPrice ? (opt.priceGroup || 0) : (opt.pricePerPax || 0) * 5;
+      if (cost > 0) {
+        items.push({ label: opt.label + (g.isGroupPrice ? ' (gruppo)' : ' (×5)'), usd: cost, tag: 'Scelta attiva', paid: false });
+        extraSelectedUsd += cost;
+      }
+    }
+  }
+
+  const totalUsd = items.reduce((s, x) => s + x.usd, 0);
+  return { items, extraSelectedUsd, totalUsd };
+}
+
+function renderBudgetAndKpis() {
+  const { items, extraSelectedUsd, totalUsd } = computeBudget();
+  const fx = Number(STATE.fxRate) || 0.95;
+
+  document.getElementById('kpi-budget-est').textContent = '$' + Math.round(extraSelectedUsd).toLocaleString('it-IT');
+  const decLive = document.getElementById('dec-total-live');
+  if (decLive) decLive.textContent = '$' + Math.round(extraSelectedUsd).toLocaleString('it-IT') + ' (€' + Math.round(extraSelectedUsd * fx) + ')';
+
+  const container = document.getElementById('budget-breakdown');
+  container.innerHTML = items.map((it) => `
+    <div class="budget-row">
+      <div>
+        <div style="font-weight:600;">${escHtml(it.label)}</div>
+        <span class="badge ${it.paid ? 'b-pine' : 'b-muted'}" style="margin-top:2px;">${escHtml(it.tag)}</span>
+      </div>
+      <div style="text-align:right;white-space:nowrap;">
+        <strong>$${it.usd.toFixed(it.usd % 1 ? 2 : 0)}</strong>
+        <div style="font-size:12px;color:var(--ink-muted);">€${Math.round(it.usd * fx)}</div>
+      </div>
+    </div>
+  `).join('');
+
+  const totEur = Math.round(totalUsd * fx);
+  document.getElementById('budget-tot-usd').textContent = '$' + Math.round(totalUsd).toLocaleString('it-IT');
+  document.getElementById('budget-tot-eur').textContent = '€' + totEur.toLocaleString('it-IT') + ' · €' + Math.round(totEur / 5) + ' / persona';
+}
+
+// ============================================================================
+// RENDER DECISIONS TAB
+// ============================================================================
+function renderDecisions() {
+  const container = document.getElementById('decisions-container');
+  container.innerHTML = DECISION_GROUPS.map((g) => {
+    const sel = STATE.decisions[g.id];
+    const selectedIds = Array.isArray(sel) ? sel : [sel];
+    const cards = g.options.map((opt) => {
+      const isSel = selectedIds.includes(opt.id);
+      const priceTxt = g.isGroupPrice
+        ? (opt.priceGroup > 0 ? '$' + opt.priceGroup + ' tot gruppo' : 'Gratis')
+        : (opt.pricePerPax > 0 ? '$' + opt.pricePerPax + '/p ($' + (opt.pricePerPax * 5) + ' ×5)' : 'Gratis');
+      return `
+        <div class="choice-card ${isSel ? 'selected' : ''}" onclick="toggleDecision('${g.id}', '${opt.id}', '${g.type}')">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+              <span class="badge ${isSel ? 'b-pine' : 'b-gold'}">${escHtml(opt.badge)}</span>
+              <span style="font-size:18px;">${isSel ? '✅' : (g.type === 'single' ? '⭕' : '⬜')}</span>
+            </div>
+            <div class="choice-title">${escHtml(opt.label)}</div>
+            <div class="choice-desc" style="margin-top:5px;">${escHtml(opt.desc)}</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid rgba(0,0,0,0.06);">
+            <span class="choice-price">${priceTxt}</span>
+            ${opt.placeId ? `<button class="btn btn-sm" onclick="event.stopPropagation(); focusPlaceOnMap('${opt.placeId}')">📍 Mappa</button>` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <div class="decision-group">
+        <div class="decision-group-head">
+          <div>
+            <h3 style="font-size:19px;">${escHtml(g.title)}</h3>
+            <div style="font-size:13px;color:var(--ink-muted);margin-top:3px;">${escHtml(g.subtitle)}</div>
+          </div>
+          <span class="badge b-navy">${g.type === 'single' ? 'Scelta singola' : 'Scelta multipla'}</span>
+        </div>
+        <div class="choice-grid">${cards}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+window.toggleDecision = function (groupId, optId, type) {
+  if (type === 'single') {
+    STATE.decisions[groupId] = optId;
+  } else {
+    const arr = Array.isArray(STATE.decisions[groupId]) ? [...STATE.decisions[groupId]] : [];
+    const idx = arr.indexOf(optId);
+    if (idx >= 0) arr.splice(idx, 1);
+    else arr.push(optId);
+    STATE.decisions[groupId] = arr;
+  }
+  saveState();
+  renderDecisions();
+  renderBudgetAndKpis();
+};
+
+// ============================================================================
+// RENDER ITINERARY TAB
+// ============================================================================
+function renderItinerary() {
+  const pillsEl = document.getElementById('day-pills');
+  pillsEl.innerHTML = ITINERARY_DAYS.map((d) => {
+    const custom = STATE.customStops[d.id] || [];
+    const allStops = [...d.stops, ...custom];
+    const doneCnt = allStops.filter((s) => STATE.doneStops[s.id]).length;
+    return `
+      <button class="day-pill ${STATE.activeDay === d.id ? 'active' : ''}" onclick="selectDay('${d.id}')">
+        <div class="dp-date">${escHtml(d.date)}</div>
+        <div class="dp-title">${escHtml(d.shortTitle)}</div>
+        <div class="dp-prog">${doneCnt}/${allStops.length} tappe</div>
+      </button>
+    `;
+  }).join('');
+
+  const day = ITINERARY_DAYS.find((d) => d.id === STATE.activeDay) || ITINERARY_DAYS[0];
+  const custom = STATE.customStops[day.id] || [];
+  const allStops = [...day.stops, ...custom];
+
+  const routeCoords = [HOTEL_COORDS.lat + ',' + HOTEL_COORDS.lng];
+  for (const st of allStops) {
+    if (st.placeId) {
+      const p = PLACES.find((x) => x.id === st.placeId);
+      if (p) routeCoords.push(p.lat + ',' + p.lng);
+    }
+  }
+  const gmapsDirUrl = 'https://www.google.com/maps/dir/' + routeCoords.join('/');
+
+  const nearbyFood = PLACES.filter((p) => p.neighborhood === day.neighborhood && (p.category === 'Cibo & Market' || p.category === 'Souvenir & FDNY' || p.category === 'Jazz Club')).slice(0, 10);
+
+  const stopsHtml = allStops.map((s) => {
+    const isDone = !!STATE.doneStops[s.id];
+    const p = s.placeId ? PLACES.find((x) => x.id === s.placeId) : null;
+    const badgeClass = s.status === 'Confermato' ? 'b-pine' : s.status === 'Gratis' ? 'b-gold' : s.status === 'Fisso' ? 'b-navy' : 'b-muted';
+    return `
+      <div class="timeline-item ${isDone ? 'done' : ''}">
+        <div class="tl-slot">${escHtml(s.slot)}</div>
+        <div>
+          <div class="tl-head">
+            <div class="tl-title">${escHtml(s.title)}</div>
+            <span class="badge ${badgeClass}">${escHtml(s.status || 'Tappa')}</span>
+          </div>
+          <div style="font-size:13.5px;color:var(--ink-muted);margin-top:4px;">${escHtml(s.desc)}</div>
+          <div class="tl-actions">
+            <label class="check-toggle">
+              <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleStopDone('${s.id}')" />
+              Completata
+            </label>
+            ${p ? `<a class="btn btn-sm" href="${mapsUrl(p.lat, p.lng)}" target="_blank" rel="noopener">📍 Maps</a>` : ''}
+            ${p ? `<button class="btn btn-sm" onclick="focusPlaceOnMap('${p.id}')">🗺️ Vedi su Mappa</button>` : ''}
+            ${s.isCustom ? `<button class="btn btn-sm" style="color:var(--crimson);" onclick="deleteCustomStop('${day.id}','${s.id}')">🗑️ Rimuovi</button>` : ''}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('day-detail-container').innerHTML = `
+    <div class="card" style="margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+        <div>
+          <span class="badge b-navy">${escHtml(day.date)} · ${escHtml(day.neighborhood)}</span>
+          <h3 style="font-size:22px;margin-top:6px;">${escHtml(day.shortTitle)}</h3>
+          <p style="margin:4px 0 0;font-size:14px;color:var(--ink-muted);">${escHtml(day.theme)}</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-pine btn-sm" href="${gmapsDirUrl}" target="_blank" rel="noopener">🧭 Percorso del Giorno su Google Maps</a>
+          <button class="btn btn-sm" onclick="showDayOnSmartMap('${day.id}')">🗺️ Evidenzia su Mappa Smart</button>
+        </div>
+      </div>
+      ${day.warning ? `<div class="alert-card warn" style="margin-top:12px;"><p style="color:var(--ink);"><strong>💡 Nota operativa:</strong> ${escHtml(day.warning)}</p></div>` : ''}
+    </div>
+
+    <div class="grid-2" style="grid-template-columns:1.6fr 1fr;align-items:start;">
+      <div>
+        ${stopsHtml}
+        <div class="card" style="margin-top:12px;">
+          <h4 style="margin:0 0 8px;">➕ Aggiungi tappa personalizzata a ${escHtml(day.date)}</h4>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input type="text" id="new-stop-slot" class="input" placeholder="Orario (es. 18:30)" style="width:130px;" />
+            <input type="text" id="new-stop-title" class="input" placeholder="Cosa vuoi aggiungere..." style="flex:1;min-width:180px;" />
+            <button class="btn btn-primary btn-sm" onclick="addCustomStop('${day.id}')">Aggiungi</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card">
+          <h4 style="margin:0 0 8px;">🍕 Cibo, Market &amp; FDNY in zona (${escHtml(day.neighborhood)})</h4>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            ${nearbyFood.map((f) => `
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;padding:7px 9px;background:var(--bg);border-radius:8px;border:1px solid var(--border);">
+                <div>
+                  <strong>${escHtml(f.name)}</strong>
+                  <div style="font-size:11.5px;color:var(--ink-muted);">${escHtml(f.category)} · ${formatDist(f.distM)} da hotel</div>
+                </div>
+                <a class="btn btn-sm" href="${mapsUrl(f.lat, f.lng)}" target="_blank" rel="noopener">↗</a>
+              </div>
+            `).join('') || '<div style="font-size:13px;color:var(--ink-muted);">Nessun pin extra salvato in questa zona.</div>'}
+          </div>
+        </div>
+
+        <div class="card">
+          <h4 style="margin:0 0 8px;">📝 Appunti del giorno (${escHtml(day.date)})</h4>
+          <textarea id="day-note-box" rows="4" style="width:100%;" placeholder="Es. Orario ingresso prenotato, tavolo, codice biglietti...">${escHtml(STATE.dayNotes[day.id] || '')}</textarea>
+          <button class="btn btn-sm" style="margin-top:8px;" onclick="saveDayNote('${day.id}')">💾 Salva Appunti</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+window.selectDay = function (dayId) {
+  STATE.activeDay = dayId;
+  saveState();
+  renderItinerary();
+};
+
+window.toggleStopDone = function (stopId) {
+  STATE.doneStops[stopId] = !STATE.doneStops[stopId];
+  saveState();
+  renderItinerary();
+};
+
+window.saveDayNote = function (dayId) {
+  const val = document.getElementById('day-note-box').value;
+  STATE.dayNotes[dayId] = val;
+  saveState();
+  showToast('Appunti salvati!');
+};
+
+window.addCustomStop = function (dayId) {
+  const slot = document.getElementById('new-stop-slot').value.trim() || 'Extra';
+  const title = document.getElementById('new-stop-title').value.trim();
+  if (!title) return showToast('Inserisci il titolo della tappa');
+  if (!STATE.customStops[dayId]) STATE.customStops[dayId] = [];
+  STATE.customStops[dayId].push({
+    id: 'c_' + Date.now(),
+    slot,
+    title,
+    status: 'Personale',
+    desc: 'Tappa aggiunta da te',
+    isCustom: true
+  });
+  saveState();
+  renderItinerary();
+  showToast('Tappa aggiunta!');
+};
+
+window.deleteCustomStop = function (dayId, stopId) {
+  STATE.customStops[dayId] = (STATE.customStops[dayId] || []).filter((s) => s.id !== stopId);
+  delete STATE.doneStops[stopId];
+  saveState();
+  renderItinerary();
+};
+
+// ============================================================================
+// SMART LEAFLET MAP & PROXIMITY RADAR
+// ============================================================================
+let leafletMap = null;
+let markersLayer = null;
+let routeLayer = null;
+let activeMapCats = new Set(['Confermato / Base', 'Rooftop & Osservatori', 'Musei & Cultura', 'Esperienze', 'Itinerario IG', 'Jazz Club', 'Souvenir & FDNY']);
+let radarAnchor = { lat: HOTEL_COORDS.lat, lng: HOTEL_COORDS.lng, label: 'INNSiDE NoMad (Hotel)' };
+
+const CAT_COLORS = {
+  'Confermato / Base': '#1F6F54',
+  'Rooftop & Osservatori': '#374151',
+  'Musei & Cultura': '#6B3FA0',
+  'Esperienze': '#1E3A5F',
+  'Itinerario IG': '#D97706',
+  'Cibo & Market': '#C9972E',
+  'Souvenir & FDNY': '#65A30D',
+  'Jazz Club': '#B9382C',
+  'Logistica': '#0F172A'
+};
+
+function initMapControls() {
+  const cats = [...new Set(PLACES.map((p) => p.category))];
+  const chipsEl = document.getElementById('map-cat-chips');
+  chipsEl.innerHTML = cats.map((c) => `
+    <button class="chip ${activeMapCats.has(c) ? 'active' : ''}" onclick="toggleMapCat('${c.replace(/'/g, "\\'")}', this)">
+      <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${CAT_COLORS[c] || '#555'};margin-right:5px;"></span>
+      ${escHtml(c)}
+    </button>
+  `).join('');
+
+  const routeSel = document.getElementById('map-day-route');
+  routeSel.innerHTML = '<option value="">Nessun percorso</option>' +
+    ITINERARY_DAYS.map((d) => `<option value="${d.id}">${escHtml(d.date)} — ${escHtml(d.shortTitle)}</option>`).join('');
+
+  routeSel.addEventListener('change', () => drawDayRoute(routeSel.value));
+  document.getElementById('toggle-chains').addEventListener('change', () => renderMapMarkers());
+  document.getElementById('radar-filter').addEventListener('change', () => renderRadar());
+  document.getElementById('btn-hotel-radar').addEventListener('click', () => {
+    setRadarAnchor(HOTEL_COORDS.lat, HOTEL_COORDS.lng, 'INNSiDE NoMad (Hotel)');
+    if (leafletMap) leafletMap.setView([HOTEL_COORDS.lat, HOTEL_COORDS.lng], 14);
+  });
+  document.getElementById('btn-gps-radar').addEventListener('click', () => {
+    if (!navigator.geolocation) return showToast('Geolocalizzazione non supportata');
+    showToast('Rilevamento posizione...');
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setRadarAnchor(pos.coords.latitude, pos.coords.longitude, 'La tua posizione GPS attuale');
+        if (leafletMap) leafletMap.setView([pos.coords.latitude, pos.coords.longitude], 15);
+        showToast('Radar aggiornato alla tua posizione!');
+      },
+      () => showToast('Permesso posizione negato o non disponibile')
+    );
+  });
+}
+
+window.toggleMapCat = function (cat, btn) {
+  if (activeMapCats.has(cat)) activeMapCats.delete(cat);
+  else activeMapCats.add(cat);
+  btn.classList.toggle('active', activeMapCats.has(cat));
+  renderMapMarkers();
+};
+
+function initMapIfNeeded() {
+  if (leafletMap) return;
+  if (typeof L === 'undefined') {
+    document.getElementById('map-offline-note').style.display = 'block';
+    return;
+  }
+  leafletMap = L.map('leaflet-map').setView([40.742, -73.988], 13);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; OpenStreetMap &copy; CARTO',
+    maxZoom: 19
+  }).addTo(leafletMap);
+  markersLayer = L.layerGroup().addTo(leafletMap);
+  routeLayer = L.layerGroup().addTo(leafletMap);
+  renderMapMarkers();
+}
+
+function renderMapMarkers() {
+  if (!leafletMap || !markersLayer) return;
+  markersLayer.clearLayers();
+  const showChains = document.getElementById('toggle-chains').checked;
+
+  for (const p of PLACES) {
+    if (p.quickChain && !showChains) continue;
+    if (!activeMapCats.has(p.category) && !(showChains && p.quickChain)) continue;
+
+    const color = CAT_COLORS[p.category] || '#1E3A5F';
+    const isAnchor = p.category === 'Confermato / Base';
+    const marker = L.circleMarker([p.lat, p.lng], {
+      radius: isAnchor ? 10 : p.quickChain ? 5 : 7,
+      color: '#ffffff',
+      weight: isAnchor ? 3 : 1.5,
+      fillColor: color,
+      fillOpacity: 0.92
+    });
+
+    const popupHtml = `
+      <div style="min-width:200px;font-family:'Plus Jakarta Sans',sans-serif;">
+        <div style="font-size:11px;font-weight:700;color:${color};text-transform:uppercase;">${escHtml(p.category)}</div>
+        <div style="font-size:14.5px;font-weight:800;margin:2px 0;">${escHtml(p.name)}</div>
+        <div style="font-size:12px;color:#555;">${escHtml(p.neighborhood)} · ${formatDist(p.distM)} dall’hotel</div>
+        ${p.tip ? `<div style="font-size:12px;margin-top:5px;background:#f7f6f2;padding:5px 7px;border-radius:6px;">${escHtml(p.tip)}</div>` : ''}
+        ${!p.tip && p.kmlNote ? `<div style="font-size:12px;margin-top:5px;color:#444;">${escHtml(p.kmlNote)}</div>` : ''}
+        <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+          <a href="${mapsUrl(p.lat, p.lng)}" target="_blank" rel="noopener" style="font-size:12px;font-weight:700;">📍 Google Maps</a>
+          <button onclick="setRadarAnchor(${p.lat}, ${p.lng}, '${p.name.replace(/'/g, "\\'")}')" style="font-size:11.5px;cursor:pointer;">🧭 Cerca vicino qui</button>
+        </div>
+      </div>
+    `;
+    marker.bindPopup(popupHtml);
+    marker.addTo(markersLayer);
+  }
+}
+
+function drawDayRoute(dayId) {
+  if (!routeLayer || !leafletMap) return;
+  routeLayer.clearLayers();
+  if (!dayId) return;
+  const day = ITINERARY_DAYS.find((d) => d.id === dayId);
+  if (!day) return;
+  const pts = [[HOTEL_COORDS.lat, HOTEL_COORDS.lng]];
+  for (const s of day.stops) {
+    if (!s.placeId) continue;
+    const p = PLACES.find((x) => x.id === s.placeId);
+    if (p) pts.push([p.lat, p.lng]);
+  }
+  if (pts.length > 1) {
+    const poly = L.polyline(pts, { color: '#B9382C', weight: 3.5, dashArray: '7, 7' }).addTo(routeLayer);
+    leafletMap.fitBounds(poly.getBounds(), { padding: [36, 36] });
+  }
+}
+
+window.setRadarAnchor = function (lat, lng, label) {
+  radarAnchor = { lat, lng, label };
+  document.getElementById('radar-anchor-label').textContent = 'Ancora attuale: ' + label;
+  renderRadar();
+};
+
+function renderRadar() {
+  const mode = document.getElementById('radar-filter').value;
+  let pool = PLACES.filter((p) => p.name !== radarAnchor.label);
+  if (mode === 'quick') pool = pool.filter((p) => p.category === 'Cibo & Market');
+  else if (mode === 'rooftop') pool = pool.filter((p) => p.category === 'Rooftop & Osservatori');
+  else if (mode === 'jazz') pool = pool.filter((p) => p.category === 'Jazz Club');
+  else if (mode === 'souvenir') pool = pool.filter((p) => p.category === 'Souvenir & FDNY');
+  else if (mode === 'culture') pool = pool.filter((p) => p.category === 'Musei & Cultura' || p.category === 'Esperienze');
+
+  const ranked = pool
+    .map((p) => ({ ...p, nearM: haversineMeters(radarAnchor.lat, radarAnchor.lng, p.lat, p.lng) }))
+    .sort((a, b) => a.nearM - b.nearM)
+    .slice(0, 22);
+
+  document.getElementById('radar-list').innerHTML = ranked.map((p) => {
+    const walk = Math.max(1, Math.round((p.nearM * 1.28) / 80));
+    return `
+      <div class="radar-row">
+        <div>
+          <div style="font-weight:700;font-size:13.5px;">${escHtml(p.name)}</div>
+          <div style="font-size:12px;color:var(--ink-muted);">${escHtml(p.category)} · <strong>${formatDist(p.nearM)}</strong> (~${walk} min a piedi)</div>
+        </div>
+        <div style="display:flex;gap:5px;">
+          <a class="btn btn-sm" href="${mapsUrl(p.lat, p.lng)}" target="_blank" rel="noopener">↗ Maps</a>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+window.focusPlaceOnMap = function (placeId) {
+  const p = PLACES.find((x) => x.id === placeId);
+  if (!p) return;
+  switchTab('map');
+  if (p.quickChain) {
+    document.getElementById('toggle-chains').checked = true;
+  }
+  activeMapCats.add(p.category);
+  initMapControls();
+  renderMapMarkers();
+  setRadarAnchor(p.lat, p.lng, p.name);
+  if (leafletMap) {
+    setTimeout(() => {
+      leafletMap.setView([p.lat, p.lng], 16);
+    }, 180);
+  }
+};
+
+window.showDayOnSmartMap = function (dayId) {
+  switchTab('map');
+  setTimeout(() => {
+    const sel = document.getElementById('map-day-route');
+    sel.value = dayId;
+    drawDayRoute(dayId);
+  }, 180);
+};
+
+// ============================================================================
+// ALL PLACES CATALOG TAB
+// ============================================================================
+function initPlacesFilters() {
+  const cats = [...new Set(PLACES.map((p) => p.category))].sort();
+  const hoods = [...new Set(PLACES.map((p) => p.neighborhood))].sort();
+  document.getElementById('places-cat').innerHTML = '<option value="">Tutte le categorie</option>' + cats.map((c) => `<option value="${escHtml(c)}">${escHtml(c)}</option>`).join('');
+  document.getElementById('places-hood').innerHTML = '<option value="">Tutti i quartieri</option>' + hoods.map((h) => `<option value="${escHtml(h)}">${escHtml(h)}</option>`).join('');
+
+  ['places-search', 'places-cat', 'places-hood', 'places-status', 'places-sort'].forEach((id) => {
+    document.getElementById(id).addEventListener('input', renderPlacesGrid);
+    document.getElementById(id).addEventListener('change', renderPlacesGrid);
+  });
+}
+
+function renderPlacesGrid() {
+  const q = document.getElementById('places-search').value.trim().toLowerCase();
+  const cat = document.getElementById('places-cat').value;
+  const hood = document.getElementById('places-hood').value;
+  const st = document.getElementById('places-status').value;
+  const sort = document.getElementById('places-sort').value;
+
+  let list = PLACES.filter((p) => {
+    if (cat && p.category !== cat) return false;
+    if (hood && p.neighborhood !== hood) return false;
+    const curSt = STATE.placeStatus[p.id] || 'opzionale';
+    if (st && curSt !== st) return false;
+    if (q) {
+      const hay = (p.name + ' ' + p.category + ' ' + p.neighborhood + ' ' + p.kmlNote + ' ' + p.tip + ' ' + p.folders.join(' ')).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const prio = { confermato: 0, da_fare: 1, opzionale: 2, scartato: 3 };
+  list.sort((a, b) => {
+    if (sort === 'name') return a.name.localeCompare(b.name);
+    if (sort === 'status') {
+      const pa = prio[STATE.placeStatus[a.id] || 'opzionale'];
+      const pb = prio[STATE.placeStatus[b.id] || 'opzionale'];
+      return pa !== pb ? pa - pb : a.distM - b.distM;
+    }
+    return a.distM - b.distM;
+  });
+
+  document.getElementById('places-count-label').textContent = `Visualizzati ${list.length} su ${PLACES.length} luoghi unici estratti dalla mappa (+ anchor confermati).`;
+
+  document.getElementById('places-grid').innerHTML = list.map((p) => {
+    const curSt = STATE.placeStatus[p.id] || 'opzionale';
+    return `
+      <div class="place-card status-${curSt}">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;margin-bottom:5px;">
+            <span class="badge b-muted">${escHtml(p.category)}</span>
+            ${p.badge ? `<span class="badge b-gold">${escHtml(p.badge)}</span>` : ''}
+          </div>
+          <div style="font-weight:800;font-size:15.5px;">${escHtml(p.name)}</div>
+          <div style="font-size:12px;color:var(--ink-muted);margin-top:2px;">${escHtml(p.neighborhood)} · ${formatDist(p.distM)} (~${p.walkMin} min dall’hotel)</div>
+          ${p.tip ? `<div style="font-size:12.5px;margin-top:7px;background:var(--surface-alt);padding:7px 9px;border-radius:8px;">${escHtml(p.tip)}</div>` : ''}
+          ${p.kmlNote && p.kmlNote !== p.tip ? `<div style="font-size:12px;margin-top:5px;color:var(--ink-muted);">📌 Nota mappa: ${escHtml(p.kmlNote)}</div>` : ''}
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--border);">
+          <select onchange="setPlaceStatus('${p.id}', this.value)" style="min-height:32px;padding:3px 8px;font-size:12.5px;">
+            <option value="confermato" ${curSt === 'confermato' ? 'selected' : ''}>✅ Confermato</option>
+            <option value="da_fare" ${curSt === 'da_fare' ? 'selected' : ''}>⭐ Da fare</option>
+            <option value="opzionale" ${curSt === 'opzionale' ? 'selected' : ''}>❔ Opzionale</option>
+            <option value="scartato" ${curSt === 'scartato' ? 'selected' : ''}>❌ Scartato</option>
+          </select>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-sm" onclick="focusPlaceOnMap('${p.id}')">🗺️</button>
+            <a class="btn btn-sm" href="${mapsUrl(p.lat, p.lng)}" target="_blank" rel="noopener">📍 Maps</a>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+window.setPlaceStatus = function (id, val) {
+  STATE.placeStatus[id] = val;
+  saveState();
+  renderPlacesGrid();
+};
+
+// ============================================================================
+// LOGISTICS, TIP CALC & PREP CHECKLIST
+// ============================================================================
+function updateTipCalc() {
+  const bill = Math.max(0, parseFloat(document.getElementById('tip-bill').value) || 0);
+  const tipPct = parseFloat(document.getElementById('tip-pct').value) || 0;
+  const addTax = document.getElementById('tip-add-tax').checked;
+  const tax = addTax ? bill * 0.08875 : 0;
+  const tip = bill * (tipPct / 100);
+  const total = bill + tax + tip;
+  const fx = Number(STATE.fxRate) || 0.95;
+
+  document.getElementById('tip-result').innerHTML = `
+    <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:4px;"><span>Subtotale netto:</span><strong>$${bill.toFixed(2)}</strong></div>
+    <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:4px;"><span>NYC Tax (8.875%):</span><strong>$${tax.toFixed(2)}</strong></div>
+    <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:8px;"><span>Mancia (${tipPct}%):</span><strong>$${tip.toFixed(2)}</strong></div>
+    <div style="display:flex;justify-content:space-between;font-size:16px;padding-top:8px;border-top:1px solid var(--border);">
+      <span><strong>Totale Conto (5 pax):</strong></span>
+      <strong>$${total.toFixed(2)} (€${(total * fx).toFixed(2)})</strong>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:14px;color:var(--pine);margin-top:4px;">
+      <span>Quota a persona (÷ 5):</span>
+      <strong>$${(total / 5).toFixed(2)} (€${((total / 5) * fx).toFixed(2)})</strong>
+    </div>
+  `;
+}
+
+function renderPrepChecklist() {
+  const doneCount = PREP_ITEMS.filter((i) => STATE.prepDone[i.id]).length;
+  document.getElementById('prep-progress').textContent = doneCount + '/' + PREP_ITEMS.length;
+  document.getElementById('prep-checklist').innerHTML = PREP_ITEMS.map((item) => {
+    const checked = !!STATE.prepDone[item.id];
+    return `
+      <label class="check-toggle" style="display:flex;padding:8px 0;border-bottom:1px dashed var(--border);${checked ? 'opacity:0.6;text-decoration:line-through;' : ''}">
+        <input type="checkbox" ${checked ? 'checked' : ''} onchange="togglePrep('${item.id}')" />
+        <span>${escHtml(item.text)}</span>
+      </label>
+    `;
+  }).join('');
+}
+
+window.togglePrep = function (id) {
+  STATE.prepDone[id] = !STATE.prepDone[id];
+  saveState();
+  renderPrepChecklist();
+};
+
+// ============================================================================
+// INIT & EVENT LISTENERS
+// ============================================================================
+// ============================================================================
+// LOCAL VAULT (NEVER STORED IN PUBLIC REPO)
+// ============================================================================
+function renderVault() {
+  const v = STATE.vault || {};
+  const pnrTxt = v.pnr ? v.pnr : 'Salva in locale →';
+  const ordTxt = v.pocketOrder ? v.pocketOrder : 'Salva in locale →';
+  const gstTxt = v.guestName ? v.guestName : 'Salva in locale →';
+
+  const hdrEl = document.getElementById('hdr-pnr-val');
+  if (hdrEl) hdrEl.textContent = v.pnr ? v.pnr : 'Locale →';
+
+  const dPnr = document.getElementById('vault-pnr-display');
+  if (dPnr) dPnr.textContent = pnrTxt;
+
+  const dOrd = document.getElementById('vault-order-display');
+  if (dOrd) dOrd.textContent = ordTxt;
+
+  const dGst = document.getElementById('vault-guest-display');
+  if (dGst) dGst.textContent = gstTxt;
+
+  document.querySelectorAll('.vault-pnr-lbl').forEach((el) => { el.textContent = v.pnr ? v.pnr : 'Locale →'; });
+  document.querySelectorAll('.vault-order-lbl').forEach((el) => { el.textContent = v.pocketOrder ? v.pocketOrder : 'Locale →'; });
+
+  const inPnr = document.getElementById('vault-input-pnr');
+  const inOrd = document.getElementById('vault-input-order');
+  const inGst = document.getElementById('vault-input-guest');
+  if (inPnr) inPnr.value = v.pnr || '';
+  if (inOrd) inOrd.value = v.pocketOrder || '';
+  if (inGst) inGst.value = v.guestName || '';
+}
+
+window.openVaultSection = function () {
+  switchTab('logistics');
+  setTimeout(() => {
+    const el = document.getElementById('vault-card');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const inp = document.getElementById('vault-input-pnr');
+    if (inp) inp.focus();
+  }, 150);
+};
+
+window.copyVaultField = function (field, label) {
+  const val = (STATE.vault && STATE.vault[field] || '').trim();
+  if (!val) {
+    showToast('Inserisci prima il tuo ' + label + ' nella Cassaforte Locale!');
+    openVaultSection();
+    return;
+  }
+  copyText(val, label + ' ' + val + ' copiato!');
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('#desktop-nav .nav-btn, #mobile-nav button').forEach((btn) => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  document.getElementById('hdr-pnr').addEventListener('click', () => copyVaultField('pnr', 'PNR'));
+
+  const fxInput = document.getElementById('fx-rate');
+  fxInput.value = STATE.fxRate || 0.95;
+  fxInput.addEventListener('input', () => {
+    STATE.fxRate = parseFloat(fxInput.value) || 0.95;
+    saveState();
+    renderBudgetAndKpis();
+    updateTipCalc();
+  });
+
+  ['tip-bill', 'tip-pct', 'tip-add-tax'].forEach((id) => {
+    document.getElementById(id).addEventListener('input', updateTipCalc);
+    document.getElementById(id).addEventListener('change', updateTipCalc);
+  });
+
+  document.getElementById('btn-export-json').addEventListener('click', () => {
+    const includeVault = document.getElementById('export-include-vault').checked;
+    const payload = includeVault ? STATE : { ...STATE, vault: { pnr: '', pocketOrder: '', guestName: '' } };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'nyc_2026_piano.json';
+    a.click();
+    showToast('File JSON esportato!');
+  });
+
+  document.getElementById('input-import-json').addEventListener('change', (ev) => {
+    const file = ev.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const imported = JSON.parse(reader.result);
+        STATE = { ...getDefaultState(), ...imported };
+        saveState();
+        location.reload();
+      } catch (e) {
+        showToast('File JSON non valido');
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  document.getElementById('btn-reset-state').addEventListener('click', () => {
+    if (confirm('Ripristinare tutte le decisioni e spunte ai valori iniziali?')) {
+      localStorage.removeItem(STORAGE_KEY);
+      STATE = getDefaultState();
+      location.reload();
+    }
+  });
+
+  updateClocks();
+  setInterval(updateClocks, 15000);
+  renderDecisions();
+  renderItinerary();
+  initMapControls();
+  renderRadar();
+  initPlacesFilters();
+  renderPlacesGrid();
+  renderBudgetAndKpis();
+  updateTipCalc();
+  renderPrepChecklist();
+  renderVault();
+
+  document.getElementById('btn-save-vault').addEventListener('click', () => {
+    STATE.vault = {
+      pnr: document.getElementById('vault-input-pnr').value.trim(),
+      pocketOrder: document.getElementById('vault-input-order').value.trim(),
+      guestName: document.getElementById('vault-input-guest').value.trim()
+    };
+    saveState();
+    renderVault();
+    showToast('Dati salvati solo in locale su questo dispositivo!');
+  });
+
+  document.getElementById('btn-clear-vault').addEventListener('click', () => {
+    STATE.vault = { pnr: '', pocketOrder: '', guestName: '' };
+    saveState();
+    renderVault();
+    showToast('Cassaforte locale svuotata');
+  });
+
+  if (STATE.activeTab && STATE.activeTab !== 'overview') {
+    switchTab(STATE.activeTab);
+  }
+});
+</script>
+</body>
+</html>
