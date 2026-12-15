@@ -643,7 +643,7 @@
     <button class="nav-btn" data-tab="decisions">2. Decidi Ora</button>
     <button class="nav-btn" data-tab="itinerary">3. Itinerario 21–27 Dic</button>
     <button class="nav-btn" data-tab="map">4. Mappa Smart &amp; Radar</button>
-    <button class="nav-btn" data-tab="places">5. Tutti i 142 Luoghi</button>
+    <button class="nav-btn" data-tab="places">5. Tutti i 143 Luoghi</button>
     <button class="nav-btn" data-tab="logistics">6. Voli, Checklist &amp; Budget</button>
   </nav>
 </header>
@@ -657,7 +657,7 @@
         <div>
           <span class="badge b-gold" style="margin-bottom:10px;">Natale a New York · Gruppo da 5</span>
           <h1>Decidi in 5 minuti, goditi New York senza intoppi</h1>
-          <p>Tutti i 148 pin della tua mappa Google My Maps incrociati con i tuoi voli ITA Airways, l’hotel INNSiDE NoMad, il pranzo di Natale a Eataly SoHo e il Jazz al Pocket del 26 Dicembre.</p>
+          <p>Tutti i 150 pin della tua mappa Google My Maps incrociati con i tuoi voli ITA Airways, l’hotel INNSiDE NoMad, il pranzo di Natale a Eataly SoHo e il Jazz al Pocket del 26 Dicembre.</p>
           <div class="hero-actions">
             <button class="btn btn-gold" onclick="switchTab('decisions')">⚡ Vai al Pannello Decisioni</button>
             <button class="btn btn-ghost" onclick="switchTab('itinerary')">🗓️ Apri Itinerario 7 Giorni</button>
@@ -1083,7 +1083,7 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
 // ============================================================================
-// EMBEDDED DATA FROM GOOGLE MY MAPS (148 KML pins -> 142 deduplicated places)
+// EMBEDDED DATA FROM GOOGLE MY MAPS (150 KML pins -> 143 deduplicated places)
 // ============================================================================
 const PLACES = [
   {
@@ -1560,10 +1560,10 @@ const PLACES = [
     "walkMin": 35,
     "quickChain": false,
     "kmlNote": "Ingresso libero tutto il giorno.\nBisogna prendere il coupon nell'area biglietteria",
-    "badge": "NOTA MAPPA",
-    "tip": "Non ha un giovedì gratuito settimanale (il Free Friday è solo in mesi selezionati). Ogni giorno si può prendere il Pier Pass gratuito al botteghino per vedere gli aerei sul molo.",
+    "badge": "",
+    "tip": "",
     "defaultStatus": "opzionale",
-    "daySuggestion": "24 Dic"
+    "daySuggestion": ""
   },
   {
     "id": "p_26",
@@ -1669,7 +1669,7 @@ const PLACES = [
     "folders": [
       "Esperienze"
     ],
-    "neighborhood": "NoMad / Flatiron",
+    "neighborhood": "Midtown",
     "lat": 40.7505045,
     "lng": -73.9934387,
     "distM": 509,
@@ -1854,6 +1854,25 @@ const PLACES = [
   },
   {
     "id": "p_41",
+    "name": "Ford Foundation Public Atrium Garden",
+    "category": "Esperienze",
+    "folders": [
+      "Esperienze"
+    ],
+    "neighborhood": "Midtown",
+    "lat": 40.7500525,
+    "lng": -73.9708661,
+    "distM": 1885,
+    "walkMin": 30,
+    "quickChain": false,
+    "kmlNote": "",
+    "badge": "GIARDINO COPERTO GRATIS",
+    "tip": "320 E 43rd St (7 min a piedi da Grand Central / SUMMIT). Spettacolare giardino tropicale al coperto e riscaldato, ingresso gratuito lun–sab! Sosta ideale al caldo a dicembre.",
+    "defaultStatus": "da_fare",
+    "daySuggestion": "22 Dic"
+  },
+  {
+    "id": "p_42",
     "name": "Grand Central Terminal",
     "category": "Itinerario IG",
     "folders": [
@@ -1872,7 +1891,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_42",
+    "id": "p_43",
     "name": "New York Public Library",
     "category": "Itinerario IG",
     "folders": [
@@ -1891,7 +1910,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_43",
+    "id": "p_44",
     "name": "Bryant Park",
     "category": "Itinerario IG",
     "folders": [
@@ -1910,7 +1929,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_44",
+    "id": "p_45",
     "name": "Times Square",
     "category": "Itinerario IG",
     "folders": [
@@ -1929,7 +1948,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_45",
+    "id": "p_46",
     "name": "Battery Park",
     "category": "Itinerario IG",
     "folders": [
@@ -1948,7 +1967,7 @@ const PLACES = [
     "daySuggestion": "23 Dic"
   },
   {
-    "id": "p_46",
+    "id": "p_47",
     "name": "Statua della Libertà",
     "category": "Itinerario IG",
     "folders": [
@@ -1967,7 +1986,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_47",
+    "id": "p_48",
     "name": "Ellis Island",
     "category": "Itinerario IG",
     "folders": [
@@ -1986,7 +2005,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_48",
+    "id": "p_49",
     "name": "Wall Street",
     "category": "Itinerario IG",
     "folders": [
@@ -2005,7 +2024,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_49",
+    "id": "p_50",
     "name": "Oculus World Trade Center",
     "category": "Itinerario IG",
     "folders": [
@@ -2024,7 +2043,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_50",
+    "id": "p_51",
     "name": "National September 11 Memorial & Museum",
     "category": "Musei & Cultura",
     "folders": [
@@ -2044,7 +2063,7 @@ const PLACES = [
     "daySuggestion": "23 Dic"
   },
   {
-    "id": "p_51",
+    "id": "p_52",
     "name": "Williamsburg",
     "category": "Itinerario IG",
     "folders": [
@@ -2063,7 +2082,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_52",
+    "id": "p_53",
     "name": "North 5th Street Pier and Park",
     "category": "Itinerario IG",
     "folders": [
@@ -2082,7 +2101,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_53",
+    "id": "p_54",
     "name": "DUMBO",
     "category": "Itinerario IG",
     "folders": [
@@ -2101,7 +2120,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_54",
+    "id": "p_55",
     "name": "Ponte di Brooklyn",
     "category": "Itinerario IG",
     "folders": [
@@ -2120,7 +2139,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_55",
+    "id": "p_56",
     "name": "Central Park",
     "category": "Itinerario IG",
     "folders": [
@@ -2139,7 +2158,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_56",
+    "id": "p_57",
     "name": "American Museum of Natural History",
     "category": "Musei & Cultura",
     "folders": [
@@ -2159,7 +2178,7 @@ const PLACES = [
     "daySuggestion": "25 Dic"
   },
   {
-    "id": "p_57",
+    "id": "p_58",
     "name": "Top of the Rock",
     "category": "Itinerario IG",
     "folders": [
@@ -2178,7 +2197,7 @@ const PLACES = [
     "daySuggestion": "25 Dic"
   },
   {
-    "id": "p_58",
+    "id": "p_59",
     "name": "Empire State Building",
     "category": "Itinerario IG",
     "folders": [
@@ -2197,7 +2216,7 @@ const PLACES = [
     "daySuggestion": "24 Dic"
   },
   {
-    "id": "p_59",
+    "id": "p_60",
     "name": "High Line Interim Walkway",
     "category": "Itinerario IG",
     "folders": [
@@ -2216,7 +2235,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_60",
+    "id": "p_61",
     "name": "Chelsea Market",
     "category": "Itinerario IG",
     "folders": [
@@ -2235,7 +2254,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_61",
+    "id": "p_62",
     "name": "Little Island",
     "category": "Itinerario IG",
     "folders": [
@@ -2254,7 +2273,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_62",
+    "id": "p_63",
     "name": "Harlem",
     "category": "Itinerario IG",
     "folders": [
@@ -2273,7 +2292,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_63",
+    "id": "p_64",
     "name": "The Greater Refuge Temple",
     "category": "Itinerario IG",
     "folders": [
@@ -2292,7 +2311,7 @@ const PLACES = [
     "daySuggestion": "27 Dic"
   },
   {
-    "id": "p_64",
+    "id": "p_65",
     "name": "The Broadway Theatre",
     "category": "Itinerario IG",
     "folders": [
@@ -2311,7 +2330,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_65",
+    "id": "p_66",
     "name": "Pastaru Pastificio",
     "category": "Cibo & Market",
     "folders": [
@@ -2330,7 +2349,7 @@ const PLACES = [
     "daySuggestion": "-"
   },
   {
-    "id": "p_66",
+    "id": "p_67",
     "name": "Ellen's Stardust Diner",
     "category": "Cibo & Market",
     "folders": [
@@ -2349,7 +2368,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_67",
+    "id": "p_68",
     "name": "7-Eleven",
     "category": "Cibo & Market",
     "folders": [
@@ -2368,7 +2387,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_68",
+    "id": "p_69",
     "name": "7-Eleven",
     "category": "Cibo & Market",
     "folders": [
@@ -2387,7 +2406,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_69",
+    "id": "p_70",
     "name": "7-Eleven",
     "category": "Cibo & Market",
     "folders": [
@@ -2406,7 +2425,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_70",
+    "id": "p_71",
     "name": "7-Eleven",
     "category": "Cibo & Market",
     "folders": [
@@ -2425,7 +2444,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_71",
+    "id": "p_72",
     "name": "7-Eleven",
     "category": "Cibo & Market",
     "folders": [
@@ -2444,7 +2463,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_72",
+    "id": "p_73",
     "name": "7-Eleven",
     "category": "Cibo & Market",
     "folders": [
@@ -2463,7 +2482,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_73",
+    "id": "p_74",
     "name": "7-Eleven",
     "category": "Cibo & Market",
     "folders": [
@@ -2482,7 +2501,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_74",
+    "id": "p_75",
     "name": "7-Eleven",
     "category": "Cibo & Market",
     "folders": [
@@ -2501,7 +2520,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_75",
+    "id": "p_76",
     "name": "7-Eleven",
     "category": "Cibo & Market",
     "folders": [
@@ -2520,7 +2539,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_76",
+    "id": "p_77",
     "name": "7-Eleven",
     "category": "Cibo & Market",
     "folders": [
@@ -2539,7 +2558,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_77",
+    "id": "p_78",
     "name": "7-Eleven",
     "category": "Cibo & Market",
     "folders": [
@@ -2558,7 +2577,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_78",
+    "id": "p_79",
     "name": "7-Eleven",
     "category": "Cibo & Market",
     "folders": [
@@ -2577,7 +2596,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_79",
+    "id": "p_80",
     "name": "7-Eleven",
     "category": "Cibo & Market",
     "folders": [
@@ -2596,7 +2615,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_80",
+    "id": "p_81",
     "name": "Liberty Bagels Wall Street",
     "category": "Cibo & Market",
     "folders": [
@@ -2615,7 +2634,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_81",
+    "id": "p_82",
     "name": "Liberty Bagels 7 Ave",
     "category": "Cibo & Market",
     "folders": [
@@ -2634,7 +2653,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_82",
+    "id": "p_83",
     "name": "Liberty Bagels Flatiron",
     "category": "Cibo & Market",
     "folders": [
@@ -2653,7 +2672,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_83",
+    "id": "p_84",
     "name": "Liberty Bagels 5th Ave",
     "category": "Cibo & Market",
     "folders": [
@@ -2672,7 +2691,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_84",
+    "id": "p_85",
     "name": "Liberty Bagels Grand Central",
     "category": "Cibo & Market",
     "folders": [
@@ -2691,7 +2710,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_85",
+    "id": "p_86",
     "name": "Joe's Pizza Broadway",
     "category": "Cibo & Market",
     "folders": [
@@ -2710,7 +2729,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_86",
+    "id": "p_87",
     "name": "Joe's Pizza",
     "category": "Cibo & Market",
     "folders": [
@@ -2729,7 +2748,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_87",
+    "id": "p_88",
     "name": "Joe’s Pizza",
     "category": "Cibo & Market",
     "folders": [
@@ -2748,7 +2767,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_88",
+    "id": "p_89",
     "name": "Joe's Pizza",
     "category": "Cibo & Market",
     "folders": [
@@ -2767,7 +2786,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_89",
+    "id": "p_90",
     "name": "Joe's Pizza",
     "category": "Cibo & Market",
     "folders": [
@@ -2786,7 +2805,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_90",
+    "id": "p_91",
     "name": "Joe's Pizza",
     "category": "Cibo & Market",
     "folders": [
@@ -2805,7 +2824,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_91",
+    "id": "p_92",
     "name": "Bubby's",
     "category": "Cibo & Market",
     "folders": [
@@ -2824,7 +2843,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_92",
+    "id": "p_93",
     "name": "Shake Shack West Village",
     "category": "Cibo & Market",
     "folders": [
@@ -2843,7 +2862,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_93",
+    "id": "p_94",
     "name": "Shake Shack Battery Park City",
     "category": "Cibo & Market",
     "folders": [
@@ -2862,7 +2881,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_94",
+    "id": "p_95",
     "name": "Shake Shack",
     "category": "Cibo & Market",
     "folders": [
@@ -2881,7 +2900,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_95",
+    "id": "p_96",
     "name": "Shake Shack Astor Place",
     "category": "Cibo & Market",
     "folders": [
@@ -2900,7 +2919,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_96",
+    "id": "p_97",
     "name": "Shake Shack Madison Square Park",
     "category": "Cibo & Market",
     "folders": [
@@ -2919,7 +2938,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_97",
+    "id": "p_98",
     "name": "Shake Shack Lower East Side",
     "category": "Cibo & Market",
     "folders": [
@@ -2938,7 +2957,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_98",
+    "id": "p_99",
     "name": "Shake Shack Meatpacking District",
     "category": "Cibo & Market",
     "folders": [
@@ -2957,7 +2976,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_99",
+    "id": "p_100",
     "name": "Shake Shack Dumbo",
     "category": "Cibo & Market",
     "folders": [
@@ -2976,7 +2995,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_100",
+    "id": "p_101",
     "name": "Shake Shack Theater District",
     "category": "Cibo & Market",
     "folders": [
@@ -2995,7 +3014,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_101",
+    "id": "p_102",
     "name": "Shake Shack Herald Square",
     "category": "Cibo & Market",
     "folders": [
@@ -3014,7 +3033,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_102",
+    "id": "p_103",
     "name": "Whole Foods Market",
     "category": "Cibo & Market",
     "folders": [
@@ -3033,7 +3052,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_103",
+    "id": "p_104",
     "name": "Whole Foods Market",
     "category": "Cibo & Market",
     "folders": [
@@ -3052,7 +3071,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_104",
+    "id": "p_105",
     "name": "Whole Foods Market",
     "category": "Cibo & Market",
     "folders": [
@@ -3071,7 +3090,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_105",
+    "id": "p_106",
     "name": "Whole Foods Market",
     "category": "Cibo & Market",
     "folders": [
@@ -3090,7 +3109,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_106",
+    "id": "p_107",
     "name": "Whole Foods Market",
     "category": "Cibo & Market",
     "folders": [
@@ -3109,7 +3128,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_107",
+    "id": "p_108",
     "name": "Whole Foods Market",
     "category": "Cibo & Market",
     "folders": [
@@ -3128,7 +3147,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_108",
+    "id": "p_109",
     "name": "Whole Foods Market",
     "category": "Cibo & Market",
     "folders": [
@@ -3147,7 +3166,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_109",
+    "id": "p_110",
     "name": "Whole Foods Market",
     "category": "Cibo & Market",
     "folders": [
@@ -3166,7 +3185,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_110",
+    "id": "p_111",
     "name": "Whole Foods Market",
     "category": "Cibo & Market",
     "folders": [
@@ -3185,7 +3204,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_111",
+    "id": "p_112",
     "name": "Whole Foods Market",
     "category": "Cibo & Market",
     "folders": [
@@ -3204,7 +3223,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_112",
+    "id": "p_113",
     "name": "ALDI",
     "category": "Cibo & Market",
     "folders": [
@@ -3223,7 +3242,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_113",
+    "id": "p_114",
     "name": "ALDI",
     "category": "Cibo & Market",
     "folders": [
@@ -3242,7 +3261,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_114",
+    "id": "p_115",
     "name": "Shaver Hall",
     "category": "Cibo & Market",
     "folders": [
@@ -3261,7 +3280,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_115",
+    "id": "p_116",
     "name": "Eataly Chiosco",
     "category": "Cibo & Market",
     "folders": [
@@ -3280,7 +3299,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_116",
+    "id": "p_117",
     "name": "$ Gallagher's Steak House",
     "category": "Cibo & Market",
     "folders": [
@@ -3299,7 +3318,27 @@ const PLACES = [
     "daySuggestion": "26 Dic"
   },
   {
-    "id": "p_117",
+    "id": "p_118",
+    "name": "Eataly SoHo",
+    "category": "Confermato / Base",
+    "folders": [
+      "Cibo",
+      "Confermati"
+    ],
+    "neighborhood": "SoHo / Village / Chinatown",
+    "lat": 40.7213773,
+    "lng": -73.9983436,
+    "distM": 2777,
+    "walkMin": 44,
+    "quickChain": false,
+    "kmlNote": "200 Lafayette St, New York, NY 10012 — Pranzo di Natale confermato (25 Dicembre, $58/persona bevande escluse, 5 pax).",
+    "badge": "NATALE CONFERMATO",
+    "tip": "200 Lafayette St (angolo Broome St). Pranzo di Natale confermato a $58/persona bevande escluse (5 pax).",
+    "defaultStatus": "confermato",
+    "daySuggestion": "25 Dic"
+  },
+  {
+    "id": "p_119",
     "name": "Grand Slam New York",
     "category": "Souvenir & FDNY",
     "folders": [
@@ -3318,7 +3357,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_118",
+    "id": "p_120",
     "name": "Gifts on the Square",
     "category": "Souvenir & FDNY",
     "folders": [
@@ -3337,7 +3376,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_119",
+    "id": "p_121",
     "name": "Gift Expression Inc",
     "category": "Souvenir & FDNY",
     "folders": [
@@ -3356,7 +3395,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_120",
+    "id": "p_122",
     "name": "Gotham Gifts",
     "category": "Souvenir & FDNY",
     "folders": [
@@ -3375,7 +3414,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_121",
+    "id": "p_123",
     "name": "Theatre Circle",
     "category": "Souvenir & FDNY",
     "folders": [
@@ -3394,7 +3433,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_122",
+    "id": "p_124",
     "name": "FDNY Engine 54/Ladder 4/Battalion 9",
     "category": "Souvenir & FDNY",
     "folders": [
@@ -3413,7 +3452,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_123",
+    "id": "p_125",
     "name": "FDNY Engine 7, Ladder 1, Battalion 1",
     "category": "Souvenir & FDNY",
     "folders": [
@@ -3432,7 +3471,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_124",
+    "id": "p_126",
     "name": "FDNY Engine 1/Ladder 24",
     "category": "Souvenir & FDNY",
     "folders": [
@@ -3451,7 +3490,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_125",
+    "id": "p_127",
     "name": "FDNY Rescue 1",
     "category": "Souvenir & FDNY",
     "folders": [
@@ -3470,7 +3509,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_126",
+    "id": "p_128",
     "name": "FDNY Ten House",
     "category": "Souvenir & FDNY",
     "folders": [
@@ -3489,7 +3528,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_127",
+    "id": "p_129",
     "name": "FDNY Ladder 8",
     "category": "Souvenir & FDNY",
     "folders": [
@@ -3508,7 +3547,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_128",
+    "id": "p_130",
     "name": "Zoo del Bronx",
     "category": "Musei & Cultura",
     "folders": [
@@ -3527,7 +3566,7 @@ const PLACES = [
     "daySuggestion": "23 Dic"
   },
   {
-    "id": "p_129",
+    "id": "p_131",
     "name": "The Pocket Jazz Club",
     "category": "Confermato / Base",
     "folders": [
@@ -3546,7 +3585,7 @@ const PLACES = [
     "daySuggestion": "26 Dic"
   },
   {
-    "id": "p_130",
+    "id": "p_132",
     "name": "Red Rooster Harlem",
     "category": "Jazz Club",
     "folders": [
@@ -3565,7 +3604,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_131",
+    "id": "p_133",
     "name": "Smoke",
     "category": "Jazz Club",
     "folders": [
@@ -3584,7 +3623,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_132",
+    "id": "p_134",
     "name": "Tomi Jazz",
     "category": "Jazz Club",
     "folders": [
@@ -3603,7 +3642,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_133",
+    "id": "p_135",
     "name": "Blue Note Jazz Club",
     "category": "Jazz Club",
     "folders": [
@@ -3622,7 +3661,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_134",
+    "id": "p_136",
     "name": "The Django",
     "category": "Jazz Club",
     "folders": [
@@ -3641,7 +3680,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_135",
+    "id": "p_137",
     "name": "Birdland",
     "category": "Jazz Club",
     "folders": [
@@ -3660,7 +3699,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_136",
+    "id": "p_138",
     "name": "Village Vanguard",
     "category": "Jazz Club",
     "folders": [
@@ -3679,7 +3718,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_137",
+    "id": "p_139",
     "name": "Zinc Bar",
     "category": "Jazz Club",
     "folders": [
@@ -3698,7 +3737,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_138",
+    "id": "p_140",
     "name": "The Jazz Gallery",
     "category": "Jazz Club",
     "folders": [
@@ -3717,7 +3756,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_139",
+    "id": "p_141",
     "name": "Mezzrow",
     "category": "Jazz Club",
     "folders": [
@@ -3736,7 +3775,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_140",
+    "id": "p_142",
     "name": "Ornithology Jazz Club",
     "category": "Jazz Club",
     "folders": [
@@ -3755,26 +3794,7 @@ const PLACES = [
     "daySuggestion": ""
   },
   {
-    "id": "p_141",
-    "name": "Eataly SoHo",
-    "category": "Confermato / Base",
-    "folders": [
-      "Confermati"
-    ],
-    "neighborhood": "SoHo / Village / Chinatown",
-    "lat": 40.7212,
-    "lng": -73.9985,
-    "distM": 2799,
-    "walkMin": 45,
-    "quickChain": false,
-    "kmlNote": "200 Lafayette St, New York, NY 10012 — Pranzo di Natale confermato (25 Dicembre, $58/persona bevande escluse, 5 pax).",
-    "badge": "NATALE CONFERMATO",
-    "tip": "200 Lafayette St (angolo Broome St). Pranzo di Natale confermato a $58/persona bevande escluse (5 pax).",
-    "defaultStatus": "confermato",
-    "daySuggestion": "25 Dic"
-  },
-  {
-    "id": "p_142",
+    "id": "p_143",
     "name": "JFK Airport - Terminal 1",
     "category": "Logistica",
     "folders": [
@@ -3795,6 +3815,16 @@ const PLACES = [
 ];
 const HOTEL_COORDS = { lat: 40.74597, lng: -73.99258 };
 
+function resolvePlace(ref) {
+  if (!ref) return null;
+  const q = String(ref).toLowerCase().trim();
+  return (
+    PLACES.find((x) => x.id === ref || x.name.toLowerCase() === q) ||
+    PLACES.find((x) => x.name.toLowerCase().includes(q)) ||
+    null
+  );
+}
+
 // ============================================================================
 // DECISION GROUPS DATA
 // ============================================================================
@@ -3805,12 +3835,12 @@ const DECISION_GROUPS = [
     title: '1. Osservatori Panoramici & Rooftop',
     subtitle: 'Dicembre: il tramonto è alle 16:32! Scegli 1–2 osservatori a pagamento + i rooftop gratuiti vicino all’hotel.',
     options: [
-      { id: 'obs_summit', label: 'SUMMIT One Vanderbilt', pricePerPax: 46, badge: 'TOP SCELTA IG', desc: 'Specchi, installazioni, vista ravvicinata su Chrysler e Empire. Aperto a Natale (~10–22). Prenotazione oraria obbligatoria.', placeId: 'p_2', defaultSelected: true },
-      { id: 'obs_totr', label: 'Top of the Rock', pricePerPax: 44, badge: 'VISTA CLASSICA', desc: 'Vista frontale perfetta su Empire State Building + Central Park. Aperto a Natale. Sotto c’è l’Albero del Rockefeller.', placeId: 'p_57', defaultSelected: false },
-      { id: 'obs_esb', label: 'Empire State Building', pricePerPax: 48, badge: 'A 10 MIN HOTEL', desc: 'Iconico 86° piano, aperto 365 giorni fino a tarda sera. Vicinissimo all’hotel INNSiDE NoMad.', placeId: 'p_58', defaultSelected: false },
-      { id: 'obs_peak', label: 'Peak with Priceless (Pranzo + Edge GRATIS)', pricePerPax: 65, badge: 'SMART COMBO', desc: 'Pranzo al 101° piano di Hudson Yards: con spesa minima (~$60–65 o $95 finestra) l’ingresso a The Edge è incluso!', placeId: 'p_6', defaultSelected: false },
-      { id: 'obs_230fifth', label: '230 Fifth Rooftop (Igloo riscaldati)', pricePerPax: 0, badge: 'GRATIS · 5 MIN HOTEL', desc: 'Ingresso gratuito, igloo riscaldati con vista diretta sull’Empire. Perfetto la prima sera Lun 21!', placeId: 'p_4', defaultSelected: true },
-      { id: 'obs_snfl', label: 'Terrazza Biblioteca SNFL (7° piano)', pricePerPax: 0, badge: 'GRATIS', desc: '455 5th Ave di fronte Bryant Park: vista su Empire State e facciata NYPL a costo zero.', placeId: 'p_13', defaultSelected: true }
+      { id: 'obs_summit', label: 'SUMMIT One Vanderbilt', pricePerPax: 46, badge: 'TOP SCELTA IG', desc: 'Specchi, installazioni, vista ravvicinata su Chrysler e Empire. Aperto a Natale (~10–22). Prenotazione oraria obbligatoria.', placeId: 'SUMMIT One Vanderbilt', defaultSelected: true },
+      { id: 'obs_totr', label: 'Top of the Rock', pricePerPax: 44, badge: 'VISTA CLASSICA', desc: 'Vista frontale perfetta su Empire State Building + Central Park. Aperto a Natale. Sotto c’è l’Albero del Rockefeller.', placeId: 'Top of the Rock', defaultSelected: false },
+      { id: 'obs_esb', label: 'Empire State Building', pricePerPax: 48, badge: 'A 10 MIN HOTEL', desc: 'Iconico 86° piano, aperto 365 giorni fino a tarda sera. Vicinissimo all’hotel INNSiDE NoMad.', placeId: 'Empire State Building', defaultSelected: false },
+      { id: 'obs_peak', label: 'Peak with Priceless (Pranzo + Edge GRATIS)', pricePerPax: 65, badge: 'SMART COMBO', desc: 'Pranzo al 101° piano di Hudson Yards: con spesa minima (~$60–65 o $95 finestra) l’ingresso a The Edge è incluso!', placeId: 'Peak with Priceless Restaurant & Bar', defaultSelected: false },
+      { id: 'obs_230fifth', label: '230 Fifth Rooftop (Igloo riscaldati)', pricePerPax: 0, badge: 'GRATIS · 5 MIN HOTEL', desc: 'Ingresso gratuito, igloo riscaldati con vista diretta sull’Empire. Perfetto la prima sera Lun 21!', placeId: 'FREE - 230 Fifth', defaultSelected: true },
+      { id: 'obs_snfl', label: 'Terrazza Biblioteca SNFL (7° piano)', pricePerPax: 0, badge: 'GRATIS', desc: '455 5th Ave di fronte Bryant Park: vista su Empire State e facciata NYPL a costo zero.', placeId: 'Biblioteca Pubblica di New York', defaultSelected: true }
     ]
   },
   {
@@ -3819,8 +3849,8 @@ const DECISION_GROUPS = [
     title: '2. Statua della Libertà & Ellis Island',
     subtitle: 'Scegli l’approccio per Martedì 22 o Mercoledì 23 Dicembre.',
     options: [
-      { id: 'lib_ferry', label: 'Staten Island Ferry (GRATIS)', pricePerPax: 0, badge: 'CONSIGLIATO DA MAPPA', desc: 'Da Whitehall Terminal ogni 30’ (24/7), 90 min A/R passando davanti alla Statua. Zero code biglietteria!', placeId: 'p_45', defaultSelected: true },
-      { id: 'lib_cruise', label: 'Statue City Cruises (Sbarco Isola)', pricePerPax: 26, badge: 'SBARCO + MUSEO', desc: 'Traghetto ufficiale da Battery Park con sbarco a Liberty Island ed Ellis Island (~3–4 ore totali).', placeId: 'p_46', defaultSelected: false }
+      { id: 'lib_ferry', label: 'Staten Island Ferry (GRATIS)', pricePerPax: 0, badge: 'CONSIGLIATO DA MAPPA', desc: 'Da Whitehall Terminal ogni 30’ (24/7), 90 min A/R passando davanti alla Statua. Zero code biglietteria!', placeId: 'Battery Park', defaultSelected: true },
+      { id: 'lib_cruise', label: 'Statue City Cruises (Sbarco Isola)', pricePerPax: 26, badge: 'SBARCO + MUSEO', desc: 'Traghetto ufficiale da Battery Park con sbarco a Liberty Island ed Ellis Island (~3–4 ore totali).', placeId: 'Statua della Libertà', defaultSelected: false }
     ]
   },
   {
@@ -3841,12 +3871,12 @@ const DECISION_GROUPS = [
     title: '4. Musei & Finestre Gratuite Verificate',
     subtitle: 'Corretti rispetto alle note della mappa tenendo conto del Natale (25 Dic).',
     options: [
-      { id: 'mus_gugg', label: 'Museo Guggenheim (Pay-What-You-Wish)', pricePerPax: 5, badge: 'SAB 26 (17–20) / MAR 22', desc: 'Offerta libera ($1–10 consigliati) Sabato 17:00–20:00 o Martedì 16:00–17:30. Prenota online in anticipo!', placeId: 'p_27', defaultSelected: true },
-      { id: 'mus_amnh', label: 'American Museum of Natural History (Ultima ora)', pricePerPax: 0, badge: 'GRATIS 16:30–17:30', desc: 'Ingresso gratuito per tutti nell’ultima ora di apertura. Perfetto dopo Central Park.', placeId: 'p_56', defaultSelected: true },
-      { id: 'mus_morgan', label: 'Morgan Library (Sale Storiche Gratis)', pricePerPax: 0, badge: 'MAR 22 / DOM 27 (15–17)', desc: 'Venerdì 25 è CHIUSO! Le sale storiche di J.P. Morgan sono gratis Mar 22 e Dom 27 dalle 15:00 alle 17:00.', placeId: 'p_15', defaultSelected: true },
-      { id: 'mus_moma', label: 'MoMA (Museum of Modern Art)', pricePerPax: 30, badge: 'A PAGAMENTO', desc: 'Uno dei musei più iconici al mondo (Midtown 53rd St). Gratis solo per residenti NY il venerdì sera.', placeId: 'p_16', defaultSelected: false },
-      { id: 'mus_911', label: '9/11 Memorial Museum (Biglietto Standard)', pricePerPax: 36, badge: 'LUN 17:00 IMPOSSIBILE', desc: 'Il Memorial esterno è sempre gratis. Il museo costa $36 (gratis solo Lun 17:30 ma voi atterrate alle 14:15).', placeId: 'p_50', defaultSelected: false },
-      { id: 'mus_intrepid', label: 'Intrepid Sea-Air-Space Museum (Pier Pass)', pricePerPax: 0, badge: 'PIER PASS GRATIS', desc: 'Interno a pagamento ($38), ma puoi prendere il Pier Pass gratuito in cassa tutti i giorni per gli aerei sul molo.', placeId: 'p_25', defaultSelected: false }
+      { id: 'mus_gugg', label: 'Museo Guggenheim (Pay-What-You-Wish)', pricePerPax: 5, badge: 'SAB 26 (17–20) / MAR 22', desc: 'Offerta libera ($1–10 consigliati) Sabato 17:00–20:00 o Martedì 16:00–17:30. Prenota online in anticipo!', placeId: 'Museo Guggenheim', defaultSelected: true },
+      { id: 'mus_amnh', label: 'American Museum of Natural History (Ultima ora)', pricePerPax: 0, badge: 'GRATIS 16:30–17:30', desc: 'Ingresso gratuito per tutti nell’ultima ora di apertura. Perfetto dopo Central Park.', placeId: 'American Museum of Natural History', defaultSelected: true },
+      { id: 'mus_morgan', label: 'Morgan Library (Sale Storiche Gratis)', pricePerPax: 0, badge: 'MAR 22 / DOM 27 (15–17)', desc: 'Venerdì 25 è CHIUSO! Le sale storiche di J.P. Morgan sono gratis Mar 22 e Dom 27 dalle 15:00 alle 17:00.', placeId: 'Morgan Library & Museum', defaultSelected: true },
+      { id: 'mus_moma', label: 'MoMA (Museum of Modern Art)', pricePerPax: 30, badge: 'A PAGAMENTO', desc: 'Uno dei musei più iconici al mondo (Midtown 53rd St). Gratis solo per residenti NY il venerdì sera.', placeId: 'Museum of Modern Art', defaultSelected: false },
+      { id: 'mus_911', label: '9/11 Memorial Museum (Biglietto Standard)', pricePerPax: 36, badge: 'LUN 17:00 IMPOSSIBILE', desc: 'Il Memorial esterno è sempre gratis. Il museo costa $36 (gratis solo Lun 17:30 ma voi atterrate alle 14:15).', placeId: 'National September 11 Memorial & Museum', defaultSelected: false },
+      { id: 'mus_intrepid', label: 'Intrepid Sea-Air-Space Museum (Pier Pass)', pricePerPax: 0, badge: 'PIER PASS GRATIS', desc: 'Interno a pagamento ($38), ma puoi prendere il Pier Pass gratuito in cassa tutti i giorni per gli aerei sul molo.', placeId: 'Intrepid Sea-Air-Space Museum', defaultSelected: false }
     ]
   },
   {
@@ -3855,10 +3885,10 @@ const DECISION_GROUPS = [
     title: '5. Cibo Iconico & Seconda Serata Jazz',
     subtitle: 'Eataly SoHo (25/12) e The Pocket Jazz (26/12) sono già nel budget fisso. Scegli gli extra!',
     options: [
-      { id: 'din_gallaghers', label: "Gallagher's Steak House — Lunch Special $34", pricePerPax: 34, badge: 'BEST VALUE', desc: '3 portate a $34 (+tax/tip) tutti i giorni 11:45–15:45 (ESCLUSO Natale 25 Dic). Ottimo Sab 26 a pranzo!', placeId: 'p_116', defaultSelected: true },
-      { id: 'din_ellen', label: "Ellen's Stardust Diner", pricePerPax: 32, badge: 'CAMERIERI CANTANTI', desc: 'Esperienza super natalizia a Times Square (no prenotazioni: meglio colazione presto o metà pomeriggio).', placeId: 'p_66', defaultSelected: false },
-      { id: 'din_bubbys', label: "Bubby's (Tribeca)", pricePerPax: 30, badge: 'PANCAKE & PIE', desc: 'Istituzione di Tribeca vicino a FDNY Ladder 8 (Ghostbusters) e DUMBO/FiDi.', placeId: 'p_91', defaultSelected: false },
-      { id: 'jazz_extra', label: '2° Jazz Club (Village Vanguard / Blue Note / The Jazz Gallery)', pricePerPax: 35, badge: 'EXTRA SERALE', desc: 'The Jazz Gallery è a 4 min a piedi dall’hotel; Village Vanguard & Blue Note nel West Village.', placeId: 'p_138', defaultSelected: false }
+      { id: 'din_gallaghers', label: "Gallagher's Steak House — Lunch Special $34", pricePerPax: 34, badge: 'BEST VALUE', desc: '3 portate a $34 (+tax/tip) tutti i giorni 11:45–15:45 (ESCLUSO Natale 25 Dic). Ottimo Sab 26 a pranzo!', placeId: "$ Gallagher's Steak House", defaultSelected: true },
+      { id: 'din_ellen', label: "Ellen's Stardust Diner", pricePerPax: 32, badge: 'CAMERIERI CANTANTI', desc: 'Esperienza super natalizia a Times Square (no prenotazioni: meglio colazione presto o metà pomeriggio).', placeId: "Ellen's Stardust Diner", defaultSelected: false },
+      { id: 'din_bubbys', label: "Bubby's (Tribeca)", pricePerPax: 30, badge: 'PANCAKE & PIE', desc: 'Istituzione di Tribeca vicino a FDNY Ladder 8 (Ghostbusters) e DUMBO/FiDi.', placeId: "Bubby's", defaultSelected: false },
+      { id: 'jazz_extra', label: '2° Jazz Club (Village Vanguard / Blue Note / The Jazz Gallery)', pricePerPax: 35, badge: 'EXTRA SERALE', desc: 'The Jazz Gallery è a 4 min a piedi dall’hotel; Village Vanguard & Blue Note nel West Village.', placeId: 'The Jazz Gallery', defaultSelected: false }
     ]
   },
   {
@@ -3867,9 +3897,9 @@ const DECISION_GROUPS = [
     title: '6. Tappe Fuori Porta della Mappa (Tenere o Tagliare?)',
     subtitle: 'In 6,5 giorni invernali queste mete richiedono 2–4 ore di spostamento ciascuna: decidi subito se includerle.',
     options: [
-      { id: 'out_harlem_gospel', label: 'Harlem & Messa Gospel (Greater Refuge Temple)', pricePerPax: 0, badge: 'CONSIGLIATA DOM 27', desc: 'Culto ore 11:00 (arriva alle 10:30). Esperienza autentica e perfettamente compatibile col volo serale delle 21:15.', placeId: 'p_63', defaultSelected: true },
-      { id: 'out_tram', label: 'Roosevelt Island Tramway', pricePerPax: 3, badge: 'SI FA CON OMNY!', desc: 'Funivia panoramica con la normale corsa metro ($2.90). Dura 30 min A/R ed è stupenda al tramonto!', placeId: 'p_29', defaultSelected: true },
-      { id: 'out_bronx', label: 'Zoo del Bronx / Giardino Botanico (Mer 23)', pricePerPax: 0, badge: '1H VIAGGIO · FREDDO', desc: 'Gratis il mercoledì (Zoo prenota Lun 21 alle 17:00; Botanico 10–11). Valuta se sacrificare mezza giornata invernale.', placeId: 'p_39', defaultSelected: false },
+      { id: 'out_harlem_gospel', label: 'Harlem & Messa Gospel (Greater Refuge Temple)', pricePerPax: 0, badge: 'CONSIGLIATA DOM 27', desc: 'Culto ore 11:00 (arriva alle 10:30). Esperienza autentica e perfettamente compatibile col volo serale delle 21:15.', placeId: 'The Greater Refuge Temple', defaultSelected: true },
+      { id: 'out_tram', label: 'Roosevelt Island Tramway', pricePerPax: 3, badge: 'SI FA CON OMNY!', desc: 'Funivia panoramica con la normale corsa metro ($2.90). Dura 30 min A/R ed è stupenda al tramonto!', placeId: 'Roosevelt Island Tramway', defaultSelected: true },
+      { id: 'out_bronx', label: 'Zoo del Bronx / Giardino Botanico (Mer 23)', pricePerPax: 0, badge: '1H VIAGGIO · FREDDO', desc: 'Gratis il mercoledì (Zoo prenota Lun 21 alle 17:00; Botanico 10–11). Valuta se sacrificare mezza giornata invernale.', placeId: 'FREE - Giardino botanico di New York', defaultSelected: false },
       { id: 'out_coney', label: 'Coney Island (1h15 di metro)', pricePerPax: 0, badge: 'TAGLIARE IN INVERNO', desc: 'Luna Park chiuso a dicembre, vento gelido sull’oceano (19 km dall’hotel). Consigliato saltare.', defaultSelected: false },
       { id: 'out_nj', label: 'MetLife / Empty Sky / Hamilton Park (NJ) / Empire Outlets', pricePerPax: 12, badge: 'SOLO SE AVANZA TEMPO', desc: 'Fuori Manhattan (New Jersey / Staten Island). Hamilton Park ha bella vista skyline, ma in 6 gg a dicembre conviene restare in città.', defaultSelected: false }
     ]
@@ -3888,26 +3918,27 @@ const ITINERARY_DAYS = [
     neighborhood: 'NoMad / Flatiron',
     warning: 'Atterrate alle 14:15 a JFK T1: impossibile raggiungere il 9/11 Museum per l’ingresso gratis delle 17:00. Tenete il primo giorno leggero e vicino all’hotel!',
     stops: [
-      { id: 'd1_1', slot: '14:15–16:45', title: 'Arrivo JFK T1 → Transfer AirTrain + LIRR → Penn Station', placeId: 'p_142', status: 'Fisso', desc: 'Controllo passaporti, bagagli, AirTrain fino a Jamaica ($8.50) e treno LIRR fino a Penn Station ($5–7). Poi 6 minuti a piedi fino all’hotel.' },
-      { id: 'd1_2', slot: '17:00', title: 'Check-in INNSiDE by Meliá New York NoMad', placeId: 'p_1', status: 'Confermato', desc: '132 W 27th St. Lascia le valigie, doccia veloce e tappa da Whole Foods o 7-Eleven sotto casa per acqua e snack.' },
-      { id: 'd1_3', slot: '18:30', title: 'Passeggiata Flatiron Building + Eataly Chiosco / Madison Square Park', placeId: 'p_35', status: 'Da fare', desc: 'A 5 minuti dall’hotel. Prima foto iconica sotto il Flatiron illuminato.' },
-      { id: 'd1_4', slot: '20:00', title: 'Cena veloce (Shake Shack Madison Sq Park o Joe’s Pizza) + 230 Fifth Igloo', placeId: 'p_4', status: 'Gratis', desc: '230 Fifth è a 5 minuti dall’hotel: salite agli igloo riscaldati per la prima vista sull’Empire State Building di notte! (Alternativa lusso: Nubeluz a 4 min).' }
+      { id: 'd1_1', slot: '14:15–16:45', title: 'Arrivo JFK T1 → Transfer AirTrain + LIRR → Penn Station', placeId: 'JFK Airport - Terminal 1', status: 'Fisso', desc: 'Controllo passaporti, bagagli, AirTrain fino a Jamaica ($8.50) e treno LIRR fino a Penn Station ($5–7). Poi 6 minuti a piedi fino all’hotel.' },
+      { id: 'd1_2', slot: '17:00', title: 'Check-in INNSiDE by Meliá New York NoMad', placeId: 'INNSiDE by Meliá New York NOMAD', status: 'Confermato', desc: '132 W 27th St. Lascia le valigie, doccia veloce e tappa da Whole Foods o 7-Eleven sotto casa per acqua e snack.' },
+      { id: 'd1_3', slot: '18:30', title: 'Passeggiata Flatiron Building + Eataly Chiosco / Madison Square Park', placeId: 'Flatiron Building', status: 'Da fare', desc: 'A 5 minuti dall’hotel. Prima foto iconica sotto il Flatiron illuminato.' },
+      { id: 'd1_4', slot: '20:00', title: 'Cena veloce (Shake Shack Madison Sq Park o Joe’s Pizza) + 230 Fifth Igloo', placeId: 'FREE - 230 Fifth', status: 'Gratis', desc: '230 Fifth è a 5 minuti dall’hotel: salite agli igloo riscaldati per la prima vista sull’Empire State Building di notte! (Alternativa lusso: Nubeluz a 4 min).' }
     ]
   },
   {
     id: 'day2',
     date: 'Mar 22 Dic',
     shortTitle: 'Midtown & SUMMIT',
-    theme: 'Classici di Midtown, Terrazza SNFL gratis, SUMMIT al tramonto & Morgan Library',
+    theme: 'Classici di Midtown, Ford Foundation Atrium, Terrazza SNFL gratis, SUMMIT & Morgan Library',
     neighborhood: 'Midtown',
-    warning: 'Giornata chiave per sfruttare le librerie/musei prima delle chiusure natalizie! Morgan Library gratis 15:00–17:00 o Guggenheim PWYW 16:00–17:30.',
+    warning: 'Giornata chiave per sfruttare le librerie/musei prima delle chiusure natalizie! Ford Foundation Atrium (riscaldato, gratis) è a 7 min da Grand Central; Morgan Library gratis 15:00–17:00.',
     stops: [
-      { id: 'd2_1', slot: '09:00', title: 'Grand Central Terminal + Chrysler View', placeId: 'p_41', status: 'Da fare', desc: 'Soffitto astronomico della Main Concourse e Whispering Gallery.' },
-      { id: 'd2_2', slot: '10:30', title: 'New York Public Library + Terrazza Gratis SNFL (7° piano)', placeId: 'p_42', status: 'Gratis', desc: 'Visita la Rose Main Reading Room storica, poi attraversa Fifth Ave alla SNFL (455 5th Ave) e sali al 7° piano per la vista gratuita.' },
-      { id: 'd2_3', slot: '11:45', title: 'Bryant Park Winter Village & Mercatini di Natale', placeId: 'p_43', status: 'Gratis', desc: 'Pattinaggio, chioschi natalizi e cioccolata calda.' },
-      { id: 'd2_4', slot: '13:00', title: 'Pranzo in zona: Shaver Hall o Liberty Bagels Grand Central', placeId: 'p_114', status: 'Cibo', desc: 'Veloce ed economico prima della salita panoramica.' },
-      { id: 'd2_5', slot: '15:00', title: 'Morgan Library & Museum (Sale storiche GRATIS 15–17) OPPURE SUMMIT al tramonto', placeId: 'p_15', status: 'Gratis', desc: 'Poiché Ven 25 è chiuso per Natale, oggi 15:00–17:00 puoi vedere gratis la sala di J.P. Morgan! Oppure prenota SUMMIT One Vanderbilt alle 15:30 per vedere giorno + tramonto (16:32) + notte.' },
-      { id: 'd2_6', slot: '19:30', title: 'Cattedrale di San Patrizio + Rockefeller Center + Times Square di sera', placeId: 'p_44', status: 'Da fare', desc: 'Vetrine natalizie sulla Fifth Ave, l’Albero di Natale e chiusura a Times Square (con negozi souvenir Grand Slam / Theatre Circle).' }
+      { id: 'd2_1', slot: '09:00', title: 'Grand Central Terminal + Chrysler View', placeId: 'Grand Central Terminal', status: 'Da fare', desc: 'Soffitto astronomico della Main Concourse e Whispering Gallery.' },
+      { id: 'd2_1b', slot: '09:50', title: 'Ford Foundation Public Atrium Garden (Giardino coperto GRATIS)', placeId: 'Ford Foundation Public Atrium Garden', status: 'Gratis', desc: '320 E 43rd St (7 min da Grand Central): splendido giardino tropicale interno riscaldato, perfetto per scaldarsi gratuitamente!' },
+      { id: 'd2_2', slot: '10:45', title: 'New York Public Library + Terrazza Gratis SNFL (7° piano)', placeId: 'New York Public Library', status: 'Gratis', desc: 'Visita la Rose Main Reading Room storica, poi attraversa Fifth Ave alla SNFL (455 5th Ave) e sali al 7° piano per la vista gratuita.' },
+      { id: 'd2_3', slot: '11:45', title: 'Bryant Park Winter Village & Mercatini di Natale', placeId: 'Bryant Park', status: 'Gratis', desc: 'Pattinaggio, chioschi natalizi e cioccolata calda.' },
+      { id: 'd2_4', slot: '13:00', title: 'Pranzo in zona: Shaver Hall o Liberty Bagels Grand Central', placeId: 'Shaver Hall', status: 'Cibo', desc: 'Veloce ed economico prima della salita panoramica.' },
+      { id: 'd2_5', slot: '15:00', title: 'Morgan Library & Museum (Sale storiche GRATIS 15–17) OPPURE SUMMIT al tramonto', placeId: 'Morgan Library & Museum', status: 'Gratis', desc: 'Poiché Ven 25 è chiuso per Natale, oggi 15:00–17:00 puoi vedere gratis la sala di J.P. Morgan! Oppure prenota SUMMIT One Vanderbilt alle 15:30 per vedere giorno + tramonto (16:32) + notte.' },
+      { id: 'd2_6', slot: '19:30', title: 'Cattedrale di San Patrizio + Rockefeller Center + Times Square di sera', placeId: 'Times Square', status: 'Da fare', desc: 'Vetrine natalizie sulla Fifth Ave, l’Albero di Natale e chiusura a Times Square (con negozi souvenir Grand Slam / Theatre Circle).' }
     ]
   },
   {
@@ -3918,11 +3949,11 @@ const ITINERARY_DAYS = [
     neighborhood: 'Lower Manhattan / FiDi',
     warning: 'Se qualcuno vuole tentare Bronx Zoo (prenotabile Lun 21 ore 17:00) o NYBG (10–11 gratis) è oggi, altrimenti questo anello FiDi + Brooklyn è il giorno più scenografico del viaggio.',
     stops: [
-      { id: 'd3_1', slot: '09:00', title: 'Battery Park → Staten Island Ferry GRATIS (A/R 90 min)', placeId: 'p_45', status: 'Gratis', desc: 'Whitehall Terminal: entra e sali direttamente a destra sul ponte esterno all’andata per vedere la Statua della Libertà.' },
-      { id: 'd3_2', slot: '11:00', title: 'Wall Street, Toro & Elevated Acre (giardino segreto)', placeId: 'p_48', status: 'Da fare', desc: 'Stock Exchange, Charging Bull e sosta panoramica gratuita all’Elevated Acre (o Overstory la sera).' },
-      { id: 'd3_3', slot: '12:30', title: 'Oculus WTC, 9/11 Memorial, St. Paul’s Chapel & FDNY Ten House', placeId: 'p_49', status: 'Da fare', desc: 'Le vasche del Memorial sono sempre gratuite. Museo 9/11 opzionale ($36). Foto iconica One WTC e birra/panino storico da O’Hara’s.' },
-      { id: 'd3_4', slot: '15:00', title: 'Traghetto NYC Ferry o Metro verso DUMBO (Brooklyn)', placeId: 'p_53', status: 'Da fare', desc: 'Washington St per la foto tra i palazzi con il Manhattan Bridge sullo sfondo (facoltativo North 5th St Pier / Williamsburg prima).' },
-      { id: 'd3_5', slot: '16:30', title: 'Attraversata a piedi del Ponte di Brooklyn al tramonto', placeId: 'p_54', status: 'Gratis', desc: 'Cammina da Brooklyn verso Manhattan mentre si accendono i grattacieli! Poi Joe’s Pizza / Shake Shack DUMBO o rientro in hotel.' }
+      { id: 'd3_1', slot: '09:00', title: 'Battery Park → Staten Island Ferry GRATIS (A/R 90 min)', placeId: 'Battery Park', status: 'Gratis', desc: 'Whitehall Terminal: entra e sali direttamente a destra sul ponte esterno all’andata per vedere la Statua della Libertà.' },
+      { id: 'd3_2', slot: '11:00', title: 'Wall Street, Toro & Elevated Acre (giardino segreto)', placeId: 'Wall Street', status: 'Da fare', desc: 'Stock Exchange, Charging Bull e sosta panoramica gratuita all’Elevated Acre (o Overstory la sera).' },
+      { id: 'd3_3', slot: '12:30', title: 'Oculus WTC, 9/11 Memorial, St. Paul’s Chapel & FDNY Ten House', placeId: 'Oculus World Trade Center', status: 'Da fare', desc: 'Le vasche del Memorial sono sempre gratuite. Museo 9/11 opzionale ($36). Foto iconica One WTC e birra/panino storico da O’Hara’s.' },
+      { id: 'd3_4', slot: '15:00', title: 'Traghetto NYC Ferry o Metro verso DUMBO (Brooklyn)', placeId: 'DUMBO', status: 'Da fare', desc: 'Washington St per la foto tra i palazzi con il Manhattan Bridge sullo sfondo (facoltativo North 5th St Pier / Williamsburg prima).' },
+      { id: 'd3_5', slot: '16:30', title: 'Attraversata a piedi del Ponte di Brooklyn al tramonto', placeId: 'Ponte di Brooklyn', status: 'Gratis', desc: 'Cammina da Brooklyn verso Manhattan mentre si accendono i grattacieli! Poi Joe’s Pizza / Shake Shack DUMBO o rientro in hotel.' }
     ]
   },
   {
@@ -3933,11 +3964,11 @@ const ITINERARY_DAYS = [
     neighborhood: 'Chelsea / Hudson Yards',
     warning: 'Vigilia di Natale: molti locali chiudono presto la sera (18–20). Nota Intrepid: niente giovedì gratuito sulla mappa, solo Pier Pass esterno gratis!',
     stops: [
-      { id: 'd4_1', slot: '10:00', title: 'Intrepid Pier Pass gratis (opzionale) → Hudson Yards & Vessel', placeId: 'p_25', status: 'Opzionale', desc: 'Se siete curiosi degli aerei sul molo, ritirate il Pier Pass gratis; poi inizio passeggiata a Hudson Yards.' },
-      { id: 'd4_2', slot: '12:00', title: 'Pranzo a Peak with Priceless (101° piano + Edge gratis) o Chelsea Market', placeId: 'p_6', status: 'Opzionale', desc: 'Con il pranzo a Peak ottieni l’ingresso a The Edge; alternativa informale e calda: mille chioschi dentro il Chelsea Market!' },
-      { id: 'd4_3', slot: '14:00', title: 'Passeggiata sulla High Line → Little Island → Pier 57 Rooftop Park', placeId: 'p_59', status: 'Gratis', desc: 'Percorso pedonale continuo da nord verso sud: High Line, arrivo al Chelsea Market, poi Little Island e vista gratuita dal tetto verde del Pier 57.' },
-      { id: 'd4_4', slot: '17:00', title: 'FDNY Rescue 1 / West Village / Empire State Building (opzionale)', placeId: 'p_58', status: 'Da fare', desc: 'Passeggiata della Vigilia tra Bleecker St, Joe’s Pizza Carmine St e Washington Square Park con l’albero sotto l’arco.' },
-      { id: 'd4_5', slot: '20:00', title: 'Cena Vigilia in zona NoMad o Jazz al Village Vanguard / Blue Note (se aperto)', placeId: 'p_136', status: 'Opzionale', desc: 'Prendere scorte da Whole Foods entro le 19:00 in caso di chiusure serali della Vigilia.' }
+      { id: 'd4_1', slot: '10:00', title: 'Intrepid Pier Pass gratis (opzionale) → Hudson Yards & Vessel', placeId: 'Intrepid Sea-Air-Space Museum', status: 'Opzionale', desc: 'Se siete curiosi degli aerei sul molo, ritirate il Pier Pass gratis; poi inizio passeggiata a Hudson Yards.' },
+      { id: 'd4_2', slot: '12:00', title: 'Pranzo a Peak with Priceless (101° piano + Edge gratis) o Chelsea Market', placeId: 'Peak with Priceless Restaurant & Bar', status: 'Opzionale', desc: 'Con il pranzo a Peak ottieni l’ingresso a The Edge; alternativa informale e calda: mille chioschi dentro il Chelsea Market!' },
+      { id: 'd4_3', slot: '14:00', title: 'Passeggiata sulla High Line → Little Island → Pier 57 Rooftop Park', placeId: 'High Line Interim Walkway', status: 'Gratis', desc: 'Percorso pedonale continuo da nord verso sud: High Line, arrivo al Chelsea Market, poi Little Island e vista gratuita dal tetto verde del Pier 57.' },
+      { id: 'd4_4', slot: '17:00', title: 'FDNY Rescue 1 / West Village / Empire State Building (opzionale)', placeId: 'Empire State Building', status: 'Da fare', desc: 'Passeggiata della Vigilia tra Bleecker St, Joe’s Pizza Carmine St e Washington Square Park con l’albero sotto l’arco.' },
+      { id: 'd4_5', slot: '20:00', title: 'Cena Vigilia in zona NoMad o Jazz al Village Vanguard / Blue Note (se aperto)', placeId: 'Village Vanguard', status: 'Opzionale', desc: 'Prendere scorte da Whole Foods entro le 19:00 in caso di chiusure serali della Vigilia.' }
     ]
   },
   {
@@ -3948,10 +3979,10 @@ const ITINERARY_DAYS = [
     neighborhood: 'SoHo / Village / Chinatown',
     warning: 'Giorno di Natale: negozi e musei quasi tutti chiusi, MA Chinatown è vivissima, Central Park è aperto 24/7, gli Osservatori (SUMMIT/ESB/Top of the Rock) sono APERTI e l’Albero del Rockefeller Center resta acceso 24 ore su 24!',
     stops: [
-      { id: 'd5_1', slot: '10:00', title: 'Passeggiata natalizia: Washington Square Park → Little Italy → Chinatown', placeId: 'p_23', status: 'Da fare', desc: 'Chinatown è uno dei pochi quartieri completamente aperti e animati anche il 25 Dicembre! Passa anche da FDNY Ladder 8 (Ghostbusters) a Tribeca.' },
-      { id: 'd5_2', slot: '13:00', title: 'PRANZO DI NATALE CONFERMATO: Eataly SoHo', placeId: 'p_141', status: 'Confermato', desc: '200 Lafayette St ($58/persona bevande escluse, 5 pax). Arrivare 15 min prima.' },
-      { id: 'd5_3', slot: '16:00', title: 'Central Park (Sheep Meadow, Gapstow Bridge, Belvedere Castle)', placeId: 'p_55', status: 'Gratis', desc: 'Pomeriggio di Natale nel parco con pista Wollman Rink aperta e atmosfera da film.' },
-      { id: 'd5_4', slot: '19:30', title: 'Albero Rockefeller Center (acceso 24h!) + eventuale Top of the Rock', placeId: 'p_30', status: 'Da fare', desc: 'Spettacolo luci Saks Fifth Avenue e visita serale all’Albero illuminato tutta la notte.' }
+      { id: 'd5_1', slot: '10:00', title: 'Passeggiata natalizia: Washington Square Park → Little Italy → Chinatown', placeId: 'Chinatown', status: 'Da fare', desc: 'Chinatown è uno dei pochi quartieri completamente aperti e animati anche il 25 Dicembre! Passa anche da FDNY Ladder 8 (Ghostbusters) a Tribeca.' },
+      { id: 'd5_2', slot: '13:00', title: 'PRANZO DI NATALE CONFERMATO: Eataly SoHo', placeId: 'Eataly SoHo', status: 'Confermato', desc: '200 Lafayette St ($58/persona bevande escluse, 5 pax). Arrivare 15 min prima.' },
+      { id: 'd5_3', slot: '16:00', title: 'Central Park (Sheep Meadow, Gapstow Bridge, Belvedere Castle)', placeId: 'Central Park', status: 'Gratis', desc: 'Pomeriggio di Natale nel parco con pista Wollman Rink aperta e atmosfera da film.' },
+      { id: 'd5_4', slot: '19:30', title: 'Albero Rockefeller Center (acceso 24h!) + eventuale Top of the Rock', placeId: 'Rockefeller Center', status: 'Da fare', desc: 'Spettacolo luci Saks Fifth Avenue e visita serale all’Albero illuminato tutta la notte.' }
     ]
   },
   {
@@ -3962,10 +3993,10 @@ const ITINERARY_DAYS = [
     neighborhood: 'Midtown',
     warning: 'Alle 20:30 aprono le porte di The Pocket (130 W 46th St) per lo show delle 21:00! Check-in con il nome salvato nella Cassaforte Locale.',
     stops: [
-      { id: 'd6_1', slot: '10:30', title: 'Upper East Side & Roosevelt Island Tramway (o MoMA / shopping)', placeId: 'p_29', status: 'Da fare', desc: 'Funivia panoramica con carta OMNY ($2.90) oppure Mattina al MoMA / 5th Avenue (oggi tutto riaperto!).' },
-      { id: 'd6_2', slot: '12:30', title: "Pranzo consigliato: Gallagher's Steak House ($34 Lunch Special)", placeId: 'p_116', status: 'Opzionale', desc: '228 W 52nd St: 3 portate a $34 dalle 11:45 alle 15:45 (oggi attivo!). Prenota su OpenTable/sito.' },
-      { id: 'd6_3', slot: '16:30', title: 'Museo Guggenheim (Pay-What-You-Wish Sabato 17:00–20:00)', placeId: 'p_27', status: 'Gratis', desc: 'Prenota lo slot PWYW ($1–10) delle 17:00 per vedere la spirale di Frank Lloyd Wright prima di scendere verso Midtown.' },
-      { id: 'd6_4', slot: '20:30', title: 'THE POCKET JAZZ CLUB — Show 21:00 (CONFERMATO)', placeId: 'p_129', status: 'Confermato', desc: '130 W 46th St. Cyrus Chestnut Plays Charlie Brown Christmas (Table Seat ×5). Porte 20:30, Show 21:00 — usa nome e codice salvati in Cassaforte Locale!' }
+      { id: 'd6_1', slot: '10:30', title: 'Upper East Side & Roosevelt Island Tramway (o MoMA / shopping)', placeId: 'Roosevelt Island Tramway', status: 'Da fare', desc: 'Funivia panoramica con carta OMNY ($2.90) oppure Mattina al MoMA / 5th Avenue (oggi tutto riaperto!).' },
+      { id: 'd6_2', slot: '12:30', title: "Pranzo consigliato: Gallagher's Steak House ($34 Lunch Special)", placeId: "$ Gallagher's Steak House", status: 'Opzionale', desc: '228 W 52nd St: 3 portate a $34 dalle 11:45 alle 15:45 (oggi attivo!). Prenota su OpenTable/sito.' },
+      { id: 'd6_3', slot: '16:30', title: 'Museo Guggenheim (Pay-What-You-Wish Sabato 17:00–20:00)', placeId: 'Museo Guggenheim', status: 'Gratis', desc: 'Prenota lo slot PWYW ($1–10) delle 17:00 per vedere la spirale di Frank Lloyd Wright prima di scendere verso Midtown.' },
+      { id: 'd6_4', slot: '20:30', title: 'THE POCKET JAZZ CLUB — Show 21:00 (CONFERMATO)', placeId: 'The Pocket Jazz Club', status: 'Confermato', desc: '130 W 46th St. Cyrus Chestnut Plays Charlie Brown Christmas (Table Seat ×5). Porte 20:30, Show 21:00 — usa nome e codice salvati in Cassaforte Locale!' }
     ]
   },
   {
@@ -3976,10 +4007,10 @@ const ITINERARY_DAYS = [
     neighborhood: 'Harlem / Bronx',
     warning: 'Volo AZ 611 alle 21:15 da JFK T1: lasciare l’INNSiDE NoMad tassativamente entro le 17:15 (ritiro bagagli ore 17:00).',
     stops: [
-      { id: 'd7_1', slot: '09:00', title: 'Check-out Hotel & Deposito Bagagli alla reception INNSiDE NoMad', placeId: 'p_1', status: 'Fisso', desc: 'Prepara già gli zaini da cabina per il volo serale.' },
-      { id: 'd7_2', slot: '10:30', title: 'Harlem: Messa Gospel al The Greater Refuge Temple (inizio 11:00)', placeId: 'p_63', status: 'Da fare', desc: '2081 Adam Clayton Powell Jr Blvd (metro 2/3 o A/B/C/D fino a 125th St). Arriva entro le 10:30, vesti sobrio, niente foto/video.' },
-      { id: 'd7_3', slot: '13:30', title: 'Pranzo ad Harlem (Red Rooster Harlem) o rientro verso Midtown/NoMad', placeId: 'p_130', status: 'Opzionale', desc: 'Ultimo pranzo americano prima degli ultimi souvenir o eventuale Morgan Library (sale storiche gratis 15:00–17:00, a 12 min dall’hotel).' },
-      { id: 'd7_4', slot: '17:15', title: 'Partenza da Hotel → Penn Station LIRR / Uber XL → JFK Terminal 1', placeId: 'p_142', status: 'Fisso', desc: 'Arrivo a JFK entro le 18:30 per check-in internazionale AZ 611 (decollo 21:15).' }
+      { id: 'd7_1', slot: '09:00', title: 'Check-out Hotel & Deposito Bagagli alla reception INNSiDE NoMad', placeId: 'INNSiDE by Meliá New York NOMAD', status: 'Fisso', desc: 'Prepara già gli zaini da cabina per il volo serale.' },
+      { id: 'd7_2', slot: '10:30', title: 'Harlem: Messa Gospel al The Greater Refuge Temple (inizio 11:00)', placeId: 'The Greater Refuge Temple', status: 'Da fare', desc: '2081 Adam Clayton Powell Jr Blvd (metro 2/3 o A/B/C/D fino a 125th St). Arriva entro le 10:30, vesti sobrio, niente foto/video.' },
+      { id: 'd7_3', slot: '13:30', title: 'Pranzo ad Harlem (Red Rooster Harlem) o rientro verso Midtown/NoMad', placeId: 'Red Rooster Harlem', status: 'Opzionale', desc: 'Ultimo pranzo americano prima degli ultimi souvenir o eventuale Morgan Library (sale storiche gratis 15:00–17:00, a 12 min dall’hotel).' },
+      { id: 'd7_4', slot: '17:15', title: 'Partenza da Hotel → Penn Station LIRR / Uber XL → JFK Terminal 1', placeId: 'JFK Airport - Terminal 1', status: 'Fisso', desc: 'Arrivo a JFK entro le 18:30 per check-in internazionale AZ 611 (decollo 21:15).' }
     ]
   }
 ];
@@ -4228,7 +4259,7 @@ function renderDecisions() {
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid rgba(0,0,0,0.06);">
             <span class="choice-price">${priceTxt}</span>
-            ${opt.placeId ? `<button class="btn btn-sm" onclick="event.stopPropagation(); focusPlaceOnMap('${opt.placeId}')">📍 Mappa</button>` : ''}
+            ${opt.placeId ? `<button class="btn btn-sm" onclick="event.stopPropagation(); focusPlaceOnMap('${opt.placeId.replace(/'/g, "\\'")}')">📍 Mappa</button>` : ''}
           </div>
         </div>
       `;
@@ -4289,7 +4320,7 @@ function renderItinerary() {
   const routeCoords = [HOTEL_COORDS.lat + ',' + HOTEL_COORDS.lng];
   for (const st of allStops) {
     if (st.placeId) {
-      const p = PLACES.find((x) => x.id === st.placeId);
+      const p = resolvePlace(st.placeId);
       if (p) routeCoords.push(p.lat + ',' + p.lng);
     }
   }
@@ -4299,7 +4330,7 @@ function renderItinerary() {
 
   const stopsHtml = allStops.map((s) => {
     const isDone = !!STATE.doneStops[s.id];
-    const p = s.placeId ? PLACES.find((x) => x.id === s.placeId) : null;
+    const p = s.placeId ? resolvePlace(s.placeId) : null;
     const badgeClass = s.status === 'Confermato' ? 'b-pine' : s.status === 'Gratis' ? 'b-gold' : s.status === 'Fisso' ? 'b-navy' : 'b-muted';
     return `
       <div class="timeline-item ${isDone ? 'done' : ''}">
@@ -4548,7 +4579,7 @@ function drawDayRoute(dayId) {
   const pts = [[HOTEL_COORDS.lat, HOTEL_COORDS.lng]];
   for (const s of day.stops) {
     if (!s.placeId) continue;
-    const p = PLACES.find((x) => x.id === s.placeId);
+    const p = resolvePlace(s.placeId);
     if (p) pts.push([p.lat, p.lng]);
   }
   if (pts.length > 1) {
@@ -4594,7 +4625,7 @@ function renderRadar() {
 }
 
 window.focusPlaceOnMap = function (placeId) {
-  const p = PLACES.find((x) => x.id === placeId);
+  const p = resolvePlace(placeId);
   if (!p) return;
   switchTab('map');
   if (p.quickChain) {
