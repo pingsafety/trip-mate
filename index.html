@@ -589,8 +589,8 @@
 
     .toast {
       position: fixed;
-      bottom: 78px;
-      right: 20px;
+      bottom: 130px;
+      right: 16px;
       z-index: 1200;
       background: var(--ink);
       color: #fff;
@@ -606,6 +606,101 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
+    /* Always-Accessible EUR <-> USD Converter */
+    .fx-pill-btn {
+      cursor: pointer;
+      color: #fff;
+      font-family: inherit;
+      transition: background 0.15s ease;
+    }
+    .fx-pill-btn:hover { background: rgba(255,255,255,0.18); }
+    .fx-fab {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 960;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 11px 16px;
+      min-height: 46px;
+      border-radius: 999px;
+      border: 2px solid #141820;
+      background: linear-gradient(135deg, #F5C96B, var(--gold));
+      color: #141820;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(20, 24, 32, 0.28);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .fx-fab:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(20, 24, 32, 0.34); }
+    .fx-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      background: rgba(20, 24, 32, 0.56);
+      backdrop-filter: blur(4px);
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+    }
+    .fx-modal-backdrop.open { display: flex; }
+    .fx-modal {
+      width: 100%;
+      max-width: 470px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+      animation: fadeIn 0.18s ease;
+    }
+    @media (min-width: 721px) {
+      .fx-modal-backdrop { align-items: center; }
+    }
+    .fx-inputs-grid {
+      display: grid;
+      grid-template-columns: 1fr 34px 1fr;
+      gap: 8px;
+      align-items: end;
+      margin: 12px 0;
+    }
+    .fx-big-input {
+      width: 100%;
+      font-size: 20px;
+      font-weight: 800;
+      padding: 10px 12px;
+      min-height: 48px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+    }
+    .fx-big-input:focus { outline: none; border-color: var(--gold); background: #fff; }
+    .fx-swap-badge {
+      height: 48px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .fx-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .fx-preview {
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+
     @media (max-width: 960px) {
       .hero-grid, .grid-2, .grid-3, .map-layout { grid-template-columns: 1fr; }
       #leaflet-map { height: 420px; }
@@ -617,6 +712,9 @@
       .tl-slot { width: fit-content; }
       .hero { padding: 18px; }
       #radar-filter { width: 100%; }
+      .fx-fab { bottom: 74px; right: 14px; padding: 10px 14px; min-height: 44px; font-size: 13.5px; }
+      .fx-inputs-grid { grid-template-columns: 1fr; gap: 6px; }
+      .fx-swap-badge { height: 26px; }
     }
     #print-dossier { display: none; }
 
@@ -630,7 +728,7 @@
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-      .topbar, main.container, .mobile-nav, .toast { display: none !important; }
+      .topbar, main.container, .mobile-nav, .toast, .fx-fab, .fx-modal-backdrop { display: none !important; }
       #print-dossier { display: block !important; }
 
       #print-dossier a { color: #1E3A5F; text-decoration: underline; }
@@ -748,6 +846,7 @@
     <div class="live-strip">
       <div class="clock-pill" id="countdown-pill">⏳ Caricamento countdown...</div>
       <div class="clock-pill">🇮🇹 <strong id="clock-it">--:--</strong> · 🗽 <strong id="clock-nyc">--:--</strong></div>
+      <button class="clock-pill fx-pill-btn" id="btn-open-fx" type="button" title="Apri convertitore rapido € ↔ $">💱 <strong>€⇄$</strong></button>
       <div class="clock-pill" id="hdr-pnr" style="cursor:pointer" title="Clicca per copiare il PNR locale o aprirne la cassaforte">🔒 PNR: <strong id="hdr-pnr-val">Locale →</strong></div>
     </div>
   </div>
@@ -1185,6 +1284,53 @@
 
 <!-- Dedicated A4 Print Dossier (populated dynamically from live STATE) -->
 <div id="print-dossier" aria-hidden="true"></div>
+
+<!-- Always-Accessible Floating Currency Button + Modal -->
+<button class="fx-fab" id="fx-fab" type="button" aria-label="Apri convertitore Euro Dollari">💱 €⇄$</button>
+
+<div class="fx-modal-backdrop" id="fx-modal" role="dialog" aria-modal="true" aria-labelledby="fx-modal-title">
+  <div class="fx-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+      <div>
+        <h3 id="fx-modal-title" style="font-size:19px;">💱 Convertitore Rapido € ⇄ $</h3>
+        <div style="font-size:12px;color:var(--ink-muted);" id="fx-rate-info">1 USD = €0.93 · 1 EUR = $1.08</div>
+      </div>
+      <button class="btn btn-sm" id="fx-close" type="button" aria-label="Chiudi">✕</button>
+    </div>
+
+    <div class="fx-inputs-grid">
+      <div>
+        <label for="fx-usd" style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;">🇺🇸 Dollari USA ($)</label>
+        <input type="text" inputmode="decimal" id="fx-usd" class="fx-big-input" value="50" placeholder="0.00" />
+      </div>
+      <div class="fx-swap-badge" id="fx-swap-btn" title="Inverti importo">⇄</div>
+      <div>
+        <label for="fx-eur" style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;">🇪🇺 Euro (€)</label>
+        <input type="text" inputmode="decimal" id="fx-eur" class="fx-big-input" value="46.50" placeholder="0.00" />
+      </div>
+    </div>
+
+    <div class="fx-presets">
+      <button class="chip" type="button" onclick="setFxPreset('usd', 10)">$10</button>
+      <button class="chip" type="button" onclick="setFxPreset('usd', 25)">$25</button>
+      <button class="chip" type="button" onclick="setFxPreset('usd', 50)">$50</button>
+      <button class="chip" type="button" onclick="setFxPreset('usd', 100)">$100</button>
+      <button class="chip" type="button" onclick="setFxPreset('eur', 50)">€50</button>
+      <button class="chip" type="button" onclick="setFxPreset('usd', 0)">Azzera</button>
+    </div>
+
+    <div class="fx-preview" id="fx-nyc-preview"></div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--border);">
+      <div style="display:flex;align-items:center;gap:6px;font-size:12.5px;">
+        <label for="fx-modal-rate" style="font-weight:700;">Cambio 1$ = €</label>
+        <input type="number" id="fx-modal-rate" step="0.001" min="0.1" style="width:82px;min-height:34px;padding:4px 8px;" />
+      </div>
+      <button class="btn btn-pine btn-sm" id="btn-fetch-fx" type="button">🔄 Cambio Live BCE</button>
+    </div>
+    <div id="fx-live-status" style="font-size:11.5px;color:var(--ink-muted);margin-top:6px;">Sincronizzato con il calcolatore Budget.</div>
+  </div>
+</div>
 
 <!-- Mobile Bottom Navigation -->
 <nav class="mobile-nav" id="mobile-nav">
@@ -4174,8 +4320,7 @@ function getDefaultState() {
     dayNotes: {},
     customStops: {},
     prepDone: {},
-    fxRate: 0.95,
-    vault: { pnr: '', pocketOrder: '', guestName: '' }
+    fxRate: 0.93
   };
 }
 
@@ -5151,6 +5296,88 @@ window.addEventListener('afterprint', () => {
 });
 
 // ============================================================================
+// ALWAYS-ACCESSIBLE EUR <-> USD CONVERTER
+// ============================================================================
+function parseDec(val) {
+  const n = parseFloat(String(val || '').replace(',', '.').trim());
+  return Number.isFinite(n) && n >= 0 ? n : 0;
+}
+
+function updateFxSummaryAndPreview(usdAmount) {
+  const rate = Number(STATE.fxRate) || 0.93;
+  const inv = rate > 0 ? (1 / rate) : 1.075;
+  const infoEl = document.getElementById('fx-rate-info');
+  if (infoEl) infoEl.textContent = '1 USD = €' + rate.toFixed(3) + ' · 1 EUR = $' + inv.toFixed(3);
+
+  const taxUsd = usdAmount * 1.08875;
+  const tipTaxUsd = usdAmount * 1.28875;
+  const prev = document.getElementById('fx-nyc-preview');
+  if (prev) {
+    prev.innerHTML = `
+      <div style="display:flex;justify-content:space-between;margin-bottom:3px;">
+        <span>🛍️ Negozio (+8.875% NYC Tax):</span>
+        <strong>$${taxUsd.toFixed(2)} · €${(taxUsd * rate).toFixed(2)}</strong>
+      </div>
+      <div style="display:flex;justify-content:space-between;color:var(--pine);">
+        <span>🍽️ Ristorante (+Tax + 20% Tip):</span>
+        <strong>$${tipTaxUsd.toFixed(2)} · €${(tipTaxUsd * rate).toFixed(2)} <span style="font-weight:500;">(€${((tipTaxUsd * rate) / 5).toFixed(2)}/p)</span></strong>
+      </div>
+    `;
+  }
+}
+
+function syncRateInputs(newRate) {
+  const r = Number(newRate) || 0.93;
+  STATE.fxRate = r;
+  saveState();
+  const mainInput = document.getElementById('fx-rate');
+  const modalInput = document.getElementById('fx-modal-rate');
+  if (mainInput) mainInput.value = r.toFixed(3).replace(/0$/, '');
+  if (modalInput) modalInput.value = r.toFixed(3);
+  const usdVal = parseDec(document.getElementById('fx-usd').value);
+  const eurEl = document.getElementById('fx-eur');
+  if (eurEl) eurEl.value = usdVal ? (usdVal * r).toFixed(2) : '';
+  updateFxSummaryAndPreview(usdVal);
+  renderBudgetAndKpis();
+  updateTipCalc();
+}
+
+window.setFxPreset = function (cur, amount) {
+  const rate = Number(STATE.fxRate) || 0.93;
+  const usdEl = document.getElementById('fx-usd');
+  const eurEl = document.getElementById('fx-eur');
+  if (amount === 0) {
+    usdEl.value = '';
+    eurEl.value = '';
+    updateFxSummaryAndPreview(0);
+    usdEl.focus();
+    return;
+  }
+  if (cur === 'usd') {
+    usdEl.value = String(amount);
+    eurEl.value = (amount * rate).toFixed(2);
+    updateFxSummaryAndPreview(amount);
+  } else {
+    eurEl.value = String(amount);
+    const usd = rate > 0 ? amount / rate : 0;
+    usdEl.value = usd.toFixed(2);
+    updateFxSummaryAndPreview(usd);
+  }
+};
+
+function openFxModal() {
+  const modal = document.getElementById('fx-modal');
+  modal.classList.add('open');
+  const usdEl = document.getElementById('fx-usd');
+  updateFxSummaryAndPreview(parseDec(usdEl.value));
+  setTimeout(() => { usdEl.focus(); usdEl.select(); }, 50);
+}
+
+function closeFxModal() {
+  document.getElementById('fx-modal').classList.remove('open');
+}
+
+// ============================================================================
 // INIT & EVENT LISTENERS
 // ============================================================================
 // ============================================================================
@@ -5212,13 +5439,71 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('hdr-pnr').addEventListener('click', () => copyVaultField('pnr', 'PNR'));
 
+  // Always-accessible FX modal bindings
+  document.getElementById('btn-open-fx').addEventListener('click', openFxModal);
+  document.getElementById('fx-fab').addEventListener('click', openFxModal);
+  document.getElementById('fx-close').addEventListener('click', closeFxModal);
+  document.getElementById('fx-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'fx-modal') closeFxModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeFxModal();
+  });
+
+  const fxUsdEl = document.getElementById('fx-usd');
+  const fxEurEl = document.getElementById('fx-eur');
+  fxUsdEl.addEventListener('input', () => {
+    const rate = Number(STATE.fxRate) || 0.93;
+    if (!fxUsdEl.value.trim()) { fxEurEl.value = ''; updateFxSummaryAndPreview(0); return; }
+    const u = parseDec(fxUsdEl.value);
+    fxEurEl.value = (u * rate).toFixed(2);
+    updateFxSummaryAndPreview(u);
+  });
+  fxEurEl.addEventListener('input', () => {
+    const rate = Number(STATE.fxRate) || 0.93;
+    if (!fxEurEl.value.trim()) { fxUsdEl.value = ''; updateFxSummaryAndPreview(0); return; }
+    const eur = parseDec(fxEurEl.value);
+    const u = rate > 0 ? eur / rate : 0;
+    fxUsdEl.value = u.toFixed(2);
+    updateFxSummaryAndPreview(u);
+  });
+  document.getElementById('fx-swap-btn').addEventListener('click', () => {
+    const prevUsd = fxUsdEl.value;
+    fxUsdEl.value = fxEurEl.value;
+    fxUsdEl.dispatchEvent(new Event('input'));
+  });
+
   const fxInput = document.getElementById('fx-rate');
-  fxInput.value = STATE.fxRate || 0.95;
+  const fxModalRate = document.getElementById('fx-modal-rate');
+  const initRate = STATE.fxRate || 0.93;
+  fxInput.value = initRate;
+  fxModalRate.value = Number(initRate).toFixed(3);
+  fxUsdEl.dispatchEvent(new Event('input'));
+
   fxInput.addEventListener('input', () => {
-    STATE.fxRate = parseFloat(fxInput.value) || 0.95;
-    saveState();
-    renderBudgetAndKpis();
-    updateTipCalc();
+    const v = parseFloat(fxInput.value);
+    if (v > 0) syncRateInputs(v);
+  });
+  fxModalRate.addEventListener('input', () => {
+    const v = parseFloat(fxModalRate.value);
+    if (v > 0) syncRateInputs(v);
+  });
+
+  document.getElementById('btn-fetch-fx').addEventListener('click', async () => {
+    const stEl = document.getElementById('fx-live-status');
+    stEl.textContent = 'Recupero cambio BCE in corso...';
+    try {
+      const resp = await fetch('https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR');
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const data = await resp.json();
+      const eurRate = data && data.rates && data.rates.EUR;
+      if (!eurRate) throw new Error('Invalid payload');
+      syncRateInputs(Number(eurRate));
+      stEl.textContent = '✅ Cambio BCE aggiornato (' + data.date + '): 1 USD = €' + Number(eurRate).toFixed(4);
+      showToast('Cambio aggiornato: 1$ = €' + Number(eurRate).toFixed(3));
+    } catch (err) {
+      stEl.textContent = '⚠️ Impossibile scaricare il cambio online: puoi inserirlo a mano sopra.';
+    }
   });
 
   ['tip-bill', 'tip-pct', 'tip-add-tax'].forEach((id) => {
