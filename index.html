@@ -252,6 +252,7 @@
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 10px;
+      flex-wrap: wrap;
     }
     .card h3 { font-size: 17px; }
 
@@ -511,6 +512,7 @@
       background: var(--bg);
       color: var(--ink);
       min-height: 40px;
+      max-width: 100%;
     }
     .input:focus, select:focus, textarea:focus {
       outline: 2px solid var(--gold);
@@ -614,6 +616,7 @@
       .timeline-item { grid-template-columns: 1fr; gap: 8px; }
       .tl-slot { width: fit-content; }
       .hero { padding: 18px; }
+      #radar-filter { width: 100%; }
     }
     #print-dossier { display: none; }
 
@@ -976,9 +979,9 @@
           <input type="checkbox" id="toggle-chains" />
           Mostra tutte le catene rapide (7-Eleven, Whole Foods, Shake Shack, ALDI)
         </label>
-        <div style="display:flex;align-items:center;gap:6px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%;">
           <span style="font-size:13px;font-weight:600;">Traccia percorso giorno:</span>
-          <select id="map-day-route" style="min-height:34px;padding:4px 10px;font-size:13px;">
+          <select id="map-day-route" style="min-height:34px;padding:4px 10px;font-size:13px;flex:1 1 200px;max-width:100%;min-width:0;">
             <option value="">Nessun percorso</option>
           </select>
         </div>
@@ -4639,10 +4642,27 @@ function initMapIfNeeded() {
     return;
   }
   leafletMap = L.map('leaflet-map').setView([40.742, -73.988], 13);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; OpenStreetMap &copy; CARTO',
+
+  const osmLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors',
     maxZoom: 19
-  }).addTo(leafletMap);
+  });
+  const esriStreetLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles &copy; Esri',
+    maxZoom: 19
+  });
+  const esriSatLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles &copy; Esri',
+    maxZoom: 19
+  });
+
+  osmLayer.addTo(leafletMap);
+  L.control.layers({
+    'OpenStreetMap': osmLayer,
+    'Esri Strade': esriStreetLayer,
+    'Esri Satellite': esriSatLayer
+  }, null, { position: 'topright' }).addTo(leafletMap);
+
   markersLayer = L.layerGroup().addTo(leafletMap);
   routeLayer = L.layerGroup().addTo(leafletMap);
   renderMapMarkers();
@@ -4695,11 +4715,13 @@ function drawDayRoute(dayId) {
   for (const s of day.stops) {
     if (!s.placeId) continue;
     const p = resolvePlace(s.placeId);
-    if (p) pts.push([p.lat, p.lng]);
+    if (p && p.neighborhood !== 'Aeroporto JFK') pts.push([p.lat, p.lng]);
   }
   if (pts.length > 1) {
     const poly = L.polyline(pts, { color: '#B9382C', weight: 3.5, dashArray: '7, 7' }).addTo(routeLayer);
     leafletMap.fitBounds(poly.getBounds(), { padding: [36, 36] });
+  } else {
+    leafletMap.setView([HOTEL_COORDS.lat, HOTEL_COORDS.lng], 14);
   }
 }
 
