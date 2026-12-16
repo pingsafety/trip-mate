@@ -765,6 +765,64 @@
       border: 1px solid var(--border);
     }
 
+    /* Weather Section */
+    .weather-current {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .weather-strip {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .weather-day-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      justify-content: space-between;
+    }
+    .weather-day-card:hover { border-color: var(--gold); transform: translateY(-1px); }
+    .weather-day-card.w-clear { border-color: var(--gold); background: var(--gold-soft); }
+    .weather-day-card.w-rain { border-color: var(--navy); background: var(--navy-soft); }
+    .weather-day-card .wd-date { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--ink-muted); }
+    .weather-day-card .wd-ico { font-size: 24px; line-height: 1.1; }
+    .weather-day-card .wd-temp { font-size: 13.5px; font-weight: 800; }
+    .weather-day-card .wd-meta { font-size: 11px; color: var(--ink-muted); line-height: 1.3; }
+    .weather-advice-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    @media (max-width: 960px) {
+      .weather-strip {
+        display: flex;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 6px;
+        scrollbar-width: thin;
+      }
+      .weather-day-card { min-width: 132px; flex-shrink: 0; }
+    }
+
     /* Dark-mode contrast & Leaflet adjustments */
     :root[data-theme="dark"] .btn-primary { background: var(--gold); color: #141820; border-color: var(--gold); }
     :root[data-theme="dark"] .btn-primary:hover { background: #E9BC56; }
@@ -959,6 +1017,7 @@
     </div>
     <div class="live-strip">
       <button class="clock-pill fx-pill-btn" id="btn-open-fx" type="button" title="Apri convertitore rapido € ↔ $">💱 <strong>€⇄$</strong></button>
+      <button class="clock-pill fx-pill-btn" id="btn-weather-jump" type="button" title="Previsioni Meteo NYC">🌤️ <strong id="hdr-weather-val">NYC --°</strong></button>
       <button class="clock-pill fx-pill-btn" id="btn-theme-toggle" type="button" title="Tema: Auto / Scuro / Chiaro">🌓 <strong id="theme-lbl">Auto</strong></button>
       <div class="clock-pill">🇮🇹 <strong id="clock-it">--:--</strong> · 🗽 <strong id="clock-nyc">--:--</strong></div>
       <div class="clock-pill" id="countdown-pill">⏳ Caricamento countdown...</div>
@@ -1016,6 +1075,24 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <div class="card" id="weather-section" style="margin-bottom:20px;">
+      <div class="card-header">
+        <div>
+          <h3>🌤️ Meteo Live New York (21–27 Dicembre)</h3>
+          <div style="font-size:12.5px;color:var(--ink-muted);" id="weather-status">Caricamento previsioni Open-Meteo per NoMad / Manhattan…</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-sm" id="btn-temp-unit" type="button">°C / °F</button>
+          <button class="btn btn-pine btn-sm" id="btn-refresh-weather" type="button">🔄 Aggiorna</button>
+        </div>
+      </div>
+      <div class="weather-current" id="weather-current">
+        <div style="font-size:13.5px;color:var(--ink-muted);">Recupero condizioni attuali a Manhattan…</div>
+      </div>
+      <div class="weather-strip" id="weather-trip-grid"></div>
+      <div class="weather-advice-box" id="weather-advice" style="display:none;"></div>
     </div>
 
     <div class="section-title">
@@ -4291,6 +4368,7 @@ const DECISION_GROUPS = [
 const ITINERARY_DAYS = [
   {
     id: 'day1',
+    isoDate: '2026-12-21',
     date: 'Lun 21 Dic',
     shortTitle: 'Arrivo & NoMad',
     theme: 'Atterraggio JFK, check-in NoMad & primo impatto luminoso senza stress',
@@ -4305,6 +4383,7 @@ const ITINERARY_DAYS = [
   },
   {
     id: 'day2',
+    isoDate: '2026-12-22',
     date: 'Mar 22 Dic',
     shortTitle: 'Midtown & SUMMIT',
     theme: 'Classici di Midtown, Ford Foundation Atrium, Terrazza SNFL gratis, SUMMIT & Morgan Library',
@@ -4322,6 +4401,7 @@ const ITINERARY_DAYS = [
   },
   {
     id: 'day3',
+    isoDate: '2026-12-23',
     date: 'Mer 23 Dic',
     shortTitle: 'FiDi, Statua & Brooklyn',
     theme: 'Downtown, Statua della Libertà (Ferry gratis), Wall Street, DUMBO & Ponte di Brooklyn',
@@ -4337,6 +4417,7 @@ const ITINERARY_DAYS = [
   },
   {
     id: 'day4',
+    isoDate: '2026-12-24',
     date: 'Gio 24 Dic',
     shortTitle: 'Chelsea, High Line & Vigilia',
     theme: 'Hudson Yards, High Line, Chelsea Market, Little Island & Vigilia nel West Village',
@@ -4352,6 +4433,7 @@ const ITINERARY_DAYS = [
   },
   {
     id: 'day5',
+    isoDate: '2026-12-25',
     date: 'Ven 25 Dic',
     shortTitle: 'NATALE: Eataly SoHo',
     theme: 'Natale a SoHo/Chinatown/Little Italy, Pranzo Eataly confermato, Central Park & Albero Rockefeller',
@@ -4366,6 +4448,7 @@ const ITINERARY_DAYS = [
   },
   {
     id: 'day6',
+    isoDate: '2026-12-26',
     date: 'Sab 26 Dic',
     shortTitle: 'Guggenheim & THE POCKET',
     theme: 'Gallagher’s Lunch $34, Guggenheim Pay-What-You-Wish, Roosevelt Tram & Jazz al Pocket ore 21:00',
@@ -4380,6 +4463,7 @@ const ITINERARY_DAYS = [
   },
   {
     id: 'day7',
+    isoDate: '2026-12-27',
     date: 'Dom 27 Dic',
     shortTitle: 'Harlem Gospel & Rientro',
     theme: 'Messa Gospel ad Harlem ore 11:00, ultimi acquisti, ritiro bagagli & volo JFK 21:15',
@@ -4436,7 +4520,8 @@ function getDefaultState() {
     customStops: {},
     prepDone: {},
     fxRate: 0.93,
-    theme: 'auto'
+    theme: 'auto',
+    tempUnit: 'C'
   };
 }
 
@@ -4734,11 +4819,16 @@ function renderItinerary() {
     `;
   }).join('');
 
+  const dayWeatherBadge = getDayWeatherBadgeHtml(day.isoDate);
+
   document.getElementById('day-detail-container').innerHTML = `
     <div class="card" style="margin-bottom:14px;">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
         <div>
-          <span class="badge b-navy">${escHtml(day.date)} · ${escHtml(day.neighborhood)}</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <span class="badge b-navy">${escHtml(day.date)} · ${escHtml(day.neighborhood)}</span>
+            ${dayWeatherBadge}
+          </div>
           <h3 style="font-size:22px;margin-top:6px;">${escHtml(day.shortTitle)}</h3>
           <p style="margin:4px 0 0;font-size:14px;color:var(--ink-muted);">${escHtml(day.theme)}</p>
         </div>
@@ -5378,6 +5468,7 @@ function buildPrintDossier(mode) {
     ` : ''}
 
     <div class="pd-h2 ${isItineraryOnly ? '' : 'pd-page-break'}">Itinerario Giorno per Giorno (21–27 Dicembre 2026)</div>
+    ${buildPrintWeatherSummaryHtml()}
     ${daysHtml}
 
     ${!isItineraryOnly ? `
@@ -5524,6 +5615,190 @@ function cycleTheme() {
   applyTheme();
   const names = { auto: 'Automatico (dispositivo)', dark: 'Scuro', light: 'Chiaro' };
   showToast('Tema: ' + names[STATE.theme]);
+}
+
+// ============================================================================
+// LIVE WEATHER ENGINE (OPEN-METEO, NO API KEY + OFFLINE CACHE)
+// ============================================================================
+const WEATHER_CACHE_KEY = 'nyc_2026_weather_cache_v1';
+let WEATHER_DATA = null;
+
+function wmoInfo(code) {
+  const c = Number(code);
+  if (c === 0) return { ico: '☀️', label: 'Sereno', clear: true };
+  if (c === 1) return { ico: '🌤️', label: 'Preval. sereno', clear: true };
+  if (c === 2) return { ico: '⛅', label: 'Parz. nuvoloso', clear: true };
+  if (c === 3) return { ico: '☁️', label: 'Coperto', clear: false };
+  if (c === 45 || c === 48) return { ico: '🌫️', label: 'Nebbia', clear: false };
+  if (c >= 51 && c <= 57) return { ico: '🌦️', label: 'Pioviggine', clear: false };
+  if (c >= 61 && c <= 67) return { ico: '🌧️', label: 'Pioggia', clear: false };
+  if (c >= 71 && c <= 77) return { ico: '❄️', label: 'Neve', clear: false };
+  if (c >= 80 && c <= 82) return { ico: '🌧️', label: 'Rovesci', clear: false };
+  if (c === 85 || c === 86) return { ico: '🌨️', label: 'Rovesci neve', clear: false };
+  if (c >= 95) return { ico: '⛈️', label: 'Temporale', clear: false };
+  return { ico: '🌤️', label: 'Variabile', clear: false };
+}
+
+function fmtTemp(celsius, withUnit) {
+  const n = Number(celsius);
+  if (!Number.isFinite(n)) return '--';
+  const isF = (STATE.tempUnit || 'C') === 'F';
+  const v = isF ? Math.round((n * 9) / 5 + 32) : Math.round(n);
+  return v + (withUnit ? (isF ? '°F' : '°C') : '°');
+}
+
+function getDayWeatherByIso(isoDate) {
+  if (!WEATHER_DATA || !WEATHER_DATA.daily || !WEATHER_DATA.daily.time) return null;
+  const idx = WEATHER_DATA.daily.time.indexOf(isoDate);
+  if (idx < 0) return null;
+  const d = WEATHER_DATA.daily;
+  return {
+    iso: isoDate,
+    code: d.weather_code[idx],
+    tmin: d.temperature_2m_min[idx],
+    tmax: d.temperature_2m_max[idx],
+    rainProb: d.precipitation_probability_max[idx],
+    rainSum: d.precipitation_sum[idx],
+    windMax: d.wind_speed_10m_max[idx],
+    sunrise: (d.sunrise[idx] || '').slice(11, 16),
+    sunset: (d.sunset[idx] || '').slice(11, 16)
+  };
+}
+
+function getDayWeatherBadgeHtml(isoDate) {
+  const w = getDayWeatherByIso(isoDate);
+  if (!w) return '';
+  const info = wmoInfo(w.code);
+  return `<span class="badge b-gold">${info.ico} ${fmtTemp(w.tmin)} / ${fmtTemp(w.tmax, true)} · 💧 ${w.rainProb ?? 0}% · 🌇 ${w.sunset || '16:32'}</span>`;
+}
+
+function buildPrintWeatherSummaryHtml() {
+  const rows = ITINERARY_DAYS.map((d) => {
+    const w = getDayWeatherByIso(d.isoDate);
+    if (!w) return '';
+    const info = wmoInfo(w.code);
+    return `<span><strong>${escHtml(d.date.replace(' Dic', ''))}:</strong> ${info.ico} ${fmtTemp(w.tmin)}/${fmtTemp(w.tmax, true)} (💧${w.rainProb ?? 0}%)</span>`;
+  }).filter(Boolean);
+  if (!rows.length) return '';
+  return `<div class="pd-box" style="margin-bottom:8px;font-size:8.4pt;"><strong>🌤️ Meteo NYC 21–27 Dic (Open-Meteo):</strong> ${rows.join(' · ')}</div>`;
+}
+
+function renderWeatherSection() {
+  const curEl = document.getElementById('weather-current');
+  const gridEl = document.getElementById('weather-trip-grid');
+  const advEl = document.getElementById('weather-advice');
+  const stEl = document.getElementById('weather-status');
+  const hdrVal = document.getElementById('hdr-weather-val');
+  const unitBtn = document.getElementById('btn-temp-unit');
+
+  if (unitBtn) unitBtn.textContent = (STATE.tempUnit || 'C') === 'F' ? 'Mostra °C' : 'Mostra °F';
+  if (!WEATHER_DATA) return;
+
+  const cur = WEATHER_DATA.current || {};
+  const curInfo = wmoInfo(cur.weather_code);
+  if (hdrVal && Number.isFinite(Number(cur.temperature_2m))) {
+    hdrVal.textContent = 'NYC ' + fmtTemp(cur.temperature_2m, true);
+  }
+  if (stEl) {
+    const upd = WEATHER_DATA._fetchedAt ? new Date(WEATHER_DATA._fetchedAt).toLocaleString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : 'ora';
+    stEl.textContent = 'Open-Meteo (Manhattan NoMad) · Aggiornato: ' + upd;
+  }
+
+  if (curEl) {
+    curEl.innerHTML = `
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span style="font-size:32px;line-height:1;">${curInfo.ico}</span>
+        <div>
+          <div style="font-size:18px;font-weight:800;">Adesso a Manhattan: ${fmtTemp(cur.temperature_2m, true)} · ${escHtml(curInfo.label)}</div>
+          <div style="font-size:12.5px;color:var(--ink-muted);">Percepita ${fmtTemp(cur.apparent_temperature, true)} · Vento ${Math.round(cur.wind_speed_10m || 0)} km/h · Umidità ${Math.round(cur.relative_humidity_2m || 0)}%</div>
+        </div>
+      </div>
+      <span class="badge b-pine">Dati Live</span>
+    `;
+  }
+
+  const tripDays = [];
+  for (const d of ITINERARY_DAYS) {
+    const w = getDayWeatherByIso(d.isoDate);
+    if (w) tripDays.push({ day: d, w });
+  }
+
+  if (gridEl) {
+    gridEl.innerHTML = tripDays.map(({ day, w }) => {
+      const info = wmoInfo(w.code);
+      const rain = Number(w.rainProb || 0);
+      const isClear = info.clear && rain <= 25;
+      const isRain = rain >= 45 || (Number(w.rainSum || 0) >= 2);
+      const isFreezing = Number(w.tmin) <= 1;
+      const cls = isRain ? 'w-rain' : isClear ? 'w-clear' : '';
+      let tag = '';
+      if (isRain) tag = '<span class="badge b-navy" style="font-size:9.5px;margin-top:3px;">☂️ Al Coperto</span>';
+      else if (isClear) tag = '<span class="badge b-gold" style="font-size:9.5px;margin-top:3px;">☀️ Top Vista</span>';
+      else if (isFreezing) tag = '<span class="badge b-muted" style="font-size:9.5px;margin-top:3px;">❄️ Freddo</span>';
+
+      return `
+        <div class="weather-day-card ${cls}" onclick="selectDay('${day.id}'); switchTab('itinerary');" title="Apri ${escHtml(day.date)} nell'itinerario">
+          <div class="wd-date">${escHtml(day.date.replace(' Dic', ''))}</div>
+          <div class="wd-ico">${info.ico}</div>
+          <div class="wd-temp">${fmtTemp(w.tmin)} / ${fmtTemp(w.tmax, true)}</div>
+          <div class="wd-meta">
+            ${escHtml(info.label)}<br/>
+            💧 ${rain}% · 💨 ${Math.round(w.windMax || 0)} km/h<br/>
+            🌇 ${escHtml(w.sunset || '16:32')}
+          </div>
+          <div>${tag}</div>
+        </div>
+      `;
+    }).join('') || '<div style="font-size:13px;color:var(--ink-muted);">Date 21–27 Dicembre non ancora disponibili nel feed.</div>';
+  }
+
+  if (advEl && tripDays.length) {
+    const bestClear = [...tripDays].sort((a, b) => (a.w.rainProb || 0) - (b.w.rainProb || 0))[0];
+    const rainiest = tripDays.filter((x) => (x.w.rainProb || 0) >= 40);
+    const coldest = [...tripDays].sort((a, b) => a.w.tmin - b.w.tmin)[0];
+    const parts = [];
+    if (bestClear) parts.push(`<strong>☀️ Miglior giorno per Osservatori / Ponte di Brooklyn:</strong> ${escHtml(bestClear.day.date)} (💧 ${bestClear.w.rainProb ?? 0}%, ${fmtTemp(bestClear.w.tmax, true)}, tramonto ${bestClear.w.sunset}).`);
+    if (rainiest.length) parts.push(`<strong>☂️ Rischio pioggia:</strong> ${rainiest.map((r) => `${escHtml(r.day.date)} (${r.w.rainProb}%)`).join(', ')} — tieni pronte tappe al coperto (Ford Foundation Atrium, Chelsea Market, Grand Central, Musei).`);
+    if (coldest) parts.push(`<strong>🧣 Giorno più freddo:</strong> ${escHtml(coldest.day.date)} con minima <strong>${fmtTemp(coldest.w.tmin, true)}</strong>.`);
+    advEl.innerHTML = parts.join('<br/>');
+    advEl.style.display = 'block';
+  }
+}
+
+async function loadWeather(force) {
+  try {
+    const raw = localStorage.getItem(WEATHER_CACHE_KEY);
+    if (raw) {
+      const cached = JSON.parse(raw);
+      if (cached && cached.daily) {
+        WEATHER_DATA = cached;
+        renderWeatherSection();
+      }
+      if (!force && cached && cached._fetchedAt && (Date.now() - cached._fetchedAt) < 20 * 60 * 1000) {
+        return;
+      }
+    }
+  } catch (e) {}
+
+  const stEl = document.getElementById('weather-status');
+  if (stEl && force) stEl.textContent = 'Aggiornamento previsioni da Open-Meteo in corso…';
+
+  try {
+    const url = 'https://api.open-meteo.com/v1/forecast?latitude=40.7460&longitude=-73.9926&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,sunrise,sunset&timezone=America%2FNew_York&forecast_days=14';
+    const resp = await fetch(url);
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const data = await resp.json();
+    data._fetchedAt = Date.now();
+    WEATHER_DATA = data;
+    try { localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify(data)); } catch (e) {}
+    renderWeatherSection();
+    renderItinerary();
+    buildPrintDossier('full');
+    if (force) showToast('Meteo NYC aggiornato!');
+  } catch (err) {
+    if (stEl && !WEATHER_DATA) stEl.textContent = '⚠️ Meteo offline: riprova quando hai connessione.';
+    else if (force) showToast('Impossibile aggiornare il meteo (uso cache locale)');
+  }
 }
 
 // ============================================================================
@@ -5703,6 +5978,22 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  document.getElementById('btn-weather-jump').addEventListener('click', () => {
+    switchTab('overview');
+    setTimeout(() => {
+      const el = document.getElementById('weather-section');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
+  });
+  document.getElementById('btn-refresh-weather').addEventListener('click', () => loadWeather(true));
+  document.getElementById('btn-temp-unit').addEventListener('click', () => {
+    STATE.tempUnit = (STATE.tempUnit || 'C') === 'F' ? 'C' : 'F';
+    saveState();
+    renderWeatherSection();
+    renderItinerary();
+    buildPrintDossier('full');
+  });
+
   updateClocks();
   setInterval(updateClocks, 15000);
   renderDecisions();
@@ -5734,6 +6025,7 @@ document.addEventListener('DOMContentLoaded', () => {
     showToast('Cassaforte locale svuotata');
   });
   buildPrintDossier('full');
+  loadWeather(false);
 
   if (STATE.activeTab && STATE.activeTab !== 'overview') {
     switchTab(STATE.activeTab);
