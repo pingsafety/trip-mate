@@ -823,6 +823,43 @@
       .weather-day-card { min-width: 132px; flex-shrink: 0; }
     }
 
+    /* Local NYC News Section */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .news-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      transition: border-color 0.15s ease;
+    }
+    .news-card:hover { border-color: var(--gold); }
+    .news-title {
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.35;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .news-title:hover { color: var(--navy); text-decoration: underline; }
+    .news-snippet {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+      margin: 0;
+    }
+    @media (max-width: 720px) {
+      .news-grid { grid-template-columns: 1fr; }
+    }
+
     /* Dark-mode contrast & Leaflet adjustments */
     :root[data-theme="dark"] .btn-primary { background: var(--gold); color: #141820; border-color: var(--gold); }
     :root[data-theme="dark"] .btn-primary:hover { background: #E9BC56; }
@@ -1018,6 +1055,7 @@
     <div class="live-strip">
       <button class="clock-pill fx-pill-btn" id="btn-open-fx" type="button" title="Apri convertitore rapido € ↔ $">💱 <strong>€⇄$</strong></button>
       <button class="clock-pill fx-pill-btn" id="btn-weather-jump" type="button" title="Previsioni Meteo NYC">🌤️ <strong id="hdr-weather-val">NYC --°</strong></button>
+      <button class="clock-pill fx-pill-btn" id="btn-news-jump" type="button" title="News Locali NYC">📰 <strong>News</strong></button>
       <button class="clock-pill fx-pill-btn" id="btn-theme-toggle" type="button" title="Tema: Auto / Scuro / Chiaro">🌓 <strong id="theme-lbl">Auto</strong></button>
       <div class="clock-pill">🇮🇹 <strong id="clock-it">--:--</strong> · 🗽 <strong id="clock-nyc">--:--</strong></div>
       <div class="clock-pill" id="countdown-pill">⏳ Caricamento countdown...</div>
@@ -1212,6 +1250,30 @@
             <a class="btn btn-sm" href="https://thepocketnyc.com/faq/" target="_blank" rel="noopener">ℹ️ FAQ The Pocket</a>
           </div>
         </div>
+      </div>
+    </div>
+
+    <div class="section-title" id="news-section">
+      <h2>📰 News Locali NYC (Live)</h2>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <span style="font-size:12.5px;color:var(--ink-muted);" id="news-status">Caricamento notizie locali…</span>
+        <button class="btn btn-pine btn-sm" id="btn-refresh-news" type="button">🔄 Aggiorna</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="filter-chips" id="news-filter-chips">
+        <button class="chip active" type="button" data-src="all">Tutte</button>
+        <button class="chip" type="button" data-src="gothamist">🗽 Gothamist</button>
+        <button class="chip" type="button" data-src="secretnyc">🎄 Secret NYC</button>
+        <button class="chip" type="button" data-src="ny1">📺 NY1</button>
+      </div>
+      <div class="news-grid" id="news-list">
+        <div style="font-size:13.5px;color:var(--ink-muted);">Recupero ultime notizie su New York, eventi e trasporti…</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+        <a class="btn btn-sm" href="https://new.mta.info/" target="_blank" rel="noopener">🚇 MTA Subway Status ↗</a>
+        <a class="btn btn-sm" href="https://a858-nycnotify.nyc.gov/notifynyc/" target="_blank" rel="noopener">⚠️ Notify NYC Allerte ↗</a>
+        <a class="btn btn-sm" href="https://www.timeout.com/newyork/things-to-do" target="_blank" rel="noopener">🎭 Time Out NY ↗</a>
       </div>
     </div>
   </section>
@@ -5802,6 +5864,131 @@ async function loadWeather(force) {
 }
 
 // ============================================================================
+// LOCAL NYC NEWS ENGINE (GOTHAMIST, SECRET NYC, NY1 + OFFLINE CACHE)
+// ============================================================================
+const NEWS_CACHE_KEY = 'nyc_2026_news_cache_v1';
+const NEWS_SOURCES = [
+  { id: 'gothamist', label: '🗽 Gothamist', badge: 'b-navy', rss: 'https://gothamist.com/feed' },
+  { id: 'secretnyc', label: '🎄 Secret NYC', badge: 'b-gold', rss: 'https://secretnyc.co/feed/' },
+  { id: 'ny1', label: '📺 NY1', badge: 'b-pine', rss: 'https://ny1.com/services/contentfeed.nyc|all-boroughs|news.landing.rss' }
+];
+let NEWS_ITEMS = [];
+let NEWS_FILTER = 'all';
+
+function stripHtmlAndDecode(str) {
+  const txt = document.createElement('textarea');
+  txt.innerHTML = String(str || '').replace(/<[^>]+>/g, ' ');
+  return txt.value.replace(/\s+/g, ' ').trim();
+}
+
+function safeHttpUrl(url) {
+  return /^https?:\/\//i.test(String(url || '').trim()) ? url.trim() : '#';
+}
+
+function fmtNewsDate(pubDate) {
+  const ts = Date.parse(pubDate);
+  if (Number.isNaN(ts)) return '';
+  return new Date(ts).toLocaleString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+}
+
+function renderNewsSection() {
+  const listEl = document.getElementById('news-list');
+  if (!listEl) return;
+
+  const filtered = NEWS_ITEMS.filter((it) => NEWS_FILTER === 'all' || it.sourceId === NEWS_FILTER).slice(0, 12);
+  if (!filtered.length) {
+    listEl.innerHTML = '<div style="font-size:13.5px;color:var(--ink-muted);">Nessuna notizia disponibile al momento per questo filtro. Usa i link diretti qui sotto.</div>';
+    return;
+  }
+
+  listEl.innerHTML = filtered.map((it) => {
+    const src = NEWS_SOURCES.find((s) => s.id === it.sourceId) || NEWS_SOURCES[0];
+    const dt = fmtNewsDate(it.pubDate);
+    return `
+      <article class="news-card">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;">
+            <span class="badge ${src.badge}">${escHtml(src.label)}</span>
+            <span style="font-size:11.5px;color:var(--ink-muted);">${escHtml(dt)}</span>
+          </div>
+          <a class="news-title" href="${escHtml(safeHttpUrl(it.link))}" target="_blank" rel="noopener">${escHtml(it.title)} ↗</a>
+          ${it.snippet ? `<p class="news-snippet" style="margin-top:5px;">${escHtml(it.snippet)}</p>` : ''}
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+async function loadNews(force) {
+  const stEl = document.getElementById('news-status');
+  try {
+    const raw = localStorage.getItem(NEWS_CACHE_KEY);
+    if (raw) {
+      const cached = JSON.parse(raw);
+      if (cached && Array.isArray(cached.items) && cached.items.length) {
+        NEWS_ITEMS = cached.items;
+        renderNewsSection();
+        if (stEl && cached.fetchedAt) {
+          stEl.textContent = 'Aggiornato: ' + new Date(cached.fetchedAt).toLocaleString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+        }
+        if (!force && cached.fetchedAt && (Date.now() - cached.fetchedAt) < 30 * 60 * 1000) {
+          return;
+        }
+      }
+    }
+  } catch (e) {}
+
+  if (stEl && force) stEl.textContent = 'Aggiornamento news NYC in corso…';
+
+  try {
+    const results = await Promise.allSettled(
+      NEWS_SOURCES.map(async (src) => {
+        const res = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(src.rss));
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (!data || data.status !== 'ok' || !Array.isArray(data.items)) throw new Error('Bad feed');
+        return data.items.slice(0, 8).map((item) => {
+          const cleanSnip = stripHtmlAndDecode(item.description || item.content || '');
+          const snippet = cleanSnip.length > 140 ? cleanSnip.slice(0, 137) + '…' : cleanSnip;
+          return {
+            sourceId: src.id,
+            title: stripHtmlAndDecode(item.title),
+            link: item.link,
+            pubDate: item.pubDate || '',
+            ts: Date.parse(item.pubDate || '') || 0,
+            snippet
+          };
+        });
+      })
+    );
+
+    const collected = [];
+    const seen = new Set();
+    for (const r of results) {
+      if (r.status !== 'fulfilled') continue;
+      for (const item of r.value) {
+        if (!item.title || seen.has(item.title.toLowerCase())) continue;
+        seen.add(item.title.toLowerCase());
+        collected.push(item);
+      }
+    }
+
+    if (!collected.length) throw new Error('No feeds loaded');
+    collected.sort((a, b) => b.ts - a.ts);
+    NEWS_ITEMS = collected.slice(0, 30);
+    const now = Date.now();
+    try { localStorage.setItem(NEWS_CACHE_KEY, JSON.stringify({ fetchedAt: now, items: NEWS_ITEMS })); } catch (e) {}
+    if (stEl) stEl.textContent = 'Live · Aggiornato: ' + new Date(now).toLocaleString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    renderNewsSection();
+    if (force) showToast('News NYC aggiornate!');
+  } catch (err) {
+    if (stEl && !NEWS_ITEMS.length) stEl.textContent = '⚠️ News offline: usa i link diretti qui sotto.';
+    else if (force) showToast('Impossibile aggiornare le news (uso cache locale)');
+    if (!NEWS_ITEMS.length) renderNewsSection();
+  }
+}
+
+// ============================================================================
 // INIT & EVENT LISTENERS
 // ============================================================================
 // ============================================================================
@@ -5985,6 +6172,21 @@ document.addEventListener('DOMContentLoaded', () => {
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 80);
   });
+  document.getElementById('btn-news-jump').addEventListener('click', () => {
+    switchTab('overview');
+    setTimeout(() => {
+      const el = document.getElementById('news-section');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
+  });
+  document.getElementById('btn-refresh-news').addEventListener('click', () => loadNews(true));
+  document.querySelectorAll('#news-filter-chips .chip').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      NEWS_FILTER = btn.dataset.src || 'all';
+      document.querySelectorAll('#news-filter-chips .chip').forEach((c) => c.classList.toggle('active', c === btn));
+      renderNewsSection();
+    });
+  });
   document.getElementById('btn-refresh-weather').addEventListener('click', () => loadWeather(true));
   document.getElementById('btn-temp-unit').addEventListener('click', () => {
     STATE.tempUnit = (STATE.tempUnit || 'C') === 'F' ? 'C' : 'F';
@@ -6026,6 +6228,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   buildPrintDossier('full');
   loadWeather(false);
+  loadNews(false);
 
   if (STATE.activeTab && STATE.activeTab !== 'overview') {
     switchTab(STATE.activeTab);
