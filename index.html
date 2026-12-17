@@ -1081,7 +1081,7 @@
         <div>
           <span class="badge b-gold" style="margin-bottom:10px;">Natale a New York · Gruppo da 5</span>
           <h1>Decidi in 5 minuti, goditi New York senza intoppi</h1>
-          <p>Tutti i 150 pin della tua mappa Google My Maps incrociati con i tuoi voli ITA Airways, l’hotel INNSiDE NoMad, il pranzo di Natale a Eataly SoHo e il Jazz al Pocket del 26 Dicembre.</p>
+          <p>Tutti i 150 pin della tua mappa Google My Maps incrociati con i tuoi voli ITA Airways, l’hotel INNSiDE NoMad, Rockettes (22/12), SUMMIT (24/12), Eataly SoHo (25/12) e The Pocket Jazz (26/12).</p>
           <div class="hero-actions">
             <button class="btn btn-gold" onclick="switchTab('decisions')">⚡ Vai al Pannello Decisioni</button>
             <button class="btn btn-ghost" onclick="switchTab('itinerary')">🗓️ Apri Itinerario 7 Giorni</button>
@@ -1098,8 +1098,8 @@
           </div>
           <div class="kpi-box">
             <div class="kpi-label">Già Confermato</div>
-            <div class="kpi-val" id="kpi-confirmed-count">4 Anchor</div>
-            <div class="kpi-sub">Voli · Hotel · Eataly · The Pocket</div>
+            <div class="kpi-val" id="kpi-confirmed-count">6 Anchor</div>
+            <div class="kpi-sub">Voli · Hotel · Rockettes · SUMMIT · Eataly · Pocket</div>
           </div>
           <div class="kpi-box">
             <div class="kpi-label">Stima Extra Scelti</div>
@@ -1168,7 +1168,7 @@
       <h2>✅ Prenotazioni &amp; Punti Fermi Confermati</h2>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="btn btn-sm" onclick="copyVaultField('pnr', 'PNR')">📋 Copia PNR (<span class="vault-pnr-lbl">Locale →</span>)</button>
-        <button class="btn btn-sm" onclick="copyVaultField('pocketOrder', 'Order #')">📋 Copia Order (<span class="vault-order-lbl">Locale →</span>)</button>
+        <button class="btn btn-sm" onclick="copyVaultField('pocketOrder', 'Order #')">📋 Copia Pocket (<span class="vault-order-lbl">Locale →</span>)</button>
         <button class="btn btn-sm btn-pine" onclick="openVaultSection()">🔒 Cassaforte Locale</button>
       </div>
     </div>
@@ -1227,13 +1227,37 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <h3>🎄 Pranzo di Natale — Eataly SoHo</h3>
-              <div style="font-size:12.5px;color:var(--ink-muted);">200 Lafayette St (angolo Broome St) · Venerdì 25 Dicembre</div>
+              <h3>🎄 Radio City Rockettes — Mar 22 Dic ore 20:00</h3>
+              <div style="font-size:12.5px;color:var(--ink-muted);">Radio City Music Hall · Christmas Spectacular · 4 Biglietti</div>
+            </div>
+            <span class="badge b-pine">Confermato · App TM</span>
+          </div>
+          <p style="margin:0 0 10px;font-size:13.5px;color:var(--ink-muted);"><strong>4 biglietti su Ticketmaster App</strong> (posti riservati in 3rd Mezzanine). Arrivare entro le 19:15–19:30.</p>
+          <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&query=40.759976,-73.9799772" target="_blank" rel="noopener">📍 Apri Radio City su Maps</a>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>🏙️ SUMMIT One Vanderbilt — Gio 24 Dic ore 18:00</h3>
+              <div style="font-size:12.5px;color:var(--ink-muted);">Ascent · 4 Adulti · Order <span id="vault-summit-display" style="font-weight:700;cursor:pointer;text-decoration:underline;" onclick="openVaultSection()">Salva in locale →</span></div>
+            </div>
+            <span class="badge b-pine">Confermato</span>
+          </div>
+          <p style="margin:0 0 10px;font-size:13.5px;color:var(--ink-muted);">⚠️ <strong>Cancellazione gratuita</strong> fino alle <strong>18:00 del 23 Dicembre 2026</strong> (ora di New York) — verifica il meteo il 23 pomeriggio!</p>
+          <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&query=40.7527746,-73.9787253" target="_blank" rel="noopener">📍 Apri SUMMIT su Maps</a>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>🍝 Pranzo di Natale — Eataly NYC SoHo</h3>
+              <div style="font-size:12.5px;color:var(--ink-muted);">200 Lafayette St · Ven 25 Dicembre ore 13:15 · Table for 5</div>
             </div>
             <span class="badge b-pine">$58/p + bevande</span>
           </div>
-          <p style="margin:0 0 10px;font-size:13.5px;color:var(--ink-muted);"><strong>5 persone ($290 base + tax 8.875% + mancia)</strong>. Perfettamente al centro tra Little Italy, Chinatown, Washington Square Park e il Village.</p>
-          <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&query=40.7212,-73.9985" target="_blank" rel="noopener">📍 Apri Eataly SoHo su Maps</a>
+          <p style="margin:0 0 10px;font-size:13.5px;color:var(--ink-muted);">OpenTable Conf. <strong id="vault-eataly-display" style="cursor:pointer;text-decoration:underline;" onclick="openVaultSection()">Salva in locale →</strong>. <strong>5 persone ($58/p bevande escluse</strong>, $290 base + tax 8.875% + mancia).</p>
+          <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&query=40.7213773,-73.9983436" target="_blank" rel="noopener">📍 Apri Eataly SoHo su Maps</a>
         </div>
 
         <div class="card">
@@ -1494,14 +1518,22 @@
             </div>
             <span class="badge b-gold">Solo locale</span>
           </div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));gap:10px;margin-bottom:10px;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(155px, 1fr));gap:10px;margin-bottom:10px;">
             <div>
               <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;">Codice PNR Voli</label>
-              <input type="text" id="vault-input-pnr" class="input" placeholder="Es. codice 6 caratteri" style="width:100%;" />
+              <input type="text" id="vault-input-pnr" class="input" placeholder="Codice 6 caratteri" style="width:100%;" />
+            </div>
+            <div>
+              <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;">Order # SUMMIT</label>
+              <input type="text" id="vault-input-summit" class="input" placeholder="Numero ordine" style="width:100%;" />
+            </div>
+            <div>
+              <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;">Conf. # Eataly</label>
+              <input type="text" id="vault-input-eataly" class="input" placeholder="Numero OpenTable" style="width:100%;" />
             </div>
             <div>
               <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;">Order # The Pocket</label>
-              <input type="text" id="vault-input-order" class="input" placeholder="Es. # numero ordine" style="width:100%;" />
+              <input type="text" id="vault-input-order" class="input" placeholder="Numero ordine" style="width:100%;" />
             </div>
             <div>
               <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px;">Nome Check-in</label>
@@ -1626,7 +1658,7 @@ const PLACES = [
   {
     "id": "p_2",
     "name": "SUMMIT One Vanderbilt",
-    "category": "Rooftop & Osservatori",
+    "category": "Confermato / Base",
     "folders": [
       "Rooftop/Osservatori",
       "Itinerario filoquita IG - https://www.instagram.com/reel/DdtOBIOoepa/?stkn=MW9iZHA1eHY4emZiOQ=="
@@ -1638,10 +1670,10 @@ const PLACES = [
     "walkMin": 22,
     "quickChain": false,
     "kmlNote": "",
-    "badge": "OSSERVATORIO TOP",
-    "tip": "Aperto anche il 25 Dic (~10:00–22:00). Biglietti a fascia oraria obbligatori in anticipo; spettacolare al tramonto (~16:30) o di mattina con luce limpida.",
-    "defaultStatus": "da_fare",
-    "daySuggestion": "22 Dic"
+    "badge": "PRENOTATO 24 DIC 18:00",
+    "tip": "Ascent Gio 24 Dic ore 18:00 (4 adulti). Cancellazione gratuita entro le 18:00 del 23 Dicembre (ora NY). Codice ordine in Cassaforte Locale.",
+    "defaultStatus": "confermato",
+    "daySuggestion": "24 Dic"
   },
   {
     "id": "p_3",
@@ -2316,7 +2348,7 @@ const PLACES = [
   {
     "id": "p_38",
     "name": "Radio City Music Hall",
-    "category": "Esperienze",
+    "category": "Confermato / Base",
     "folders": [
       "Esperienze"
     ],
@@ -2327,10 +2359,10 @@ const PLACES = [
     "walkMin": 30,
     "quickChain": false,
     "kmlNote": "",
-    "badge": "",
-    "tip": "",
-    "defaultStatus": "opzionale",
-    "daySuggestion": ""
+    "badge": "PRENOTATO 22 DIC 20:00",
+    "tip": "Christmas Spectacular Starring The Radio City Rockettes — Mar 22 Dic ore 20:00 (4 biglietti su Ticketmaster App).",
+    "defaultStatus": "confermato",
+    "daySuggestion": "22 Dic"
   },
   {
     "id": "p_39",
@@ -3850,8 +3882,8 @@ const PLACES = [
     "walkMin": 44,
     "quickChain": false,
     "kmlNote": "200 Lafayette St, New York, NY 10012 — Pranzo di Natale confermato (25 Dicembre, $58/persona bevande escluse, 5 pax).",
-    "badge": "NATALE CONFERMATO",
-    "tip": "200 Lafayette St (angolo Broome St). Pranzo di Natale confermato a $58/persona bevande escluse (5 pax).",
+    "badge": "NATALE 25 DIC 13:15",
+    "tip": "200 Lafayette St (angolo Broome St). Pranzo di Natale confermato Ven 25 Dic ore 13:15, Table for 5 ($58/persona bevande escluse). Codice conferma in Cassaforte Locale.",
     "defaultStatus": "confermato",
     "daySuggestion": "25 Dic"
   },
@@ -4097,7 +4129,7 @@ const PLACES = [
     "walkMin": 24,
     "quickChain": false,
     "kmlNote": "",
-    "badge": "PRENOTATO 26 DIC",
+    "badge": "PRENOTATO 26 DIC 21:00",
     "tip": "130 W 46th St. Cyrus Chestnut Plays Charlie Brown Christmas (Table Seat ×5, $232.03). Porte 20:30, Show 21:00. Check-in con nome e codice ordine salvati nella Cassaforte Locale.",
     "defaultStatus": "confermato",
     "daySuggestion": "26 Dic"
@@ -4353,7 +4385,7 @@ const DECISION_GROUPS = [
     title: '1. Osservatori Panoramici & Rooftop',
     subtitle: 'Dicembre: il tramonto è alle 16:32! Scegli 1–2 osservatori a pagamento + i rooftop gratuiti vicino all’hotel.',
     options: [
-      { id: 'obs_summit', label: 'SUMMIT One Vanderbilt', pricePerPax: 46, badge: 'TOP SCELTA IG', desc: 'Specchi, installazioni, vista ravvicinata su Chrysler e Empire. Aperto a Natale (~10–22). Prenotazione oraria obbligatoria.', placeId: 'SUMMIT One Vanderbilt', defaultSelected: true },
+      { id: 'obs_summit', label: 'SUMMIT One Vanderbilt — GIÀ PRENOTATO (24 Dic 18:00, 4 adulti)', pricePerPax: 0, badge: 'CONFERMATO 24 DIC', desc: 'Ascent Gio 24 Dic ore 18:00 (4 adulti). Cancellazione gratuita fino al 23 Dic ore 18:00 NY.', placeId: 'SUMMIT One Vanderbilt', defaultSelected: true },
       { id: 'obs_totr', label: 'Top of the Rock', pricePerPax: 44, badge: 'VISTA CLASSICA', desc: 'Vista frontale perfetta su Empire State Building + Central Park. Aperto a Natale. Sotto c’è l’Albero del Rockefeller.', placeId: 'Top of the Rock', defaultSelected: false },
       { id: 'obs_esb', label: 'Empire State Building', pricePerPax: 48, badge: 'A 10 MIN HOTEL', desc: 'Iconico 86° piano, aperto 365 giorni fino a tarda sera. Vicinissimo all’hotel INNSiDE NoMad.', placeId: 'Empire State Building', defaultSelected: false },
       { id: 'obs_peak', label: 'Peak with Priceless (Pranzo + Edge GRATIS)', pricePerPax: 65, badge: 'SMART COMBO', desc: 'Pranzo al 101° piano di Hudson Yards: con spesa minima (~$60–65 o $95 finestra) l’ingresso a The Edge è incluso!', placeId: 'Peak with Priceless Restaurant & Bar', defaultSelected: false },
@@ -4447,18 +4479,18 @@ const ITINERARY_DAYS = [
     id: 'day2',
     isoDate: '2026-12-22',
     date: 'Mar 22 Dic',
-    shortTitle: 'Midtown & SUMMIT',
-    theme: 'Classici di Midtown, Ford Foundation Atrium, Terrazza SNFL gratis, SUMMIT & Morgan Library',
+    shortTitle: 'Midtown & ROCKETTES',
+    theme: 'Classici di Midtown, Ford Foundation Atrium, Terrazza SNFL gratis, Morgan Library & Radio City Rockettes',
     neighborhood: 'Midtown',
-    warning: 'Giornata chiave per sfruttare le librerie/musei prima delle chiusure natalizie! Ford Foundation Atrium (riscaldato, gratis) è a 7 min da Grand Central; Morgan Library gratis 15:00–17:00.',
+    warning: 'APPUNTAMENTO CONFERMATO ALLE 20:00: Christmas Spectacular Rockettes al Radio City Music Hall (4 biglietti, arrivare entro le 19:15–19:30 con Ticketmaster App)! Morgan Library sale storiche gratis 15:00–17:00.',
     stops: [
       { id: 'd2_1', slot: '09:00', title: 'Grand Central Terminal + Chrysler View', placeId: 'Grand Central Terminal', status: 'Da fare', desc: 'Soffitto astronomico della Main Concourse e Whispering Gallery.' },
       { id: 'd2_1b', slot: '09:50', title: 'Ford Foundation Public Atrium Garden (Giardino coperto GRATIS)', placeId: 'Ford Foundation Public Atrium Garden', status: 'Gratis', desc: '320 E 43rd St (7 min da Grand Central): splendido giardino tropicale interno riscaldato, perfetto per scaldarsi gratuitamente!' },
       { id: 'd2_2', slot: '10:45', title: 'New York Public Library + Terrazza Gratis SNFL (7° piano)', placeId: 'New York Public Library', status: 'Gratis', desc: 'Visita la Rose Main Reading Room storica, poi attraversa Fifth Ave alla SNFL (455 5th Ave) e sali al 7° piano per la vista gratuita.' },
       { id: 'd2_3', slot: '11:45', title: 'Bryant Park Winter Village & Mercatini di Natale', placeId: 'Bryant Park', status: 'Gratis', desc: 'Pattinaggio, chioschi natalizi e cioccolata calda.' },
-      { id: 'd2_4', slot: '13:00', title: 'Pranzo in zona: Shaver Hall o Liberty Bagels Grand Central', placeId: 'Shaver Hall', status: 'Cibo', desc: 'Veloce ed economico prima della salita panoramica.' },
-      { id: 'd2_5', slot: '15:00', title: 'Morgan Library & Museum (Sale storiche GRATIS 15–17) OPPURE SUMMIT al tramonto', placeId: 'Morgan Library & Museum', status: 'Gratis', desc: 'Poiché Ven 25 è chiuso per Natale, oggi 15:00–17:00 puoi vedere gratis la sala di J.P. Morgan! Oppure prenota SUMMIT One Vanderbilt alle 15:30 per vedere giorno + tramonto (16:32) + notte.' },
-      { id: 'd2_6', slot: '19:30', title: 'Cattedrale di San Patrizio + Rockefeller Center + Times Square di sera', placeId: 'Times Square', status: 'Da fare', desc: 'Vetrine natalizie sulla Fifth Ave, l’Albero di Natale e chiusura a Times Square (con negozi souvenir Grand Slam / Theatre Circle).' }
+      { id: 'd2_4', slot: '13:00', title: 'Pranzo in zona: Shaver Hall o Liberty Bagels Grand Central', placeId: 'Shaver Hall', status: 'Cibo', desc: 'Veloce ed economico prima del pomeriggio.' },
+      { id: 'd2_5', slot: '15:00', title: 'Morgan Library & Museum (Sale storiche GRATIS 15–17) + St. Patrick / Rockefeller', placeId: 'Morgan Library & Museum', status: 'Gratis', desc: 'Poiché Ven 25 è chiuso per Natale, oggi 15:00–17:00 vedi gratis le sale di J.P. Morgan! Poi risali su Fifth Ave tra Cattedrale di San Patrizio, Albero e cena veloce entro le 18:45.' },
+      { id: 'd2_6', slot: '20:00', title: 'CONFERMATO: Radio City Rockettes — Christmas Spectacular', placeId: 'Radio City Music Hall', status: 'Confermato', desc: '4 biglietti su Ticketmaster App. Arrivare alle 19:15–19:30!' }
     ]
   },
   {
@@ -4481,31 +4513,31 @@ const ITINERARY_DAYS = [
     id: 'day4',
     isoDate: '2026-12-24',
     date: 'Gio 24 Dic',
-    shortTitle: 'Chelsea, High Line & Vigilia',
-    theme: 'Hudson Yards, High Line, Chelsea Market, Little Island & Vigilia nel West Village',
+    shortTitle: 'High Line & SUMMIT 18:00',
+    theme: 'Hudson Yards, High Line, Chelsea Market, Little Island & SUMMIT One Vanderbilt by night',
     neighborhood: 'Chelsea / Hudson Yards',
-    warning: 'Vigilia di Natale: molti locali chiudono presto la sera (18–20). Nota Intrepid: niente giovedì gratuito sulla mappa, solo Pier Pass esterno gratis!',
+    warning: 'APPUNTAMENTO CONFERMATO ALLE 18:00: SUMMIT One Vanderbilt (4 adulti)! Cancellazione gratuita fino al 23 Dic ore 18:00 NY. Vigilia: prendi scorte da Whole Foods prima o dopo SUMMIT.',
     stops: [
       { id: 'd4_1', slot: '10:00', title: 'Intrepid Pier Pass gratis (opzionale) → Hudson Yards & Vessel', placeId: 'Intrepid Sea-Air-Space Museum', status: 'Opzionale', desc: 'Se siete curiosi degli aerei sul molo, ritirate il Pier Pass gratis; poi inizio passeggiata a Hudson Yards.' },
-      { id: 'd4_2', slot: '12:00', title: 'Pranzo a Peak with Priceless (101° piano + Edge gratis) o Chelsea Market', placeId: 'Peak with Priceless Restaurant & Bar', status: 'Opzionale', desc: 'Con il pranzo a Peak ottieni l’ingresso a The Edge; alternativa informale e calda: mille chioschi dentro il Chelsea Market!' },
-      { id: 'd4_3', slot: '14:00', title: 'Passeggiata sulla High Line → Little Island → Pier 57 Rooftop Park', placeId: 'High Line Interim Walkway', status: 'Gratis', desc: 'Percorso pedonale continuo da nord verso sud: High Line, arrivo al Chelsea Market, poi Little Island e vista gratuita dal tetto verde del Pier 57.' },
-      { id: 'd4_4', slot: '17:00', title: 'FDNY Rescue 1 / West Village / Empire State Building (opzionale)', placeId: 'Empire State Building', status: 'Da fare', desc: 'Passeggiata della Vigilia tra Bleecker St, Joe’s Pizza Carmine St e Washington Square Park con l’albero sotto l’arco.' },
-      { id: 'd4_5', slot: '20:00', title: 'Cena Vigilia in zona NoMad o Jazz al Village Vanguard / Blue Note (se aperto)', placeId: 'Village Vanguard', status: 'Opzionale', desc: 'Prendere scorte da Whole Foods entro le 19:00 in caso di chiusure serali della Vigilia.' }
+      { id: 'd4_2', slot: '12:00', title: 'Pranzo a Chelsea Market (al coperto) o Peak with Priceless', placeId: 'Chelsea Market', status: 'Da fare', desc: 'Mille chioschi caldi e vari dentro il Chelsea Market (oppure pranzo al 101° piano di Peak per avere accesso a The Edge).' },
+      { id: 'd4_3', slot: '14:00', title: 'High Line → Little Island → Pier 57 Rooftop Park & West Village', placeId: 'High Line Interim Walkway', status: 'Gratis', desc: 'Passeggiata sul parco sopraelevato, Little Island e vista gratuita dal tetto verde del Pier 57, poi Washington Square Park.' },
+      { id: 'd4_4', slot: '18:00', title: 'CONFERMATO: SUMMIT One Vanderbilt — Ascent (18:00)', placeId: 'SUMMIT One Vanderbilt', status: 'Confermato', desc: '4 adulti. Arrivare entro le 17:45 a Grand Central / One Vanderbilt (codice in Cassaforte Locale).' },
+      { id: 'd4_5', slot: '20:15', title: 'Cena della Vigilia in zona Midtown / NoMad (scorte Whole Foods)', placeId: 'INNSiDE by Meliá New York NOMAD', status: 'Da fare', desc: 'Vigilia di Natale: molti locali chiudono presto, ottima cena informale vicino all’hotel.' }
     ]
   },
   {
     id: 'day5',
     isoDate: '2026-12-25',
     date: 'Ven 25 Dic',
-    shortTitle: 'NATALE: Eataly SoHo',
-    theme: 'Natale a SoHo/Chinatown/Little Italy, Pranzo Eataly confermato, Central Park & Albero Rockefeller',
+    shortTitle: 'NATALE: Eataly 13:15',
+    theme: 'Natale a SoHo/Chinatown/Little Italy, Pranzo Eataly 13:15 confermato, Central Park & Albero 24h',
     neighborhood: 'SoHo / Village / Chinatown',
-    warning: 'Giorno di Natale: negozi e musei quasi tutti chiusi, MA Chinatown è vivissima, Central Park è aperto 24/7, gli Osservatori (SUMMIT/ESB/Top of the Rock) sono APERTI e l’Albero del Rockefeller Center resta acceso 24 ore su 24!',
+    warning: 'Giorno di Natale: negozi e musei quasi tutti chiusi, MA Chinatown è vivissima, Central Park è aperto 24/7 e l’Albero del Rockefeller Center resta acceso 24 ore su 24! Pranzo confermato alle 13:15.',
     stops: [
       { id: 'd5_1', slot: '10:00', title: 'Passeggiata natalizia: Washington Square Park → Little Italy → Chinatown', placeId: 'Chinatown', status: 'Da fare', desc: 'Chinatown è uno dei pochi quartieri completamente aperti e animati anche il 25 Dicembre! Passa anche da FDNY Ladder 8 (Ghostbusters) a Tribeca.' },
-      { id: 'd5_2', slot: '13:00', title: 'PRANZO DI NATALE CONFERMATO: Eataly SoHo', placeId: 'Eataly SoHo', status: 'Confermato', desc: '200 Lafayette St ($58/persona bevande escluse, 5 pax). Arrivare 15 min prima.' },
+      { id: 'd5_2', slot: '13:15', title: 'PRANZO DI NATALE CONFERMATO: Eataly SoHo (Table for 5)', placeId: 'Eataly SoHo', status: 'Confermato', desc: '200 Lafayette St — Il Ristorante ($58/persona bevande escluse). Arrivare alle 13:00! (Codice conferma in Cassaforte Locale).' },
       { id: 'd5_3', slot: '16:00', title: 'Central Park (Sheep Meadow, Gapstow Bridge, Belvedere Castle)', placeId: 'Central Park', status: 'Gratis', desc: 'Pomeriggio di Natale nel parco con pista Wollman Rink aperta e atmosfera da film.' },
-      { id: 'd5_4', slot: '19:30', title: 'Albero Rockefeller Center (acceso 24h!) + eventuale Top of the Rock', placeId: 'Rockefeller Center', status: 'Da fare', desc: 'Spettacolo luci Saks Fifth Avenue e visita serale all’Albero illuminato tutta la notte.' }
+      { id: 'd5_4', slot: '19:30', title: 'Albero Rockefeller Center (acceso 24h!) + Times Square natalizia', placeId: 'Rockefeller Center', status: 'Da fare', desc: 'Spettacolo luci Saks Fifth Avenue e visita serale all’Albero illuminato tutta la notte.' }
     ]
   },
   {
@@ -4545,11 +4577,12 @@ const PREP_ITEMS = [
   { id: 'prep_pass', text: 'Passaporti validi + assicurazione sanitaria USA (fondamentale!)' },
   { id: 'prep_omny', text: '5 carte/telefoni contactless separati per OMNY ($34 cap settimanale)' },
   { id: 'prep_esim', text: 'eSIM dati USA (o roaming) + adattatori presa USA (tipo A/B)' },
-  { id: 'prep_summit', text: 'Prenotazione oraria Osservatorio scelto (SUMMIT / Top of the Rock / ESB)' },
+  { id: 'prep_rockettes', text: 'Biglietti Radio City Rockettes (22 Dic 20:00, 4 pax) pronti su Ticketmaster App' },
+  { id: 'prep_summit', text: 'Check meteo 23 Dic entro 18:00 NY per SUMMIT 24 Dic 18:00 (canc. gratis prima delle 18:00)' },
   { id: 'prep_gugg', text: 'Prenotazione Guggenheim Pay-What-You-Wish (Sab 26 ore 17:00) se scelto' },
   { id: 'prep_gall', text: "Prenotazione pranzo Gallagher's Steak House ($34 Lunch Special) per Sab 26" },
   { id: 'prep_pocket', text: 'Conferma prenotazione The Pocket salvata offline + documento intestatario' },
-  { id: 'prep_eataly', text: 'Conferma prenotazione Eataly SoHo (25 Dic, 200 Lafayette St) salvata offline' },
+  { id: 'prep_eataly', text: 'Conferma Eataly SoHo 25 Dic ore 13:15 (Table for 5) salvata offline' },
   { id: 'prep_cold', text: 'Abbigliamento termico a strati, guanti touch, cappello & scarpe impermeabili' }
 ];
 
@@ -4583,7 +4616,8 @@ function getDefaultState() {
     prepDone: {},
     fxRate: 0.93,
     theme: 'auto',
-    tempUnit: 'C'
+    tempUnit: 'C',
+    vault: { pnr: '', summitOrder: '', eatalyConf: '', pocketOrder: '', guestName: '' }
   };
 }
 
@@ -4602,7 +4636,7 @@ function loadState() {
       dayNotes: parsed.dayNotes || {},
       customStops: parsed.customStops || {},
       prepDone: parsed.prepDone || {},
-      vault: { pnr: '', pocketOrder: '', guestName: '', ...(parsed.vault || {}) }
+      vault: { pnr: '', summitOrder: '', eatalyConf: '', pocketOrder: '', guestName: '', ...(parsed.vault || {}) }
     };
   } catch (e) {
     return def;
@@ -5340,7 +5374,12 @@ function getPrintBookingMeta() {
   return {
     pnr: v.pnr ? v.pnr : 'Non impostato (Cassaforte Locale)',
     pocketOrder: v.pocketOrder ? v.pocketOrder : 'Non impostato',
-    guestName: v.guestName ? v.guestName : 'Non impostato (Cassaforte Locale)'
+    guestName: v.guestName ? v.guestName : 'Non impostato (Cassaforte Locale)',
+    eatalyConf: v.eatalyConf ? v.eatalyConf : 'In Cassaforte Locale',
+    eatalyGuest: v.guestName ? v.guestName : 'In Cassaforte Locale',
+    summitOrder: v.summitOrder ? v.summitOrder : 'In Cassaforte Locale',
+    summitGuest: v.guestName ? v.guestName : 'In Cassaforte Locale',
+    rockettesAccount: 'Ticketmaster App'
   };
 }
 
@@ -5349,10 +5388,12 @@ function buildPrintDossier(mode) {
   if (!root) return;
   const isItineraryOnly = mode === 'itinerary';
   const meta = getPrintBookingMeta();
-  const fx = Number(STATE.fxRate) || 0.95;
+  const fx = Number(STATE.fxRate) || 0.93;
   const { items: budgetItems, totalUsd } = computeBudget();
   const totEur = Math.round(totalUsd * fx);
   const hotelPlace = resolvePlace('INNSiDE by Meliá New York NOMAD');
+  const rockettesPlace = resolvePlace('Radio City Music Hall');
+  const summitPlace = resolvePlace('SUMMIT One Vanderbilt');
   const eatalyPlace = resolvePlace('Eataly SoHo');
   const pocketPlace = resolvePlace('The Pocket Jazz Club');
   const jfkPlace = resolvePlace('JFK Airport - Terminal 1');
@@ -5484,9 +5525,19 @@ function buildPrintDossier(mode) {
         <div style="font-size:8.6pt;color:#4A515E;margin-top:3px;">6 min da Penn Station (LIRR da/per JFK), 4 min da 230 Fifth &amp; Nubeluz, 1 min da Whole Foods &amp; 7-Eleven.</div>
       </div>
       <div class="pd-box">
-        <h4>🎄 Natale 25 Dic — Eataly SoHo</h4>
-        <div>200 Lafayette St (angolo Broome St) · ${eatalyPlace ? `<a href="${mapsUrl(eatalyPlace.lat, eatalyPlace.lng)}" target="_blank" rel="noopener">Maps ↗</a>` : ''}</div>
-        <div style="font-size:8.6pt;color:#4A515E;margin-top:3px;">Pranzo confermato per 5 pax: <strong>$58/persona bevande escluse</strong> ($290 + tax 8.875% + mancia).</div>
+        <h4>🎄 Mar 22 Dic 20:00 — Radio City Rockettes</h4>
+        <div>Christmas Spectacular · 4 biglietti (posti 3rd Mezzanine) · ${rockettesPlace ? `<a href="${mapsUrl(rockettesPlace.lat, rockettesPlace.lng)}" target="_blank" rel="noopener">Maps ↗</a>` : ''}</div>
+        <div style="font-size:8.6pt;color:#4A515E;margin-top:3px;">Biglietti già accettati: ${escHtml(meta.rockettesAccount)}. Arrivare alle 19:15–19:30.</div>
+      </div>
+      <div class="pd-box">
+        <h4>🏙️ Gio 24 Dic 18:00 — SUMMIT One Vanderbilt</h4>
+        <div>Ascent · 4 adulti · Order ${escHtml(meta.summitOrder)} · ${summitPlace ? `<a href="${mapsUrl(summitPlace.lat, summitPlace.lng)}" target="_blank" rel="noopener">Maps ↗</a>` : ''}</div>
+        <div style="font-size:8.6pt;color:#4A515E;margin-top:3px;">Guest: ${escHtml(meta.summitGuest)}. Canc. gratis fino al 23 Dic ore 18:00 NY.</div>
+      </div>
+      <div class="pd-box">
+        <h4>🍝 Ven 25 Dic 13:15 — Eataly NYC SoHo</h4>
+        <div>200 Lafayette St · Table for 5 · Conf. ${escHtml(meta.eatalyConf)} · ${eatalyPlace ? `<a href="${mapsUrl(eatalyPlace.lat, eatalyPlace.lng)}" target="_blank" rel="noopener">Maps ↗</a>` : ''}</div>
+        <div style="font-size:8.6pt;color:#4A515E;margin-top:3px;">Nome: ${escHtml(meta.eatalyGuest)} · $58/persona bevande escluse ($290 + tax + mancia).</div>
       </div>
     </div>
 
@@ -5997,6 +6048,8 @@ async function loadNews(force) {
 function renderVault() {
   const v = STATE.vault || {};
   const pnrTxt = v.pnr ? v.pnr : 'Salva in locale →';
+  const sumTxt = v.summitOrder ? v.summitOrder : 'Salva in locale →';
+  const eatTxt = v.eatalyConf ? v.eatalyConf : 'Salva in locale →';
   const ordTxt = v.pocketOrder ? v.pocketOrder : 'Salva in locale →';
   const gstTxt = v.guestName ? v.guestName : 'Salva in locale →';
 
@@ -6005,10 +6058,12 @@ function renderVault() {
 
   const dPnr = document.getElementById('vault-pnr-display');
   if (dPnr) dPnr.textContent = pnrTxt;
-
+  const dSum = document.getElementById('vault-summit-display');
+  if (dSum) dSum.textContent = sumTxt;
+  const dEat = document.getElementById('vault-eataly-display');
+  if (dEat) dEat.textContent = eatTxt;
   const dOrd = document.getElementById('vault-order-display');
   if (dOrd) dOrd.textContent = ordTxt;
-
   const dGst = document.getElementById('vault-guest-display');
   if (dGst) dGst.textContent = gstTxt;
 
@@ -6016,9 +6071,13 @@ function renderVault() {
   document.querySelectorAll('.vault-order-lbl').forEach((el) => { el.textContent = v.pocketOrder ? v.pocketOrder : 'Locale →'; });
 
   const inPnr = document.getElementById('vault-input-pnr');
+  const inSum = document.getElementById('vault-input-summit');
+  const inEat = document.getElementById('vault-input-eataly');
   const inOrd = document.getElementById('vault-input-order');
   const inGst = document.getElementById('vault-input-guest');
   if (inPnr) inPnr.value = v.pnr || '';
+  if (inSum) inSum.value = v.summitOrder || '';
+  if (inEat) inEat.value = v.eatalyConf || '';
   if (inOrd) inOrd.value = v.pocketOrder || '';
   if (inGst) inGst.value = v.guestName || '';
 }
@@ -6131,7 +6190,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('btn-export-json').addEventListener('click', () => {
     const includeVault = document.getElementById('export-include-vault').checked;
-    const payload = includeVault ? STATE : { ...STATE, vault: { pnr: '', pocketOrder: '', guestName: '' } };
+    const payload = includeVault ? STATE : { ...STATE, vault: { pnr: '', summitOrder: '', eatalyConf: '', pocketOrder: '', guestName: '' } };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -6212,18 +6271,22 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btn-save-vault').addEventListener('click', () => {
     STATE.vault = {
       pnr: document.getElementById('vault-input-pnr').value.trim(),
+      summitOrder: document.getElementById('vault-input-summit').value.trim(),
+      eatalyConf: document.getElementById('vault-input-eataly').value.trim(),
       pocketOrder: document.getElementById('vault-input-order').value.trim(),
       guestName: document.getElementById('vault-input-guest').value.trim()
     };
     saveState();
     renderVault();
+    buildPrintDossier('full');
     showToast('Dati salvati solo in locale su questo dispositivo!');
   });
 
   document.getElementById('btn-clear-vault').addEventListener('click', () => {
-    STATE.vault = { pnr: '', pocketOrder: '', guestName: '' };
+    STATE.vault = { pnr: '', summitOrder: '', eatalyConf: '', pocketOrder: '', guestName: '' };
     saveState();
     renderVault();
+    buildPrintDossier('full');
     showToast('Cassaforte locale svuotata');
   });
   buildPrintDossier('full');
